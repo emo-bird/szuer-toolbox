@@ -31,7 +31,9 @@ import type { PanelApi, SiteAdapter } from '../types.ts';
 import { installUoocIntercept } from './intercept.ts';
 import { cleanExpiredReferences } from './ai/reference-cleanup.ts';
 import { noticeBind } from './notice.ts';
+import { registerGlobalSettingsSection } from '../../common/ui/tabs/settings.ts';
 import { SITE_ID, UOOC_TOGGLES, applyUoocSettings, registerUoocSettings } from './settings.ts';
+import { mountModelConfig } from './ai/model-config.ts';
 import { UOOC_AI_TAB } from './tabs/ai.ts';
 import { UOOC_AUTOPLAY_TAB } from './tabs/autoplay.ts';
 import { UOOC_MONITOR_TAB } from './tabs/monitor.ts';
@@ -41,6 +43,13 @@ import { startVideoAssist } from './video.ts';
 import { startVideoQuiz } from './video-quiz.ts';
 
 const log = scoped('site/uooc');
+
+// 「模型配置」编辑器已从【AI 作答】搬到公共【全局设置】标签页（2026-12-20 用户要求）；
+// 站点通过 common 的附加区块注册表把编辑器挂进去，不反向 import 公共标签页的内部实现。
+registerGlobalSettingsSection({
+  id: 'uooc-ai-model-config',
+  mount: (root, ctx) => mountModelConfig(root, ctx),
+});
 
 /**
  * 站点域。
@@ -105,7 +114,7 @@ export const uoocAdapter: SiteAdapter = {
   name: 'UOOC 优课联盟',
   hosts: HOSTS,
   pages: PAGES,
-  tabs: [UOOC_VIDEO_TAB, UOOC_AUTOPLAY_TAB, UOOC_AI_TAB, UOOC_MONITOR_TAB, UOOC_WAIT_TAB],
+  tabs: [UOOC_AUTOPLAY_TAB, UOOC_AI_TAB, UOOC_MONITOR_TAB, UOOC_VIDEO_TAB, UOOC_WAIT_TAB],
   /**
    * 本站的设置**拆成了多个标签页**（视频 / 连播 / AI 作答 / 监视），没有任何一个 id
    * 能代表全部 ⇒ 必须显式声明，否则公共【设置】页会把同一批开关再渲染一遍。

@@ -98,7 +98,6 @@ export const UOOC_TOGGLES: readonly SiteToggleDef[] = [
   {
     id: TOGGLE.RATE_2X,
     label: '二倍速',
-    desc: '锁在 2 倍速，在播放器里改回去会被扳回',
     risk: 'safe',
     default: true,
     group: GROUP.VIDEO,
@@ -106,7 +105,6 @@ export const UOOC_TOGGLES: readonly SiteToggleDef[] = [
   {
     id: TOGGLE.MUTE,
     label: '静音',
-    desc: '锁在静音，取消会被扳回',
     risk: 'safe',
     default: true,
     group: GROUP.VIDEO,
@@ -114,7 +112,6 @@ export const UOOC_TOGGLES: readonly SiteToggleDef[] = [
   {
     id: TOGGLE.KEEP_PLAYING,
     label: '防暂停',
-    desc: '暂停会被立刻恢复（含你自己按的暂停）',
     risk: 'safe',
     default: true,
     group: GROUP.VIDEO,
@@ -159,6 +156,8 @@ export function registerUoocSettings(): void {
     desc: '改完地址栏 hash 后先等这么久，再开始等页面元素出现（给页面加载与视频缓冲留时间）',
     default: '5000',
     kind: 'number',
+    min: 0,
+    step: 1000,
     group: GROUP.WAIT,
   });
 
@@ -169,6 +168,8 @@ export function registerUoocSettings(): void {
     desc: '视频播放结束（ended）后停留这么久，再去重拉课程树确认完成状态',
     default: '5000',
     kind: 'number',
+    min: 0,
+    step: 1000,
     group: GROUP.WAIT,
   });
 
@@ -179,6 +180,8 @@ export function registerUoocSettings(): void {
     desc: '除取数请求外，所有「等某个东西出现」的超时上限（等元素、等待测验交卷……）',
     default: '30000',
     kind: 'number',
+    min: 0,
+    step: 1000,
     group: GROUP.WAIT,
   });
 

@@ -59,8 +59,13 @@ export interface PanelApi {
    * 否则只会一直撞重定向并刷日志。
    */
   alertAuthExpired(): void;
-  /** 把面板切到某个标签页 */
-  activateTab(tabId: string): void;
+  /**
+   * 把面板切到某个标签页。
+   * @param anchorSelector 可选：切过去后滚动到该标签页里匹配此选择器的元素并短暂高亮
+   */
+  activateTab(tabId: string, anchorSelector?: string): void;
+  /** 震动一下悬浮窗（已经在最前/展开时也震），用于提醒用户注意面板 */
+  shake(): void;
 }
 
 export interface ConfirmOptions {

@@ -125,6 +125,30 @@
   display: none;
 }
 
+/* 悬浮窗震动：提醒用户看面板（配置失效时由 PanelApi.shake() 触发） */
+.sztb-shake {
+  animation: sztb-shake 0.4s ease-in-out;
+}
+
+@keyframes sztb-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* activateTab 带锚点定位时，短暂高亮目标区块 */
+.sztb-reveal {
+  animation: sztb-reveal 1.6s ease;
+  border-radius: 6px;
+}
+
+@keyframes sztb-reveal {
+  0%, 100% { background-color: transparent; box-shadow: none; }
+  15%, 65% { background-color: rgba(30, 111, 255, 0.12); box-shadow: 0 0 0 2px var(--sztb-accent); }
+}
+
 /* ---------------------------------------------------------- 标题栏 */
 .sztb-head {
   display: flex;
@@ -323,6 +347,10 @@
   word-break: break-word;
 }
 
+.sztb-field-desc[data-kind="error"] {
+  color: var(--sztb-danger);
+}
+
 .sztb-input,
 .sztb-select {
   width: 100%;
@@ -350,6 +378,74 @@
 
 .sztb-select {
   cursor: pointer;
+}
+
+/* 数字步进器：左「−」右「＋」，中间是可输入数值的输入框 */
+.sztb-stepper {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.sztb-stepper > .sztb-input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  border-radius: 0;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.sztb-stepper > .sztb-input::-webkit-outer-spin-button,
+.sztb-stepper > .sztb-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sztb-stepper-btn {
+  flex: 0 0 auto;
+  width: 30px;
+  padding: 0;
+  border: 1px solid var(--sztb-border);
+  background: var(--sztb-bg-alt);
+  color: var(--sztb-text);
+  font-size: calc(15px * var(--sztb-font-scale, 1));
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sztb-stepper-btn:first-child {
+  border-radius: 6px 0 0 6px;
+  border-right: 0;
+}
+
+.sztb-stepper-btn:last-child {
+  border-radius: 0 6px 6px 0;
+  border-left: 0;
+}
+
+.sztb-stepper-btn:hover:not(:disabled) {
+  background: var(--sztb-bg);
+  color: var(--sztb-accent);
+}
+
+.sztb-stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 一行并排两个配置项（例如「单次超时」+「并发请求」） */
+.sztb-field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sztb-field-row > .sztb-field {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 /* 校验提示：校验通过时用 hidden 收起来，不占高度 */
@@ -464,15 +560,20 @@
 .sztb-toasts {
   position: fixed;
   z-index: 2147483003;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  align-items: flex-end;
+  align-items: center;
+  max-width: min(480px, calc(100vw - 24px));
   pointer-events: none;
 }
 
 .sztb-toast {
-  max-width: 260px;
+  pointer-events: auto;
+  max-width: 100%;
   padding: 7px 11px;
   border-radius: 7px;
   background: rgba(31, 35, 41, 0.94);
@@ -498,7 +599,7 @@
 @keyframes sztb-toast-in {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;

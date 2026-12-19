@@ -20,6 +20,7 @@ import './suites/http.test.ts';
 import './suites/limits.test.ts';
 import './suites/tab-order.test.ts';
 import './suites/panel-geometry.test.ts';
+import './suites/stepper.test.ts';
 import './suites/bkxk-api.test.ts';
 import './suites/bkxk-session.test.ts';
 import './suites/bkxk-migrate.test.ts';
@@ -46,5 +47,6 @@ import './suites/uooc-provider.test.ts';
 import './suites/uooc-ai-runner.test.ts';
 import './suites/uooc-review.test.ts';
 import './suites/uooc-exam-url.test.ts';
+import './suites/uooc-model-config.test.ts';
 
 await run();

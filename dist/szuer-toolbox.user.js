@@ -2,7 +2,7 @@
 // @name         深大人工具箱
 // @name:en      SZUer Toolbox
 // @namespace    https://github.com/emo-bird/szuer-toolbox
-// @version      1.2.21
+// @version      1.2.22
 // @description  深大校园站工具箱：UOOC 课程助手 + 本科选课助手。完全自研 UI，无外部运行时依赖。
 // @description:en  Toolbox for SZU campus sites: UOOC course helper + undergraduate course-selection helper.
 // @author       一门鸽鸽 (emo_bird) & DeepSeek
@@ -47,12 +47,12 @@
  * ============================================================================
  */
 
-/* 构建信息：2026-12-19T17:36:17.416Z（构建号 134） */
+/* 构建信息：2026-12-19T18:26:20.435Z（构建号 138） */
 
 "use strict";
 (() => {
   // src/common/ui/style.css
-  var style_default = '/* ============================================================\n   深大人工具箱 —— 悬浮窗基础样式\n   本文件被 esbuild 以 --loader:.css=text 打成字符串，\n   运行时整段塞进 shadow root 的 <style>。\n   因为处在 Shadow DOM 内，天然不受宿主页面 CSS 影响，\n   反向也绝不会污染宿主页面。\n   ============================================================ */\n\n:host,\n.sztb-root {\n  --sztb-accent: #1e6fff;\n  --sztb-accent-hover: #175be0;\n  --sztb-bg: #ffffff;\n  --sztb-bg-alt: #f5f6f8;\n  --sztb-border: #e3e5e9;\n  --sztb-text: #1f2329;\n  --sztb-text-dim: #8a9099;\n  --sztb-danger: #e5484d;\n  --sztb-warn: #f5a623;\n  --sztb-ok: #30a46c;\n\n  all: initial;\n  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  line-height: 1.5;\n  color: var(--sztb-text);\n  box-sizing: border-box;\n}\n\n.sztb-root *,\n.sztb-root *::before,\n.sztb-root *::after {\n  box-sizing: border-box;\n}\n\n:host([data-theme="dark"]),\n:host([data-theme="dark"]) .sztb-root {\n  color-scheme: dark;\n  --sztb-bg: #181d27;\n  --sztb-bg-alt: #212837;\n  --sztb-border: #3a455a;\n  --sztb-text: #edf1f9;\n  --sztb-text-dim: #abb7cc;\n  --sztb-accent: #74a5ff;\n  --sztb-accent-hover: #91b8ff;\n  --sztb-warn: #f9bc59;\n  --sztb-danger: #ff777b;\n  --sztb-ok: #55ca91;\n}\n\n@media (prefers-color-scheme: dark) {\n  :host([data-theme="system"]),\n  :host([data-theme="system"]) .sztb-root {\n    color-scheme: dark;\n    --sztb-bg: #181d27;\n    --sztb-bg-alt: #212837;\n    --sztb-border: #3a455a;\n    --sztb-text: #edf1f9;\n    --sztb-text-dim: #abb7cc;\n    --sztb-accent: #74a5ff;\n    --sztb-accent-hover: #91b8ff;\n    --sztb-warn: #f9bc59;\n    --sztb-danger: #ff777b;\n    --sztb-ok: #55ca91;\n  }\n}\n\n:host([data-font="large"]),\n:host([data-font="large"]) .sztb-root { --sztb-font-scale: 1.14; }\n:host([data-density="compact"]) .sztb-body { padding: 6px; }\n:host([data-motion="reduce"]) .sztb-root * { transition: none !important; animation: none !important; }\n@media (prefers-reduced-motion: reduce) {\n  .sztb-root * { transition: none !important; animation: none !important; }\n}\n\n/* ---------------------------------------------------------- 悬浮球 */\n.sztb-ball {\n  position: fixed;\n  z-index: 2147483000;\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  background: var(--sztb-accent);\n  color: #fff;\n  display: none;\n  align-items: center;\n  justify-content: center;\n  font-size: calc(15px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  cursor: grab;\n  user-select: none;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);\n  transition: transform 0.15s ease, background 0.15s ease;\n}\n\n.sztb-root[data-collapsed="true"] .sztb-ball {\n  display: flex;\n}\n\n.sztb-ball:hover {\n  background: var(--sztb-accent-hover);\n  transform: scale(1.06);\n}\n\n.sztb-ball:active {\n  cursor: grabbing;\n}\n\n/* ---------------------------------------------------------- 面板 */\n.sztb-panel {\n  position: fixed;\n  z-index: 2147483001;\n  display: flex;\n  flex-direction: column;\n  background: var(--sztb-bg);\n  border: 1px solid var(--sztb-border);\n  border-radius: 10px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);\n  overflow: hidden;\n  min-width: 260px;\n  min-height: 180px;\n}\n\n.sztb-root[data-collapsed="true"] .sztb-panel {\n  display: none;\n}\n\n/* ---------------------------------------------------------- 标题栏 */\n.sztb-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 10px;\n  background: var(--sztb-bg-alt);\n  border-bottom: 1px solid var(--sztb-border);\n  cursor: move;\n  user-select: none;\n  flex: 0 0 auto;\n}\n\n.sztb-title {\n  flex: 1 1 auto;\n  font-weight: 600;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.sztb-site {\n  color: var(--sztb-text-dim);\n  font-weight: 400;\n}\n\n.sztb-iconbtn {\n  flex: 0 0 auto;\n  width: 22px;\n  height: 22px;\n  padding: 0;\n  border: none;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--sztb-text-dim);\n  font-size: calc(14px * var(--sztb-font-scale, 1));\n  line-height: 1;\n  cursor: pointer;\n}\n\n.sztb-iconbtn:hover {\n  background: rgba(0, 0, 0, 0.07);\n  color: var(--sztb-text);\n}\n\n/* ---------------------------------------------------------- 标签栏 */\n.sztb-tabbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 2px;\n  padding: 6px 8px 0;\n  border-bottom: 1px solid var(--sztb-border);\n  background: var(--sztb-bg);\n  flex: 0 0 auto;\n}\n\n.sztb-tab {\n  padding: 5px 10px;\n  border: none;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: var(--sztb-text-dim);\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  cursor: pointer;\n  border-radius: 6px 6px 0 0;\n  white-space: nowrap;\n}\n\n.sztb-tab:hover {\n  color: var(--sztb-text);\n  background: var(--sztb-bg-alt);\n}\n\n.sztb-tab[aria-selected="true"] {\n  color: var(--sztb-accent);\n  border-bottom-color: var(--sztb-accent);\n  font-weight: 600;\n}\n\n/**\n * 站点组与公共组之间的分组竖线。\n *\n * - `align-self: center` 而不是 `stretch`：标签按钮自带上下内边距，\n *   竖线只有它们高度的一部分才像「分组线」而不是「分割框」。\n * - 用固定 px 高度（约标签按钮高度的 60%）而不是百分比：\n *   `flex-wrap` 换行后每行的行高由内容决定，百分比会跟着抖。\n * - `flex: 0 0 auto` 防止它在窄面板里被压扁。\n * - 标签栏本身有 `gap: 2px`，所以左右各留 4px 即可得到 6px 的视觉间距。\n */\n.sztb-tab-sep {\n  align-self: center;\n  flex: 0 0 auto;\n  width: 1px;\n  height: 14px;\n  margin: 0 4px;\n  background: var(--sztb-border);\n}\n\n/* ---------------------------------------------------------- 内容区 */\n.sztb-body {\n  flex: 1 1 auto;\n  overflow: auto;\n  padding: 10px;\n}\n\n.sztb-pane {\n  display: none;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.sztb-pane[data-active="true"] {\n  display: flex;\n}\n\n/* ---------------------------------------------------------- 表单控件 */\n.sztb-row {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 7px 8px;\n  border-radius: 6px;\n}\n\n.sztb-row:hover {\n  background: var(--sztb-bg-alt);\n}\n\n.sztb-row input[type="checkbox"] {\n  flex: 0 0 auto;\n  margin: 2px 0 0;\n  width: 15px;\n  height: 15px;\n  accent-color: var(--sztb-accent);\n  cursor: pointer;\n}\n\n.sztb-row-main {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.sztb-row-label {\n  display: block;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  cursor: pointer;\n}\n\n.sztb-row-desc {\n  display: block;\n  color: var(--sztb-text-dim);\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  margin-top: 1px;\n  word-break: break-word;\n}\n\n.sztb-risk {\n  display: inline-block;\n  margin-left: 6px;\n  padding: 0 5px;\n  border-radius: 4px;\n  font-size: calc(11px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  vertical-align: 1px;\n}\n\n.sztb-risk[data-risk="trace"] {\n  background: rgba(245, 166, 35, 0.16);\n  color: #b3730a;\n}\n\n.sztb-risk[data-risk="irreversible"] {\n  background: rgba(229, 72, 77, 0.14);\n  color: var(--sztb-danger);\n}\n\n.sztb-field {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  margin-bottom: 10px;\n  padding: 0 8px;\n}\n\n.sztb-field-label {\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  color: var(--sztb-text);\n}\n\n/* 配置项提示：单独一行，紧跟在标签下面（不塞进输入框里） */\n.sztb-field-desc {\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  line-height: 1.45;\n  color: var(--sztb-text-dim);\n  word-break: break-word;\n}\n\n.sztb-input,\n.sztb-select {\n  width: 100%;\n  padding: 5px 8px;\n  border: 1px solid var(--sztb-border);\n  border-radius: 6px;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  font-family: inherit;\n  color: var(--sztb-text);\n  background: var(--sztb-bg);\n  box-sizing: border-box;\n}\n\n.sztb-input:focus,\n.sztb-select:focus {\n  outline: none;\n  border-color: var(--sztb-accent);\n}\n\n/* 空值时显示的灰色默认值 */\n.sztb-input::placeholder {\n  color: var(--sztb-text-dim);\n  opacity: 0.8;\n}\n\n.sztb-select {\n  cursor: pointer;\n}\n\n/* 校验提示：校验通过时用 hidden 收起来，不占高度 */\n.sztb-field-hint {\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  line-height: 1.45;\n  color: #b3730a;\n}\n\n[hidden].sztb-field,\n.sztb-field-hint[hidden] {\n  display: none;\n}\n\n.sztb-field[data-invalid="true"] .sztb-input,\n.sztb-field[data-invalid="true"] .sztb-select {\n  border-color: #d9a340;\n}\n\n.sztb-btn {\n  padding: 5px 12px;\n  border: 1px solid var(--sztb-border);\n  border-radius: 6px;\n  background: var(--sztb-bg);\n  color: var(--sztb-text);\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  font-family: inherit;\n  cursor: pointer;\n}\n\n.sztb-btn:hover {\n  background: var(--sztb-bg-alt);\n}\n\n.sztb-btn[data-variant="primary"] {\n  background: var(--sztb-accent);\n  border-color: var(--sztb-accent);\n  color: #fff;\n}\n\n.sztb-btn[data-variant="primary"]:hover {\n  background: var(--sztb-accent-hover);\n}\n\n.sztb-btn[data-variant="danger"] {\n  background: var(--sztb-danger);\n  border-color: var(--sztb-danger);\n  color: #fff;\n}\n\n.sztb-group-title {\n  margin: 10px 0 2px;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  color: var(--sztb-text-dim);\n}\n\n.sztb-group-title:first-child {\n  margin-top: 0;\n}\n\n.sztb-empty {\n  padding: 16px 8px;\n  text-align: center;\n  color: var(--sztb-text-dim);\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n}\n\n/* 段首说明文字：站点自己的设置标签页用它交代门禁规则 */\n.sztb-note {\n  margin: 0 0 8px;\n  padding: 7px 9px;\n  border-left: 2px solid var(--sztb-border);\n  border-radius: 0 5px 5px 0;\n  background: var(--sztb-bg-alt);\n  color: var(--sztb-text-dim);\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  line-height: 1.6;\n}\n\n/* ---------------------------------------------------------- 日志面板 */\n.sztb-log {\n  font-family: Consolas, "Cascadia Mono", monospace;\n  font-size: calc(11.5px * var(--sztb-font-scale, 1));\n  line-height: 1.6;\n  white-space: pre-wrap;\n  word-break: break-all;\n  margin: 0;\n  flex: 1 1 auto;\n}\n\n.sztb-log-line[data-level="warn"] {\n  color: #b3730a;\n}\n\n.sztb-log-line[data-level="error"] {\n  color: var(--sztb-danger);\n}\n\n.sztb-log-line[data-level="debug"] {\n  color: var(--sztb-text-dim);\n}\n\n.sztb-toolbar {\n  display: flex;\n  gap: 6px;\n  flex: 0 0 auto;\n  align-items: center;\n}\n\n/* ---------------------------------------------------------- Toast */\n.sztb-toasts {\n  position: fixed;\n  z-index: 2147483003;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  align-items: flex-end;\n  pointer-events: none;\n}\n\n.sztb-toast {\n  max-width: 260px;\n  padding: 7px 11px;\n  border-radius: 7px;\n  background: rgba(31, 35, 41, 0.94);\n  color: #fff;\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);\n  animation: sztb-toast-in 0.16s ease;\n  word-break: break-word;\n}\n\n.sztb-toast[data-kind="error"] {\n  background: var(--sztb-danger);\n}\n\n.sztb-toast[data-kind="warn"] {\n  background: #b3730a;\n}\n\n.sztb-toast[data-kind="success"] {\n  background: var(--sztb-ok);\n}\n\n@keyframes sztb-toast-in {\n  from {\n    opacity: 0;\n    transform: translateY(-6px);\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n\n/* ---------------------------------------------------------- 确认框 */\n.sztb-modal-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483002;\n  background: rgba(0, 0, 0, 0.35);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.sztb-modal {\n  width: 300px;\n  max-width: calc(100vw - 32px);\n  background: var(--sztb-bg);\n  border-radius: 10px;\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n  overflow: hidden;\n}\n\n.sztb-modal-title {\n  padding: 12px 14px 0;\n  font-weight: 600;\n  font-size: calc(13.5px * var(--sztb-font-scale, 1));\n}\n\n.sztb-modal-title[data-danger="true"] {\n  color: var(--sztb-danger);\n}\n\n.sztb-modal-body {\n  padding: 8px 14px 14px;\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  color: var(--sztb-text-dim);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n.sztb-modal-foot {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 10px 14px;\n  background: var(--sztb-bg-alt);\n  border-top: 1px solid var(--sztb-border);\n}\n\n/* ------------------------------------------ 登录态失效（全屏提示） */\n/* 比确认框更重：遮罩再深一点、层级再高一点（万一确认框正开着） */\n.sztb-auth-mask {\n  z-index: 2147483003;\n  background: rgba(0, 0, 0, 0.45);\n}\n\n/* 正文比确认框长，放宽一行；窄屏仍受 max-width 约束 */\n.sztb-auth-box {\n  width: 360px;\n}\n\n/* ---------------------------------------------------------- 缩放手柄 */\n.sztb-resize {\n  position: absolute;\n  right: 0;\n  bottom: 0;\n  width: 14px;\n  height: 14px;\n  cursor: nwse-resize;\n  background: linear-gradient(\n    135deg,\n    transparent 0 50%,\n    var(--sztb-border) 50% 60%,\n    transparent 60% 72%,\n    var(--sztb-border) 72% 82%,\n    transparent 82%\n  );\n}\n\n/* ---- 监视页（UOOC【监视】标签页）：进度条 + 逐题表格 ---- */\n\n.sztb-bar {\n  height: 8px;\n  border-radius: 4px;\n  background: var(--sztb-bg-alt);\n  border: 1px solid var(--sztb-border);\n  overflow: hidden;\n}\n\n.sztb-bar-fill {\n  height: 100%;\n  background: var(--sztb-accent);\n  transition: width 0.2s ease;\n}\n\n.sztb-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n}\n\n.sztb-table th,\n.sztb-table td {\n  padding: 3px 6px;\n  border-bottom: 1px solid var(--sztb-border);\n  text-align: left;\n  vertical-align: top;\n  word-break: break-all;\n}\n\n.sztb-table th {\n  color: var(--sztb-text-dim);\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n/* ---- 课程任务点分层列表（UOOC【监视】页 §E.2）---- */\n\n.sztb-tree {\n  max-height: 240px;\n  overflow-y: auto;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  border: 1px solid var(--sztb-border);\n  border-radius: 4px;\n  padding: 2px 0;\n}\n\n.sztb-tree-row {\n  display: flex;\n  gap: 4px;\n  padding: 1px 4px;\n  line-height: 1.5;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.sztb-tree-row[data-current="true"] {\n  background: var(--sztb-bg-alt);\n  box-shadow: inset 2px 0 0 var(--sztb-accent);\n  font-weight: 600;\n}\n\n.sztb-tree-mark {\n  flex: none;\n  width: 1.1em;\n}\n\n/* ---- 提示流与接管状态（UOOC【监视】页第一块 / 右上角 Toast，用户 m02281）---- */\n\n.sztb-status-line {\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  line-height: 1.5;\n  word-break: break-word;\n}\n\n.sztb-notices {\n  max-height: 200px;\n  overflow-y: auto;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  border: 1px solid var(--sztb-border);\n  border-radius: 4px;\n  padding: 2px 4px;\n}\n\n.sztb-notice-row {\n  display: flex;\n  gap: 5px;\n  line-height: 1.6;\n}\n\n.sztb-notice-time {\n  flex: none;\n  color: var(--sztb-text-dim);\n  font-variant-numeric: tabular-nums;\n}\n\n.sztb-notice-kind {\n  flex: none;\n  width: 1em;\n  text-align: center;\n}\n\n.sztb-notice-row[data-kind="warn"] .sztb-notice-kind {\n  color: #b3730a;\n}\n\n.sztb-notice-row[data-kind="error"] .sztb-notice-kind {\n  color: var(--sztb-danger);\n}\n\n.sztb-notice-row[data-kind="success"] .sztb-notice-kind {\n  color: var(--sztb-ok);\n}\n\n.sztb-notice-text {\n  word-break: break-word;\n}\n\n/* sticky Toast：多一个「×」，点掉才走 */\n.sztb-toast {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n}\n\n.sztb-toast-text {\n  flex: 1;\n}\n\n.sztb-toast-close {\n  flex: none;\n  cursor: pointer;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font-size: calc(14px * var(--sztb-font-scale, 1));\n  line-height: 1;\n  padding: 0 0 0 2px;\n  opacity: 0.75;\n}\n\n.sztb-toast-close:hover {\n  opacity: 1;\n}\n';
+  var style_default = '/* ============================================================\n   深大人工具箱 —— 悬浮窗基础样式\n   本文件被 esbuild 以 --loader:.css=text 打成字符串，\n   运行时整段塞进 shadow root 的 <style>。\n   因为处在 Shadow DOM 内，天然不受宿主页面 CSS 影响，\n   反向也绝不会污染宿主页面。\n   ============================================================ */\n\n:host,\n.sztb-root {\n  --sztb-accent: #1e6fff;\n  --sztb-accent-hover: #175be0;\n  --sztb-bg: #ffffff;\n  --sztb-bg-alt: #f5f6f8;\n  --sztb-border: #e3e5e9;\n  --sztb-text: #1f2329;\n  --sztb-text-dim: #8a9099;\n  --sztb-danger: #e5484d;\n  --sztb-warn: #f5a623;\n  --sztb-ok: #30a46c;\n\n  all: initial;\n  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  line-height: 1.5;\n  color: var(--sztb-text);\n  box-sizing: border-box;\n}\n\n.sztb-root *,\n.sztb-root *::before,\n.sztb-root *::after {\n  box-sizing: border-box;\n}\n\n:host([data-theme="dark"]),\n:host([data-theme="dark"]) .sztb-root {\n  color-scheme: dark;\n  --sztb-bg: #181d27;\n  --sztb-bg-alt: #212837;\n  --sztb-border: #3a455a;\n  --sztb-text: #edf1f9;\n  --sztb-text-dim: #abb7cc;\n  --sztb-accent: #74a5ff;\n  --sztb-accent-hover: #91b8ff;\n  --sztb-warn: #f9bc59;\n  --sztb-danger: #ff777b;\n  --sztb-ok: #55ca91;\n}\n\n@media (prefers-color-scheme: dark) {\n  :host([data-theme="system"]),\n  :host([data-theme="system"]) .sztb-root {\n    color-scheme: dark;\n    --sztb-bg: #181d27;\n    --sztb-bg-alt: #212837;\n    --sztb-border: #3a455a;\n    --sztb-text: #edf1f9;\n    --sztb-text-dim: #abb7cc;\n    --sztb-accent: #74a5ff;\n    --sztb-accent-hover: #91b8ff;\n    --sztb-warn: #f9bc59;\n    --sztb-danger: #ff777b;\n    --sztb-ok: #55ca91;\n  }\n}\n\n:host([data-font="large"]),\n:host([data-font="large"]) .sztb-root { --sztb-font-scale: 1.14; }\n:host([data-density="compact"]) .sztb-body { padding: 6px; }\n:host([data-motion="reduce"]) .sztb-root * { transition: none !important; animation: none !important; }\n@media (prefers-reduced-motion: reduce) {\n  .sztb-root * { transition: none !important; animation: none !important; }\n}\n\n/* ---------------------------------------------------------- 悬浮球 */\n.sztb-ball {\n  position: fixed;\n  z-index: 2147483000;\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  background: var(--sztb-accent);\n  color: #fff;\n  display: none;\n  align-items: center;\n  justify-content: center;\n  font-size: calc(15px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  cursor: grab;\n  user-select: none;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);\n  transition: transform 0.15s ease, background 0.15s ease;\n}\n\n.sztb-root[data-collapsed="true"] .sztb-ball {\n  display: flex;\n}\n\n.sztb-ball:hover {\n  background: var(--sztb-accent-hover);\n  transform: scale(1.06);\n}\n\n.sztb-ball:active {\n  cursor: grabbing;\n}\n\n/* ---------------------------------------------------------- 面板 */\n.sztb-panel {\n  position: fixed;\n  z-index: 2147483001;\n  display: flex;\n  flex-direction: column;\n  background: var(--sztb-bg);\n  border: 1px solid var(--sztb-border);\n  border-radius: 10px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);\n  overflow: hidden;\n  min-width: 260px;\n  min-height: 180px;\n}\n\n.sztb-root[data-collapsed="true"] .sztb-panel {\n  display: none;\n}\n\n/* 悬浮窗震动：提醒用户看面板（配置失效时由 PanelApi.shake() 触发） */\n.sztb-shake {\n  animation: sztb-shake 0.4s ease-in-out;\n}\n\n@keyframes sztb-shake {\n  0%, 100% { transform: translateX(0); }\n  20% { transform: translateX(-6px); }\n  40% { transform: translateX(6px); }\n  60% { transform: translateX(-4px); }\n  80% { transform: translateX(4px); }\n}\n\n/* activateTab 带锚点定位时，短暂高亮目标区块 */\n.sztb-reveal {\n  animation: sztb-reveal 1.6s ease;\n  border-radius: 6px;\n}\n\n@keyframes sztb-reveal {\n  0%, 100% { background-color: transparent; box-shadow: none; }\n  15%, 65% { background-color: rgba(30, 111, 255, 0.12); box-shadow: 0 0 0 2px var(--sztb-accent); }\n}\n\n/* ---------------------------------------------------------- 标题栏 */\n.sztb-head {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 10px;\n  background: var(--sztb-bg-alt);\n  border-bottom: 1px solid var(--sztb-border);\n  cursor: move;\n  user-select: none;\n  flex: 0 0 auto;\n}\n\n.sztb-title {\n  flex: 1 1 auto;\n  font-weight: 600;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.sztb-site {\n  color: var(--sztb-text-dim);\n  font-weight: 400;\n}\n\n.sztb-iconbtn {\n  flex: 0 0 auto;\n  width: 22px;\n  height: 22px;\n  padding: 0;\n  border: none;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--sztb-text-dim);\n  font-size: calc(14px * var(--sztb-font-scale, 1));\n  line-height: 1;\n  cursor: pointer;\n}\n\n.sztb-iconbtn:hover {\n  background: rgba(0, 0, 0, 0.07);\n  color: var(--sztb-text);\n}\n\n/* ---------------------------------------------------------- 标签栏 */\n.sztb-tabbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 2px;\n  padding: 6px 8px 0;\n  border-bottom: 1px solid var(--sztb-border);\n  background: var(--sztb-bg);\n  flex: 0 0 auto;\n}\n\n.sztb-tab {\n  padding: 5px 10px;\n  border: none;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: var(--sztb-text-dim);\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  cursor: pointer;\n  border-radius: 6px 6px 0 0;\n  white-space: nowrap;\n}\n\n.sztb-tab:hover {\n  color: var(--sztb-text);\n  background: var(--sztb-bg-alt);\n}\n\n.sztb-tab[aria-selected="true"] {\n  color: var(--sztb-accent);\n  border-bottom-color: var(--sztb-accent);\n  font-weight: 600;\n}\n\n/**\n * 站点组与公共组之间的分组竖线。\n *\n * - `align-self: center` 而不是 `stretch`：标签按钮自带上下内边距，\n *   竖线只有它们高度的一部分才像「分组线」而不是「分割框」。\n * - 用固定 px 高度（约标签按钮高度的 60%）而不是百分比：\n *   `flex-wrap` 换行后每行的行高由内容决定，百分比会跟着抖。\n * - `flex: 0 0 auto` 防止它在窄面板里被压扁。\n * - 标签栏本身有 `gap: 2px`，所以左右各留 4px 即可得到 6px 的视觉间距。\n */\n.sztb-tab-sep {\n  align-self: center;\n  flex: 0 0 auto;\n  width: 1px;\n  height: 14px;\n  margin: 0 4px;\n  background: var(--sztb-border);\n}\n\n/* ---------------------------------------------------------- 内容区 */\n.sztb-body {\n  flex: 1 1 auto;\n  overflow: auto;\n  padding: 10px;\n}\n\n.sztb-pane {\n  display: none;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.sztb-pane[data-active="true"] {\n  display: flex;\n}\n\n/* ---------------------------------------------------------- 表单控件 */\n.sztb-row {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 7px 8px;\n  border-radius: 6px;\n}\n\n.sztb-row:hover {\n  background: var(--sztb-bg-alt);\n}\n\n.sztb-row input[type="checkbox"] {\n  flex: 0 0 auto;\n  margin: 2px 0 0;\n  width: 15px;\n  height: 15px;\n  accent-color: var(--sztb-accent);\n  cursor: pointer;\n}\n\n.sztb-row-main {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.sztb-row-label {\n  display: block;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  cursor: pointer;\n}\n\n.sztb-row-desc {\n  display: block;\n  color: var(--sztb-text-dim);\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  margin-top: 1px;\n  word-break: break-word;\n}\n\n.sztb-risk {\n  display: inline-block;\n  margin-left: 6px;\n  padding: 0 5px;\n  border-radius: 4px;\n  font-size: calc(11px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  vertical-align: 1px;\n}\n\n.sztb-risk[data-risk="trace"] {\n  background: rgba(245, 166, 35, 0.16);\n  color: #b3730a;\n}\n\n.sztb-risk[data-risk="irreversible"] {\n  background: rgba(229, 72, 77, 0.14);\n  color: var(--sztb-danger);\n}\n\n.sztb-field {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  margin-bottom: 10px;\n  padding: 0 8px;\n}\n\n.sztb-field-label {\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  color: var(--sztb-text);\n}\n\n/* 配置项提示：单独一行，紧跟在标签下面（不塞进输入框里） */\n.sztb-field-desc {\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  line-height: 1.45;\n  color: var(--sztb-text-dim);\n  word-break: break-word;\n}\n\n.sztb-field-desc[data-kind="error"] {\n  color: var(--sztb-danger);\n}\n\n.sztb-input,\n.sztb-select {\n  width: 100%;\n  padding: 5px 8px;\n  border: 1px solid var(--sztb-border);\n  border-radius: 6px;\n  font-size: calc(13px * var(--sztb-font-scale, 1));\n  font-family: inherit;\n  color: var(--sztb-text);\n  background: var(--sztb-bg);\n  box-sizing: border-box;\n}\n\n.sztb-input:focus,\n.sztb-select:focus {\n  outline: none;\n  border-color: var(--sztb-accent);\n}\n\n/* 空值时显示的灰色默认值 */\n.sztb-input::placeholder {\n  color: var(--sztb-text-dim);\n  opacity: 0.8;\n}\n\n.sztb-select {\n  cursor: pointer;\n}\n\n/* 数字步进器：左「−」右「＋」，中间是可输入数值的输入框 */\n.sztb-stepper {\n  display: flex;\n  align-items: stretch;\n  width: 100%;\n  min-width: 0;\n}\n\n.sztb-stepper > .sztb-input {\n  flex: 1 1 auto;\n  width: auto;\n  min-width: 0;\n  border-radius: 0;\n  text-align: center;\n  -moz-appearance: textfield;\n  appearance: textfield;\n}\n\n.sztb-stepper > .sztb-input::-webkit-outer-spin-button,\n.sztb-stepper > .sztb-input::-webkit-inner-spin-button {\n  -webkit-appearance: none;\n  margin: 0;\n}\n\n.sztb-stepper-btn {\n  flex: 0 0 auto;\n  width: 30px;\n  padding: 0;\n  border: 1px solid var(--sztb-border);\n  background: var(--sztb-bg-alt);\n  color: var(--sztb-text);\n  font-size: calc(15px * var(--sztb-font-scale, 1));\n  line-height: 1;\n  cursor: pointer;\n}\n\n.sztb-stepper-btn:first-child {\n  border-radius: 6px 0 0 6px;\n  border-right: 0;\n}\n\n.sztb-stepper-btn:last-child {\n  border-radius: 0 6px 6px 0;\n  border-left: 0;\n}\n\n.sztb-stepper-btn:hover:not(:disabled) {\n  background: var(--sztb-bg);\n  color: var(--sztb-accent);\n}\n\n.sztb-stepper-btn:disabled {\n  opacity: 0.4;\n  cursor: default;\n}\n\n/* 一行并排两个配置项（例如「单次超时」+「并发请求」） */\n.sztb-field-row {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n}\n\n.sztb-field-row > .sztb-field {\n  flex: 1 1 0;\n  min-width: 0;\n}\n\n/* 校验提示：校验通过时用 hidden 收起来，不占高度 */\n.sztb-field-hint {\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  line-height: 1.45;\n  color: #b3730a;\n}\n\n[hidden].sztb-field,\n.sztb-field-hint[hidden] {\n  display: none;\n}\n\n.sztb-field[data-invalid="true"] .sztb-input,\n.sztb-field[data-invalid="true"] .sztb-select {\n  border-color: #d9a340;\n}\n\n.sztb-btn {\n  padding: 5px 12px;\n  border: 1px solid var(--sztb-border);\n  border-radius: 6px;\n  background: var(--sztb-bg);\n  color: var(--sztb-text);\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  font-family: inherit;\n  cursor: pointer;\n}\n\n.sztb-btn:hover {\n  background: var(--sztb-bg-alt);\n}\n\n.sztb-btn[data-variant="primary"] {\n  background: var(--sztb-accent);\n  border-color: var(--sztb-accent);\n  color: #fff;\n}\n\n.sztb-btn[data-variant="primary"]:hover {\n  background: var(--sztb-accent-hover);\n}\n\n.sztb-btn[data-variant="danger"] {\n  background: var(--sztb-danger);\n  border-color: var(--sztb-danger);\n  color: #fff;\n}\n\n.sztb-group-title {\n  margin: 10px 0 2px;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  color: var(--sztb-text-dim);\n}\n\n.sztb-group-title:first-child {\n  margin-top: 0;\n}\n\n.sztb-empty {\n  padding: 16px 8px;\n  text-align: center;\n  color: var(--sztb-text-dim);\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n}\n\n/* 段首说明文字：站点自己的设置标签页用它交代门禁规则 */\n.sztb-note {\n  margin: 0 0 8px;\n  padding: 7px 9px;\n  border-left: 2px solid var(--sztb-border);\n  border-radius: 0 5px 5px 0;\n  background: var(--sztb-bg-alt);\n  color: var(--sztb-text-dim);\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  line-height: 1.6;\n}\n\n/* ---------------------------------------------------------- 日志面板 */\n.sztb-log {\n  font-family: Consolas, "Cascadia Mono", monospace;\n  font-size: calc(11.5px * var(--sztb-font-scale, 1));\n  line-height: 1.6;\n  white-space: pre-wrap;\n  word-break: break-all;\n  margin: 0;\n  flex: 1 1 auto;\n}\n\n.sztb-log-line[data-level="warn"] {\n  color: #b3730a;\n}\n\n.sztb-log-line[data-level="error"] {\n  color: var(--sztb-danger);\n}\n\n.sztb-log-line[data-level="debug"] {\n  color: var(--sztb-text-dim);\n}\n\n.sztb-toolbar {\n  display: flex;\n  gap: 6px;\n  flex: 0 0 auto;\n  align-items: center;\n}\n\n/* ---------------------------------------------------------- Toast */\n.sztb-toasts {\n  position: fixed;\n  z-index: 2147483003;\n  left: 50%;\n  bottom: 24px;\n  transform: translateX(-50%);\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  align-items: center;\n  max-width: min(480px, calc(100vw - 24px));\n  pointer-events: none;\n}\n\n.sztb-toast {\n  pointer-events: auto;\n  max-width: 100%;\n  padding: 7px 11px;\n  border-radius: 7px;\n  background: rgba(31, 35, 41, 0.94);\n  color: #fff;\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);\n  animation: sztb-toast-in 0.16s ease;\n  word-break: break-word;\n}\n\n.sztb-toast[data-kind="error"] {\n  background: var(--sztb-danger);\n}\n\n.sztb-toast[data-kind="warn"] {\n  background: #b3730a;\n}\n\n.sztb-toast[data-kind="success"] {\n  background: var(--sztb-ok);\n}\n\n@keyframes sztb-toast-in {\n  from {\n    opacity: 0;\n    transform: translateY(6px);\n  }\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n\n/* ---------------------------------------------------------- 确认框 */\n.sztb-modal-mask {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483002;\n  background: rgba(0, 0, 0, 0.35);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.sztb-modal {\n  width: 300px;\n  max-width: calc(100vw - 32px);\n  background: var(--sztb-bg);\n  border-radius: 10px;\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n  overflow: hidden;\n}\n\n.sztb-modal-title {\n  padding: 12px 14px 0;\n  font-weight: 600;\n  font-size: calc(13.5px * var(--sztb-font-scale, 1));\n}\n\n.sztb-modal-title[data-danger="true"] {\n  color: var(--sztb-danger);\n}\n\n.sztb-modal-body {\n  padding: 8px 14px 14px;\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  color: var(--sztb-text-dim);\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n.sztb-modal-foot {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 10px 14px;\n  background: var(--sztb-bg-alt);\n  border-top: 1px solid var(--sztb-border);\n}\n\n/* ------------------------------------------ 登录态失效（全屏提示） */\n/* 比确认框更重：遮罩再深一点、层级再高一点（万一确认框正开着） */\n.sztb-auth-mask {\n  z-index: 2147483003;\n  background: rgba(0, 0, 0, 0.45);\n}\n\n/* 正文比确认框长，放宽一行；窄屏仍受 max-width 约束 */\n.sztb-auth-box {\n  width: 360px;\n}\n\n/* ---------------------------------------------------------- 缩放手柄 */\n.sztb-resize {\n  position: absolute;\n  right: 0;\n  bottom: 0;\n  width: 14px;\n  height: 14px;\n  cursor: nwse-resize;\n  background: linear-gradient(\n    135deg,\n    transparent 0 50%,\n    var(--sztb-border) 50% 60%,\n    transparent 60% 72%,\n    var(--sztb-border) 72% 82%,\n    transparent 82%\n  );\n}\n\n/* ---- 监视页（UOOC【监视】标签页）：进度条 + 逐题表格 ---- */\n\n.sztb-bar {\n  height: 8px;\n  border-radius: 4px;\n  background: var(--sztb-bg-alt);\n  border: 1px solid var(--sztb-border);\n  overflow: hidden;\n}\n\n.sztb-bar-fill {\n  height: 100%;\n  background: var(--sztb-accent);\n  transition: width 0.2s ease;\n}\n\n.sztb-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n}\n\n.sztb-table th,\n.sztb-table td {\n  padding: 3px 6px;\n  border-bottom: 1px solid var(--sztb-border);\n  text-align: left;\n  vertical-align: top;\n  word-break: break-all;\n}\n\n.sztb-table th {\n  color: var(--sztb-text-dim);\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n/* ---- 课程任务点分层列表（UOOC【监视】页 §E.2）---- */\n\n.sztb-tree {\n  max-height: 240px;\n  overflow-y: auto;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  border: 1px solid var(--sztb-border);\n  border-radius: 4px;\n  padding: 2px 0;\n}\n\n.sztb-tree-row {\n  display: flex;\n  gap: 4px;\n  padding: 1px 4px;\n  line-height: 1.5;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.sztb-tree-row[data-current="true"] {\n  background: var(--sztb-bg-alt);\n  box-shadow: inset 2px 0 0 var(--sztb-accent);\n  font-weight: 600;\n}\n\n.sztb-tree-mark {\n  flex: none;\n  width: 1.1em;\n}\n\n/* ---- 提示流与接管状态（UOOC【监视】页第一块 / 右上角 Toast，用户 m02281）---- */\n\n.sztb-status-line {\n  font-size: calc(12.5px * var(--sztb-font-scale, 1));\n  font-weight: 600;\n  line-height: 1.5;\n  word-break: break-word;\n}\n\n.sztb-notices {\n  max-height: 200px;\n  overflow-y: auto;\n  font-size: calc(12px * var(--sztb-font-scale, 1));\n  border: 1px solid var(--sztb-border);\n  border-radius: 4px;\n  padding: 2px 4px;\n}\n\n.sztb-notice-row {\n  display: flex;\n  gap: 5px;\n  line-height: 1.6;\n}\n\n.sztb-notice-time {\n  flex: none;\n  color: var(--sztb-text-dim);\n  font-variant-numeric: tabular-nums;\n}\n\n.sztb-notice-kind {\n  flex: none;\n  width: 1em;\n  text-align: center;\n}\n\n.sztb-notice-row[data-kind="warn"] .sztb-notice-kind {\n  color: #b3730a;\n}\n\n.sztb-notice-row[data-kind="error"] .sztb-notice-kind {\n  color: var(--sztb-danger);\n}\n\n.sztb-notice-row[data-kind="success"] .sztb-notice-kind {\n  color: var(--sztb-ok);\n}\n\n.sztb-notice-text {\n  word-break: break-word;\n}\n\n/* sticky Toast：多一个「×」，点掉才走 */\n.sztb-toast {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n}\n\n.sztb-toast-text {\n  flex: 1;\n}\n\n.sztb-toast-close {\n  flex: none;\n  cursor: pointer;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font-size: calc(14px * var(--sztb-font-scale, 1));\n  line-height: 1;\n  padding: 0 0 0 2px;\n  opacity: 0.75;\n}\n\n.sztb-toast-close:hover {\n  opacity: 1;\n}\n';
 
   // src/common/core/log.ts
   var LEVEL_RANK = { debug: 10, info: 20, warn: 30, error: 40 };
@@ -363,7 +363,7 @@
       this.body = el("div", { class: "sztb-body" });
       this.tabbar.addEventListener("keydown", (event) => {
         const tabs = [...this.tabbar.querySelectorAll('[role="tab"]')];
-        const index = tabs.findIndex((button2) => button2 === event.target);
+        const index = tabs.findIndex((button3) => button3 === event.target);
         if (index < 0) return;
         const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) : event.key === "ArrowRight" ? tabs[(index + 1) % tabs.length] : event.key === "ArrowLeft" ? tabs[(index + tabs.length - 1) % tabs.length] : void 0;
         const id = next?.dataset["tab"];
@@ -386,7 +386,7 @@
       const id = `sztb-tab-${tab.id}`;
       const style = tab.css ? el("style", { text: tab.css }) : void 0;
       if (style) this.shadowRoot.appendChild(style);
-      const button2 = el("button", {
+      const button3 = el("button", {
         class: "sztb-tab",
         text: tab.title,
         attrs: {
@@ -400,7 +400,7 @@
         },
         on: { click: () => this.activate(tab.id) }
       });
-      this.tabbar.appendChild(button2);
+      this.tabbar.appendChild(button3);
       const pane = el("div", {
         class: "sztb-pane",
         attrs: { role: "tabpanel", id: `${id}-panel`, "aria-labelledby": id, tabindex: 0 },
@@ -415,11 +415,21 @@
         log.error(`标签页 ${tab.id} 挂载失败`, err);
         pane.appendChild(el("div", { class: "sztb-empty", text: `该标签页加载失败：${String(err)}` }));
       }
-      this.mounted.set(tab.id, { button: button2, style, pane, dispose });
+      this.mounted.set(tab.id, { button: button3, style, pane, dispose });
     }
-    /** 切到某个标签页 */
-    activate(tabId) {
-      if (this.select(tabId)) this.onActivate(tabId);
+    /** 切到某个标签页；给了 `anchorSelector` 就再滚到该标签页里的对应位置并高亮 */
+    activate(tabId, anchorSelector) {
+      if (!this.select(tabId)) return;
+      this.onActivate(tabId);
+      if (anchorSelector === void 0) return;
+      const pane = this.mounted.get(tabId)?.pane;
+      const target = pane?.querySelector(anchorSelector);
+      if (target === void 0 || target === null) return;
+      target.scrollIntoView({ block: "center", behavior: "smooth" });
+      target.classList.remove("sztb-reveal");
+      void target.offsetWidth;
+      target.classList.add("sztb-reveal");
+      window.setTimeout(() => target.classList.remove("sztb-reveal"), 1600);
     }
     select(tabId) {
       const next = this.mounted.get(tabId);
@@ -531,6 +541,7 @@
   // src/common/ui/widgets/toast.ts
   var DEFAULT_DURATION = 2600;
   var MAX_STICKY = 3;
+  var SLIDE_MS = 200;
   var ToastStack = class {
     host;
     root;
@@ -542,7 +553,6 @@
       this.root = el("div", { class: "sztb-toasts" });
       this.host = el("div", { class: "sztb-root" }, this.root);
       shadowRoot.appendChild(this.host);
-      this.reposition();
     }
     show(message, kind = "info", options = {}) {
       const isSticky = options.sticky === true;
@@ -562,8 +572,7 @@
         });
         node.appendChild(close);
       }
-      this.root.appendChild(node);
-      this.reposition();
+      this.root.prepend(node);
       if (isSticky) {
         this.sticky.push(node);
         while (this.sticky.length > MAX_STICKY) {
@@ -575,8 +584,7 @@
       }
       const timer2 = window.setTimeout(() => {
         this.timers.delete(timer2);
-        node.remove();
-        this.reposition();
+        this.removeNode(node);
       }, options.durationMs ?? DEFAULT_DURATION);
       this.timers.add(timer2);
       return () => {
@@ -589,13 +597,32 @@
     dismiss(node) {
       const i = this.sticky.indexOf(node);
       if (i >= 0) this.sticky.splice(i, 1);
-      node.remove();
-      this.reposition();
+      this.removeNode(node);
     }
-    /** 跟随悬浮球/面板位置显示（简化：固定右上角，避让面板宽度） */
-    reposition() {
-      this.root.style.setProperty("top", "10px");
-      this.root.style.setProperty("right", "10px");
+    /** 移除节点；上方提示用 FLIP 下滑补位 */
+    removeNode(node) {
+      if (!node.isConnected) return;
+      const siblings = [...this.root.children].filter(
+        (child) => child instanceof HTMLElement && child !== node
+      );
+      const before = /* @__PURE__ */ new Map();
+      for (const sibling of siblings) before.set(sibling, sibling.getBoundingClientRect().top);
+      node.remove();
+      if (siblings.length === 0) return;
+      const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      for (const sibling of siblings) {
+        const oldTop = before.get(sibling);
+        if (oldTop === void 0) continue;
+        const delta = oldTop - sibling.getBoundingClientRect().top;
+        if (delta === 0) continue;
+        if (typeof sibling.animate === "function") {
+          sibling.animate(
+            [{ transform: `translateY(${String(delta)}px)` }, { transform: "translateY(0)" }],
+            { duration: SLIDE_MS, easing: "ease-out" }
+          );
+        }
+      }
     }
     destroy() {
       for (const t of this.timers) window.clearTimeout(t);
@@ -654,7 +681,7 @@
         }
         if (ev.key !== "Tab") return;
         const focused = shadowRoot.activeElement;
-        const index = buttons.findIndex((button2) => button2 === focused);
+        const index = buttons.findIndex((button3) => button3 === focused);
         const next = ev.shiftKey ? index - 1 : index + 1;
         if (index >= 0 && next >= 0 && next < buttons.length) return;
         ev.preventDefault();
@@ -960,6 +987,20 @@
       );
     });
     window.addEventListener("resize", applyGeometry);
+    let shakeTimer;
+    function shakeWindow() {
+      ball.classList.remove("sztb-shake");
+      panelEl.classList.remove("sztb-shake");
+      const target = collapsed ? ball : panelEl;
+      void target.offsetWidth;
+      target.classList.add("sztb-shake");
+      if (shakeTimer !== void 0) window.clearTimeout(shakeTimer);
+      shakeTimer = window.setTimeout(() => {
+        ball.classList.remove("sztb-shake");
+        panelEl.classList.remove("sztb-shake");
+        shakeTimer = void 0;
+      }, 450);
+    }
     const api = {
       collapse: () => setCollapsed(true),
       expand: () => setCollapsed(false),
@@ -968,9 +1009,11 @@
       confirm: (opts) => showConfirm(shadow, opts),
       alert: (opts) => showModalAlert(shadow, opts),
       alertAuthExpired: () => showAuthAlert(shadow),
-      activateTab: (tabId) => tabView.activate(tabId),
+      activateTab: (tabId, anchorSelector) => tabView.activate(tabId, anchorSelector),
+      shake: shakeWindow,
       destroy: () => {
         window.removeEventListener("resize", applyGeometry);
+        if (shakeTimer !== void 0) window.clearTimeout(shakeTimer);
         closeModalAlerts(shadow);
         try {
           tabView.destroy();
@@ -1167,6 +1210,82 @@ ${options.desc ?? ""}
     return el("div", { class: "sztb-row" }, input2, main2);
   }
 
+  // src/common/ui/widgets/stepper.ts
+  function stepNumber(raw, direction, bounds = {}) {
+    const step = bounds.step !== void 0 && Number.isFinite(bounds.step) && bounds.step > 0 ? bounds.step : 1;
+    const trimmed = raw.trim();
+    const parsed = trimmed === "" ? Number.NaN : Number(trimmed);
+    const base = Number.isFinite(parsed) ? parsed : bounds.fallback ?? bounds.min ?? 0;
+    let next = base + direction * step;
+    next = Math.round(next * 1e6) / 1e6;
+    if (bounds.min !== void 0) next = Math.max(bounds.min, next);
+    if (bounds.max !== void 0) next = Math.min(bounds.max, next);
+    return String(next);
+  }
+  function numberAttr(input2, name) {
+    const raw = input2.getAttribute(name);
+    if (raw === null || raw.trim() === "" || raw === "any") return void 0;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : void 0;
+  }
+  var syncFns = /* @__PURE__ */ new WeakMap();
+  function syncStepper(input2) {
+    syncFns.get(input2)?.();
+  }
+  function attachStepper(input2, options = {}) {
+    const minus = el("button", {
+      class: "sztb-stepper-btn",
+      text: "−",
+      attrs: { type: "button", "aria-label": "减少", title: "减少" }
+    });
+    const plus = el("button", {
+      class: "sztb-stepper-btn",
+      text: "＋",
+      attrs: { type: "button", "aria-label": "增加", title: "增加" }
+    });
+    input2.classList.add("sztb-stepper-input");
+    const wrap = el("div", { class: "sztb-stepper" }, minus, input2, plus);
+    function bounds() {
+      const placeholder = input2.getAttribute("placeholder");
+      const placeholderText = placeholder === null ? "" : placeholder.trim();
+      const fallback = placeholderText !== "" && Number.isFinite(Number(placeholderText)) ? Number(placeholderText) : void 0;
+      return {
+        ...numberAttr(input2, "min") !== void 0 ? { min: numberAttr(input2, "min") } : {},
+        ...numberAttr(input2, "max") !== void 0 ? { max: numberAttr(input2, "max") } : {},
+        ...numberAttr(input2, "step") !== void 0 ? { step: numberAttr(input2, "step") } : {},
+        ...fallback !== void 0 ? { fallback } : {}
+      };
+    }
+    function syncDisabled() {
+      const currentText = input2.value.trim();
+      const current2 = currentText === "" ? Number.NaN : Number(currentText);
+      const min = numberAttr(input2, "min");
+      const max = numberAttr(input2, "max");
+      minus.disabled = input2.disabled || Number.isFinite(current2) && min !== void 0 && current2 <= min;
+      plus.disabled = input2.disabled || Number.isFinite(current2) && max !== void 0 && current2 >= max;
+    }
+    function bump(direction) {
+      if (input2.disabled) return;
+      const b = bounds();
+      const next = stepNumber(input2.value, direction, b);
+      if (next === input2.value) {
+        syncDisabled();
+        return;
+      }
+      input2.value = next;
+      input2.dispatchEvent(new Event("input", { bubbles: true }));
+      options.onStep?.();
+      syncDisabled();
+    }
+    minus.addEventListener("click", () => bump(-1));
+    plus.addEventListener("click", () => bump(1));
+    input2.addEventListener("input", syncDisabled);
+    input2.addEventListener("change", syncDisabled);
+    syncFns.set(input2, syncDisabled);
+    syncDisabled();
+    return wrap;
+  }
+
   // src/common/ui/widgets/settings-form.ts
   function renderValueField(siteId, def) {
     const defaultText = formatValue(def.default);
@@ -1179,29 +1298,32 @@ ${options.desc ?? ""}
       for (const opt of def.options ?? []) {
         control.appendChild(el("option", { text: opt.label, attrs: { value: opt.value } }));
       }
+    } else if (def.kind === "number") {
+      if (def.min !== void 0) control.setAttribute("min", String(def.min));
+      if (def.max !== void 0) control.setAttribute("max", String(def.max));
+      if (def.step !== void 0) control.setAttribute("step", String(def.step));
     }
-    const hint2 = el("div", { class: "sztb-field-hint", attrs: { hidden: true } });
+    const hint3 = el("div", { class: "sztb-field-hint", attrs: { hidden: true } });
     control.id = controlId;
-    hint2.id = `${controlId}-hint`;
-    control.setAttribute("aria-describedby", def.desc === void 0 ? hint2.id : `${controlId}-desc ${hint2.id}`);
-    const field2 = el(
-      "div",
-      { class: "sztb-field", data: { invalid: "false" } },
-      el("label", { class: "sztb-field-label", text: def.label, attrs: { for: controlId } }),
-      def.desc !== void 0 ? el("div", { class: "sztb-field-desc", text: def.desc, attrs: { id: `${controlId}-desc` } }) : null,
-      control,
-      hint2
-    );
+    hint3.id = `${controlId}-hint`;
+    control.setAttribute("aria-describedby", def.desc === void 0 ? hint3.id : `${controlId}-desc ${hint3.id}`);
+    const field2 = el("div", { class: "sztb-field", data: { invalid: "false" } });
+    field2.appendChild(el("label", { class: "sztb-field-label", text: def.label, attrs: { for: controlId } }));
+    if (def.desc !== void 0) {
+      field2.appendChild(el("div", { class: "sztb-field-desc", text: def.desc, attrs: { id: `${controlId}-desc` } }));
+    }
+    field2.appendChild(def.kind === "number" ? attachStepper(control, { onStep: () => commit() }) : control);
+    field2.appendChild(hint3);
     function showHint(message) {
       control.setAttribute("aria-invalid", String(message !== null));
       if (message === null) {
-        hint2.hidden = true;
-        hint2.textContent = "";
+        hint3.hidden = true;
+        hint3.textContent = "";
         field2.dataset["invalid"] = "false";
         return;
       }
-      hint2.hidden = false;
-      hint2.textContent = message;
+      hint3.hidden = false;
+      hint3.textContent = message;
       field2.dataset["invalid"] = "true";
     }
     function commit() {
@@ -1213,6 +1335,7 @@ ${options.desc ?? ""}
     }
     const initial = formatValue(getValue(siteId, def.id));
     control.value = def.kind === "select" && initial === "" ? defaultText : initial;
+    if (def.kind === "number") syncStepper(control);
     if (def.kind === "select") {
       control.addEventListener("change", commit);
     } else {
@@ -1284,14 +1407,9 @@ ${options.desc ?? ""}
   function emptyHint(text2) {
     return el("div", { class: "sztb-empty", text: text2 });
   }
-  function movedHint(siteName) {
-    return el("div", {
-      class: "sztb-empty",
-      text: `${siteName} 的设置已移到它自己的【设置】标签页`
-    });
-  }
 
   // src/common/ui/tabs/settings.ts
+  var log3 = scoped("ui/settings");
   var siteNameOf = (id) => id;
   var ownsSettingsTabOf = () => false;
   function setSiteNameResolver(fn) {
@@ -1300,34 +1418,47 @@ ${options.desc ?? ""}
   function setOwnSettingsTabResolver(fn) {
     ownsSettingsTabOf = fn;
   }
+  var extraSections = /* @__PURE__ */ new Map();
+  function registerGlobalSettingsSection(section) {
+    extraSections.set(section.id, section);
+  }
   function renderTab(root, ctx) {
     clear2(root);
     root.appendChild(renderDisplayPreferences(root));
+    const disposers = [];
+    for (const section of extraSections.values()) {
+      try {
+        const dispose = section.mount(root, ctx);
+        if (typeof dispose === "function") disposers.push(dispose);
+      } catch (err) {
+        log3.error(`全局设置附加区块 ${section.id} 挂载失败`, err);
+      }
+    }
     const sites = registeredSiteIds().filter((id) => siteHasSettings(id));
     if (sites.length === 0) {
       root.appendChild(emptyHint("当前没有已注册的功能开关"));
-      return;
-    }
-    let rendered = 0;
-    for (const siteId of sites) {
-      const name = siteNameOf(siteId);
-      if (ownsSettingsTabOf(siteId)) {
-        root.appendChild(movedHint(name));
-        continue;
+    } else {
+      for (const siteId of sites) {
+        if (ownsSettingsTabOf(siteId)) continue;
+        root.appendChild(renderSiteSettings(siteId, siteNameOf(siteId), ctx));
       }
-      root.appendChild(renderSiteSettings(siteId, name, ctx));
-      rendered += 1;
     }
-    if (rendered === 0) {
-      root.appendChild(emptyHint("所有站点的设置都在它们自己的标签页里"));
-    }
+    return () => {
+      for (const dispose of disposers) {
+        try {
+          dispose();
+        } catch (err) {
+          log3.warn("全局设置附加区块卸载时抛错", err);
+        }
+      }
+    };
   }
   var settingsTab = {
     id: "common:settings",
     title: "全局设置",
     order: 10,
     mount(root, ctx) {
-      renderTab(root, ctx);
+      return renderTab(root, ctx);
     }
   };
 
@@ -1568,7 +1699,7 @@ ${options.desc ?? ""}
   }
 
   // src/common/core/http.ts
-  var log3 = scoped("core/http");
+  var log4 = scoped("core/http");
   var RECOMMENDED_MIN_INTERVAL_MS = LIMITS.intervalMs.recommended;
   var DEFAULT_INTERVAL_MS = LIMITS.intervalMs.def;
   var MAX_QUEUE_SIZE = 10;
@@ -1602,10 +1733,10 @@ ${options.desc ?? ""}
   function setIntervalMs(ms) {
     const clamped = clampLimit("intervalMs", ms);
     if (clamped !== ms) {
-      log3.warn(`请求间隔 ${ms} 超出可接受范围，已夹到 ${clamped}ms`);
+      log4.warn(`请求间隔 ${ms} 超出可接受范围，已夹到 ${clamped}ms`);
     }
     if (isBelowRecommended("intervalMs", clamped)) {
-      log3.warn(
+      log4.warn(
         `请求间隔 ${clamped}ms 低于建议下限 ${RECOMMENDED_MIN_INTERVAL_MS}ms；校园站对高频请求零容忍，实测会被直接终止会话，请自行确认风险`
       );
     }
@@ -1809,12 +1940,12 @@ ${options.desc ?? ""}
       try {
         json = JSON.parse(raw.text);
       } catch {
-        log3.error(`期望 JSON 但解析失败 ${method}${target} → ${raw.status}`);
+        log4.error(`期望 JSON 但解析失败 ${method}${target} → ${raw.status}`);
         throw new HttpError("响应不是合法 JSON", raw.status, raw.text);
       }
     }
     const size = raw.bytes === void 0 ? `${raw.text.length} 字符` : `${raw.bytes.byteLength}B`;
-    log3.debug(`${method}${target} → ${raw.status} (${elapsedMs}ms, ${size})`);
+    log4.debug(`${method}${target} → ${raw.status} (${elapsedMs}ms, ${size})`);
     return { ...raw, elapsedMs, json };
   }
   function safePath(url) {
@@ -2102,7 +2233,7 @@ ${options.desc ?? ""}
   }
 
   // src/sites/uooc/intercept.ts
-  var log4 = scoped("uooc/intercept");
+  var log5 = scoped("uooc/intercept");
   function matchLearnApi(rawUrl) {
     const path = rawUrl.split("#")[0] ?? "";
     if (path.includes("/home/learn/getCatalogList")) {
@@ -2187,16 +2318,16 @@ ${options.desc ?? ""}
     try {
       body = JSON.parse(text2);
     } catch {
-      log4.warn("截获到的响应不是 JSON，已忽略");
+      log5.warn("截获到的响应不是 JSON，已忽略");
       return;
     }
     if (isCommit) {
       const result = primeCommit(body, httpStatus, pending);
-      log4.debug("截获交卷响应", `${result.verdict} / HTTP ${httpStatus} / 得分 ${result.score}`);
+      log5.debug("截获交卷响应", `${result.verdict} / HTTP ${httpStatus} / 得分 ${result.score}`);
     } else if (api !== null && api.kind === "catalog") {
-      log4.debug("截获 getCatalogList（只留痕，缓存层已删）", api.cid);
+      log5.debug("截获 getCatalogList（只留痕，缓存层已删）", api.cid);
     } else if (api !== null) {
-      log4.debug("截获 getUnitLearn（只留痕，缓存层已删）", api.catalogId);
+      log5.debug("截获 getUnitLearn（只留痕，缓存层已删）", api.catalogId);
     }
   }
   function shouldSniff(rawUrl) {
@@ -2235,7 +2366,7 @@ ${options.desc ?? ""}
       return origSend.apply(this, args);
     };
     Object.defineProperty(proto, XHR_MARK, { value: true, enumerable: false, configurable: true });
-    log4.debug("XMLHttpRequest 只读嗅探已装");
+    log5.debug("XMLHttpRequest 只读嗅探已装");
     return true;
   }
   var FETCH_MARK = "__szuUoocFetchInstalled";
@@ -2265,7 +2396,7 @@ ${options.desc ?? ""}
     };
     realm["fetch"] = patched;
     Object.defineProperty(realm, FETCH_MARK, { value: true, enumerable: false, configurable: true });
-    log4.debug("fetch 只读嗅探已装");
+    log5.debug("fetch 只读嗅探已装");
     return true;
   }
   function installUoocIntercept(realm = pageOrSelf()) {
@@ -3172,7 +3303,7 @@ ${prompt}` : prompt);
   }
 
   // src/sites/uooc/settings.ts
-  var log5 = scoped("uooc/settings");
+  var log6 = scoped("uooc/settings");
   var SITE_ID = "uooc";
   var GROUP = {
     /** 播放器行为（U1/U2/U4） */
@@ -3216,7 +3347,6 @@ ${prompt}` : prompt);
     {
       id: TOGGLE.RATE_2X,
       label: "二倍速",
-      desc: "锁在 2 倍速，在播放器里改回去会被扳回",
       risk: "safe",
       default: true,
       group: GROUP.VIDEO
@@ -3224,7 +3354,6 @@ ${prompt}` : prompt);
     {
       id: TOGGLE.MUTE,
       label: "静音",
-      desc: "锁在静音，取消会被扳回",
       risk: "safe",
       default: true,
       group: GROUP.VIDEO
@@ -3232,7 +3361,6 @@ ${prompt}` : prompt);
     {
       id: TOGGLE.KEEP_PLAYING,
       label: "防暂停",
-      desc: "暂停会被立刻恢复（含你自己按的暂停）",
       risk: "safe",
       default: true,
       group: GROUP.VIDEO
@@ -3270,6 +3398,8 @@ ${prompt}` : prompt);
       desc: "改完地址栏 hash 后先等这么久，再开始等页面元素出现（给页面加载与视频缓冲留时间）",
       default: "5000",
       kind: "number",
+      min: 0,
+      step: 1e3,
       group: GROUP.WAIT
     });
     registerValue({
@@ -3279,6 +3409,8 @@ ${prompt}` : prompt);
       desc: "视频播放结束（ended）后停留这么久，再去重拉课程树确认完成状态",
       default: "5000",
       kind: "number",
+      min: 0,
+      step: 1e3,
       group: GROUP.WAIT
     });
     registerValue({
@@ -3288,6 +3420,8 @@ ${prompt}` : prompt);
       desc: "除取数请求外，所有「等某个东西出现」的超时上限（等元素、等待测验交卷……）",
       default: "30000",
       kind: "number",
+      min: 0,
+      step: 1e3,
       group: GROUP.WAIT
     });
   }
@@ -3298,7 +3432,7 @@ ${prompt}` : prompt);
     else if (typeof raw === "string" && raw.trim() !== "") n = Number(raw.trim());
     else n = Number.NaN;
     if (!Number.isFinite(n) || n < 0) {
-      log5.warn(`${id} 取值异常（${String(raw)}），按 ${fallbackMs}ms 处理`);
+      log6.warn(`${id} 取值异常（${String(raw)}），按 ${fallbackMs}ms 处理`);
       return fallbackMs;
     }
     return n;
@@ -3552,7 +3686,7 @@ ${prompt}` : prompt);
     waitBeforeMs();
     holdAfterMs();
     aiConcurrency();
-    log5.info(`AI 作答配置：${aiConfig() === null ? "未配置（AI 答题用不了）" : "已配置"}`);
+    log6.info(`AI 作答配置：${aiConfig() === null ? "未配置（AI 答题用不了）" : "已配置"}`);
   }
 
   // src/sites/uooc/ai/deepseek-tools.ts
@@ -3667,7 +3801,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/ai/reference-cleanup.ts
-  var log6 = scoped("uooc/reference-cleanup");
+  var log7 = scoped("uooc/reference-cleanup");
   var cleaning = false;
   async function cleanExpiredReferences() {
     if (cleaning) return;
@@ -3692,11 +3826,11 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
         if (deleted) removeReferenceFileBindings(file.id);
         else {
           deferReferenceCleanup(file.id);
-          log6.warn("有到期文件未能从 DeepSeek 清理，稍后重试");
+          log7.warn("有到期文件未能从 DeepSeek 清理，稍后重试");
         }
       }
     } catch {
-      log6.warn("无法读取或清理到期课程资料");
+      log7.warn("无法读取或清理到期课程资料");
     } finally {
       cleaning = false;
     }
@@ -3704,7 +3838,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
 
   // src/sites/uooc/notice.ts
   var MAX_NOTICES = 40;
-  var log7 = scoped("uooc/notice");
+  var log8 = scoped("uooc/notice");
   var seq2 = 0;
   var list = [];
   var listeners2 = /* @__PURE__ */ new Set();
@@ -3731,7 +3865,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       try {
         fn();
       } catch (err) {
-        log7.warn("提示流订阅者抛错", String(err));
+        log8.warn("提示流订阅者抛错", String(err));
       }
     }
   }
@@ -3751,14 +3885,838 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     if (options.quiet === true) return;
     const sticky = kind === "warn" || kind === "error";
     if (sink === null) {
-      log7.debug(`面板还没绑 Toast 出口，只记监视页：${msg}`);
+      log8.debug(`面板还没绑 Toast 出口，只记监视页：${msg}`);
       return;
     }
     try {
       return sink.toast(msg, kind, { sticky });
     } catch (err) {
-      log7.warn("Toast 出口抛错", String(err));
+      log8.warn("Toast 出口抛错", String(err));
     }
+  }
+
+  // src/sites/uooc/ai/deepseek-tools-panel.ts
+  var actions = [
+    ["search", "搜索网页"],
+    ["fetch", "抓取网页"],
+    ["upload", "上传参考文件"],
+    ["ask", "基于文件提问"],
+    ["ocr", "识别文档或图片文字"],
+    ["asr", "转写音频"],
+    ["tts", "合成语音"]
+  ];
+  function mountDeepSeekTools(config, addReference, attachFile, trackUpload) {
+    const select = el(
+      "select",
+      { class: "sztb-select", attrs: { "aria-label": "DeepSeek 工具" } },
+      ...actions.map(([value, text3]) => el("option", { text: text3, attrs: { value } }))
+    );
+    const text2 = el("textarea", { class: "sztb-input", attrs: { rows: 3, "aria-label": "工具输入" } });
+    const file = el("input", { attrs: { type: "file", "aria-label": "DeepSeek 工具文件" } });
+    const purpose = el(
+      "select",
+      { class: "sztb-select", attrs: { "aria-label": "文件解析方式" } },
+      el("option", { text: "提取文字", attrs: { value: "text_recognition" } }),
+      el("option", { text: "图文混排解析", attrs: { value: "rich_layout_recognition" } }),
+      el("option", { text: "图片、纯文本或表格", attrs: { value: "user_data" } })
+    );
+    const voice = el(
+      "select",
+      { class: "sztb-select", attrs: { "aria-label": "朗读音色" } },
+      el("option", { text: "Stella", attrs: { value: "stella" } }),
+      el("option", { text: "Tide", attrs: { value: "tide" } })
+    );
+    const fileId = el("input", { class: "sztb-input", attrs: { placeholder: "file-api-…", "aria-label": "DeepSeek 文件 ID" } });
+    const output = el("textarea", { class: "sztb-input", attrs: { rows: 5, readonly: true, hidden: true, "aria-label": "工具结果" } });
+    const audio2 = el("audio", { attrs: { controls: true, hidden: true }, style: { maxWidth: "100%" } });
+    const status = el("div", { class: "sztb-field-desc", attrs: { role: "status" } });
+    const run = el("button", { class: "sztb-btn", text: "运行 DeepSeek 工具", attrs: { type: "button" } });
+    const stop2 = el("button", { class: "sztb-btn", text: "停止工具", attrs: { type: "button", disabled: true } });
+    const add = el("button", { class: "sztb-btn", text: "加入作答参考资料", attrs: { type: "button", hidden: true } });
+    const attach = el("button", { class: "sztb-btn", text: "用此文件辅助作答", attrs: { type: "button", hidden: true } });
+    let uploaded;
+    let pending;
+    let audioUrl;
+    function clearResult() {
+      output.value = "";
+      output.hidden = true;
+      add.hidden = true;
+      attach.hidden = true;
+      uploaded = void 0;
+      audio2.hidden = true;
+      if (audioUrl !== void 0) {
+        audio2.pause();
+        audio2.removeAttribute("src");
+        URL.revokeObjectURL(audioUrl);
+        audioUrl = void 0;
+      }
+    }
+    function reset() {
+      pending?.abort();
+      pending = void 0;
+      run.disabled = false;
+      stop2.disabled = true;
+      file.value = "";
+      fileId.value = "";
+      text2.value = "";
+      status.textContent = "";
+      clearResult();
+    }
+    function draw() {
+      const action = select.value;
+      file.hidden = !["upload", "asr", "ocr"].includes(action);
+      file.accept = action === "asr" ? ".wav,.ogg,.opus" : "";
+      purpose.hidden = action !== "upload" && action !== "ocr";
+      purpose.options[2].disabled = action === "ocr";
+      if (action === "ocr" && purpose.value === "user_data") purpose.value = "text_recognition";
+      voice.hidden = action !== "tts";
+      fileId.hidden = action !== "ask";
+      text2.hidden = !["search", "fetch", "tts", "ask"].includes(action);
+      text2.placeholder = action === "search" ? "搜索词" : action === "fetch" ? "公开网页 URL" : action === "ask" ? "关于这个文件的问题" : "要朗读的文本";
+    }
+    select.addEventListener("change", () => {
+      file.value = "";
+      text2.value = "";
+      clearResult();
+      status.textContent = "";
+      draw();
+    });
+    stop2.addEventListener("click", () => pending?.abort());
+    attach.addEventListener("click", () => {
+      if (uploaded === void 0) return;
+      const issue = attachFile(uploaded);
+      status.textContent = issue ?? "已绑定当前课程";
+      attach.hidden = issue === null;
+    });
+    add.addEventListener("click", () => {
+      const added = addReference(output.value);
+      status.textContent = added ? "已加入参考资料，请保存方案" : "加入后超出参考资料上限，请先缩短已有资料";
+      add.hidden = added;
+    });
+    run.addEventListener("click", () => {
+      if (pending !== void 0) return;
+      const cfg = config();
+      if (cfg === null) return;
+      const action = select.value;
+      if (action === "ask" && (!text2.value.trim() || !fileId.value.trim())) {
+        status.textContent = "请输入问题和文件 ID";
+        return;
+      }
+      const controller2 = new AbortController();
+      pending = controller2;
+      clearResult();
+      run.disabled = true;
+      select.disabled = true;
+      stop2.disabled = false;
+      status.textContent = "正在请求 DeepSeek…";
+      void (async () => {
+        try {
+          const result = action === "ask" ? { text: (await chatDetailed(
+            { ...cfg, model: "deepseek-flash" },
+            text2.value.trim(),
+            controller2.signal,
+            { fileId: fileId.value.trim() }
+          )).content } : await runDeepSeekTool(action, {
+            text: text2.value,
+            file: file.files?.[0],
+            purpose: purpose.value,
+            voice: voice.value === "tide" ? "tide" : "stella"
+          }, cfg.apiKey, controller2.signal);
+          const tracked = "uploadedFile" in result && result.uploadedFile ? trackUpload(result.uploadedFile, cfg.profileId) : void 0;
+          if (pending !== controller2) return;
+          if (tracked) {
+            uploaded = tracked;
+            fileId.value = uploaded.id;
+            attach.hidden = false;
+            select.value = "ask";
+            draw();
+          }
+          if ("audio" in result && result.audio) {
+            audioUrl = URL.createObjectURL(result.audio);
+            audio2.src = audioUrl;
+            audio2.hidden = false;
+          } else {
+            output.value = result.text;
+            output.hidden = false;
+            add.hidden = action === "upload" || !result.text.trim();
+          }
+          status.textContent = "audio" in result && result.audio ? result.text : "请求完成";
+        } catch (error) {
+          if (pending !== controller2) return;
+          status.textContent = controller2.signal.aborted ? "已停止等待" : error instanceof Error ? error.message : "DeepSeek 工具请求失败";
+        } finally {
+          if (pending === controller2) {
+            pending = void 0;
+            run.disabled = false;
+            select.disabled = false;
+            stop2.disabled = true;
+          }
+        }
+      })();
+    });
+    draw();
+    const node = el(
+      "details",
+      { class: "sztb-field" },
+      el("summary", { text: "DeepSeek 独立工具" }),
+      select,
+      text2,
+      file,
+      purpose,
+      voice,
+      fileId,
+      el("div", { class: "sztb-field-desc", text: "运行时会把所填内容或所选文件发送给 DeepSeek，部分接口按次或按用量计费。" }),
+      el("div", { class: "sztb-toolbar" }, run, stop2),
+      status,
+      output,
+      add,
+      attach,
+      audio2
+    );
+    return {
+      node,
+      reset() {
+        reset();
+        select.disabled = false;
+      },
+      openUpload() {
+        node.open = true;
+        if (pending === void 0) {
+          select.value = "upload";
+          select.dispatchEvent(new Event("change"));
+          file.focus();
+        }
+      }
+    };
+  }
+
+  // src/sites/uooc/ai/model-config.ts
+  var AI_MODEL_CONFIG_ANCHOR = "sztb-ai-model-config";
+  var INVALID_MODEL_CONFIG_MESSAGE = "当前模型配置已失效：请到【全局设置】检查接口地址和模型 ID。";
+  var profileViewListeners = /* @__PURE__ */ new Set();
+  function subscribeAiProfileViews(listener) {
+    profileViewListeners.add(listener);
+    return () => {
+      profileViewListeners.delete(listener);
+    };
+  }
+  function syncAiProfileViews() {
+    for (const listener of [...profileViewListeners]) listener();
+  }
+  function revealInvalidModelConfig(host) {
+    if (host.isCollapsed()) host.expand();
+    host.activateTab("uooc:ai", `#${AI_MODEL_CONFIG_ANCHOR}`);
+    host.shake();
+    syncAiProfileViews();
+  }
+  var editorDirty = false;
+  function aiProfileEditorDirty() {
+    return editorDirty;
+  }
+  function button(text2, click, primary = false) {
+    return el("button", {
+      class: "sztb-btn",
+      text: text2,
+      attrs: { type: "button", ...primary ? { "data-variant": "primary" } : {} },
+      on: { click }
+    });
+  }
+  function input(id, type = "text", attrs = {}) {
+    return el("input", { class: "sztb-input", attrs: { id: `sztb-ai-${id}`, type, ...attrs } });
+  }
+  function checkboxRow(control, label) {
+    return el(
+      "label",
+      { class: "sztb-row" },
+      control,
+      el("span", { class: "sztb-row-label", text: label })
+    );
+  }
+  function field(label, control, ...description) {
+    const focusable = control.matches("input, select, textarea") ? control : control.querySelector("input, select, textarea");
+    const forId = focusable?.id ?? "";
+    return el(
+      "div",
+      { class: "sztb-field" },
+      el("label", { class: "sztb-field-label", text: label, attrs: forId === "" ? {} : { for: forId } }),
+      control,
+      ...description
+    );
+  }
+  function hint(text2 = "", live = false) {
+    return el("div", { class: "sztb-field-desc", text: text2, attrs: live ? { role: "status" } : {} });
+  }
+  function mountModelConfig(root, ctx) {
+    let profile = activeAiProfile();
+    let creating = false;
+    let dirty = false;
+    editorDirty = false;
+    const setDirty = (next) => {
+      dirty = next;
+      editorDirty = next;
+    };
+    let removeKey = false;
+    let test;
+    let hideKeyTimer;
+    let disposed = false;
+    let courseId = referenceCourseId();
+    let deletingFile = false;
+    const profileSelect = el("select", { class: "sztb-select", attrs: { id: "sztb-ai-profile" } });
+    const name = input("name", "text", { maxlength: "40" });
+    const baseUrl = input("endpoint", "url", { placeholder: "https://api.example.com/v1", "aria-describedby": "sztb-ai-endpoint-hint" });
+    const model = input("model", "text", { placeholder: "服务商提供的模型 ID" });
+    const apiKey = input("key", "password", { autocomplete: "new-password", spellcheck: "false", "aria-describedby": "sztb-ai-key-hint" });
+    const timeout = input("timeout", "number", { min: "1", max: "2147483", step: "any" });
+    const timeoutStepper = attachStepper(timeout);
+    const concurrency = input("concurrency", "number", { min: "1", max: "8", step: "1" });
+    const concurrencyStepper = attachStepper(concurrency);
+    const format = el(
+      "select",
+      { class: "sztb-select", attrs: { id: "sztb-ai-format" } },
+      el("option", { text: "兼容文本", attrs: { value: "text" } }),
+      el("option", { text: "JSON（服务支持时）", attrs: { value: "json" } })
+    );
+    const vision = el("input", { attrs: { type: "checkbox", id: "sztb-ai-vision" } });
+    const thinking = el(
+      "select",
+      { class: "sztb-select", attrs: { id: "sztb-ai-thinking" } },
+      ...THINKING_MODES.map((value, index) => el("option", {
+        text: ["跟随模型", "关闭", "低", "高", "最高"][index],
+        attrs: { value }
+      }))
+    );
+    const search = el("input", { attrs: { type: "checkbox" } });
+    const readUrl = el("input", { attrs: { type: "checkbox" } });
+    const maxTokens = input("max-tokens", "number", { min: "1", max: String(DEEPSEEK_MAX_OUTPUT), step: "1", placeholder: "跟随模型" });
+    const inputLimit = input("input-limit", "number", { min: "1", max: String(DEEPSEEK_MAX_LOCAL_INPUT), step: "1", placeholder: "留空由接口判断" });
+    const maxTokensStepper = attachStepper(maxTokens);
+    const inputLimitStepper = attachStepper(inputLimit);
+    const context = el("textarea", {
+      class: "sztb-input",
+      attrs: { id: "sztb-ai-context", rows: 4, maxlength: DEEPSEEK_MAX_LOCAL_INPUT }
+    });
+    const courseText = el("textarea", {
+      class: "sztb-input",
+      attrs: { id: "sztb-ai-course-text", rows: 4, maxlength: DEEPSEEK_MAX_LOCAL_INPUT }
+    });
+    courseText.value = courseReferenceText(courseId);
+    const courseTextStatus = hint("", true);
+    const courseTextExpiry = hint();
+    const courseTextField = el(
+      "div",
+      { class: "sztb-field" },
+      el("label", { class: "sztb-field-label", text: "课程文字资料", attrs: { for: courseText.id } }),
+      courseText,
+      el(
+        "div",
+        { class: "sztb-toolbar" },
+        button("保存课程资料", () => {
+          if (courseId === null || courseId !== referenceCourseId() || !isDeepSeekEndpoint(baseUrl.value)) return;
+          try {
+            setCourseReferenceText(courseId, courseText.value);
+            updatePreview();
+            courseTextStatus.textContent = courseText.value.trim() ? "课程文字资料已保存" : "课程文字资料已清除";
+          } catch {
+            courseTextStatus.textContent = "无法保存课程文字资料，请检查脚本存储设置";
+          }
+        }),
+        button("复制方案资料到本课程", () => {
+          if (!context.value.trim()) {
+            courseTextStatus.textContent = "当前方案没有文字资料可以复制";
+            return;
+          }
+          const combined = [...new Set([courseText.value.trim(), context.value.trim()].filter(Boolean))].join("\n\n");
+          if (combined.length > courseText.maxLength) {
+            courseTextStatus.textContent = "复制后会超过资料长度上限，请先缩短文字";
+            return;
+          }
+          courseText.value = combined;
+          courseTextStatus.textContent = "请点击「保存课程资料」";
+        })
+      ),
+      hint("当前课程的测验和独立作业共用，保存后有效期 180 天。清空后保存即可移除。"),
+      courseTextExpiry,
+      courseTextStatus
+    );
+    const modelHint = hint();
+    const fileHint = hint();
+    const fileStatus = hint("", true);
+    const removeFile = button("解除课程绑定", () => {
+      if (courseId === null || courseId !== referenceCourseId()) return;
+      try {
+        setCourseReferenceFile(courseId);
+        updatePreview();
+        fileStatus.textContent = "已解除当前课程绑定，文件仍留在 DeepSeek。";
+      } catch {
+        fileStatus.textContent = "无法解除课程绑定，请检查脚本存储设置。";
+      }
+    });
+    const deleteFile = button("删除云端文件", () => {
+      if (deletingFile || courseId === null || courseId !== referenceCourseId()) return;
+      const targetCourse = courseId;
+      const file = courseReferenceFile(targetCourse);
+      if (file === void 0 || !isDeepSeekEndpoint(baseUrl.value)) return;
+      const key = draftKey({ ...profile, baseUrl: baseUrl.value.trim() });
+      if (!key) {
+        fileStatus.textContent = "请先填写当前 DeepSeek 账号的 API Key。";
+        return;
+      }
+      deletingFile = true;
+      updatePreview();
+      void (async () => {
+        try {
+          const confirmed = await ctx.host.confirm({
+            title: "删除 DeepSeek 云端文件？",
+            body: `将永久删除「${file.name}」并解除使用该文件的课程绑定。`,
+            confirmText: "永久删除",
+            danger: true
+          });
+          if (!confirmed || disposed || targetCourse !== referenceCourseId() || courseReferenceFile(targetCourse)?.id !== file.id || !isDeepSeekEndpoint(baseUrl.value) || key !== draftKey({ ...profile, baseUrl: baseUrl.value.trim() })) return;
+          fileStatus.textContent = "正在删除云端文件…";
+          await deleteDeepSeekFile(file.id, key);
+          try {
+            removeReferenceFileBindings(file.id);
+          } catch {
+            throw new Error("云端文件已删除，本机绑定清理失败，请手动解除课程绑定");
+          }
+          if (!disposed && courseId === targetCourse) fileStatus.textContent = "云端文件已删除，相关课程绑定已解除。";
+        } catch (err) {
+          if (!disposed && courseId === targetCourse) {
+            fileStatus.textContent = err instanceof Error ? err.message : "无法确认云端文件是否删除。";
+          }
+        } finally {
+          deletingFile = false;
+          if (!disposed) updatePreview();
+        }
+      })();
+    });
+    const uploadFile = button("上传作答参考文件", () => {
+      if (courseId !== null && courseId === referenceCourseId()) tools.openUpload();
+    });
+    const advanced = el(
+      "details",
+      { class: "sztb-field" },
+      el("summary", { text: "DeepSeek 思考与上下文" }),
+      field("思考强度", thinking),
+      checkboxRow(search, "联网搜索"),
+      checkboxRow(readUrl, "阅读参考资料里的公开链接"),
+      modelHint,
+      field("最大输出 Token", maxTokensStepper),
+      field("文本输入上限（字符）", inputLimitStepper),
+      el("div", { class: "sztb-field-label", text: "作答参考文件" }),
+      fileHint,
+      el("div", { class: "sztb-toolbar" }, uploadFile, removeFile, deleteFile),
+      fileStatus,
+      courseTextField,
+      el("label", { class: "sztb-field-label", text: "作答参考资料", attrs: { for: context.id } }),
+      context,
+      hint("作答参考资料随模型方案使用。想按课提供文字，请使用上方「课程文字资料」。")
+    );
+    const endpointHint = hint();
+    endpointHint.id = "sztb-ai-endpoint-hint";
+    const keyHint = hint();
+    keyHint.id = "sztb-ai-key-hint";
+    const status = hint("", true);
+    const diagnostics = hint("", true);
+    const keyPreview = el("code", { class: "sztb-field-desc", attrs: { hidden: true } });
+    keyPreview.style.overflowWrap = "anywhere";
+    const tools = mountDeepSeekTools(
+      () => {
+        const draft = readDraft();
+        return draft === null || !isDeepSeekEndpoint(draft.baseUrl) ? null : {
+          ...draft,
+          apiKey: draftKey(draft),
+          profileId: draft.id
+        };
+      },
+      (reference) => {
+        const next = [context.value.trim(), reference.trim()].filter(Boolean).join("\n\n");
+        if (next.length > context.maxLength) return false;
+        context.value = next;
+        advanced.open = true;
+        markDirty();
+        return true;
+      },
+      (file) => {
+        if (deletingFile) return "请等待云端文件删除完成";
+        if (courseId === null || courseId !== referenceCourseId()) return "请先打开对应课程的学习页，再上传并绑定文件";
+        if (!isDeepSeekEndpoint(baseUrl.value) || deepSeekModel(model.value.trim()) !== DEEPSEEK_FLASH) {
+          return "请将模型设为 deepseek-flash 后绑定文件";
+        }
+        try {
+          setCourseReferenceFile(courseId, file);
+          advanced.open = true;
+          updatePreview();
+          return null;
+        } catch {
+          return "无法保存课程文件，请检查脚本存储设置";
+        }
+      },
+      trackReferenceFile
+    );
+    function concealKey() {
+      if (hideKeyTimer !== void 0) window.clearTimeout(hideKeyTimer);
+      hideKeyTimer = void 0;
+      apiKey.type = "password";
+      keyPreview.textContent = "";
+      keyPreview.hidden = true;
+      showBtn.textContent = "显示密钥";
+      showBtn.setAttribute("aria-pressed", "false");
+    }
+    function selectedKey() {
+      return creating ? "" : aiProfileSecret(profile.id, profile.baseUrl);
+    }
+    function updatePreview() {
+      const endpoint = validateLlmEndpoint(baseUrl.value);
+      endpointHint.textContent = endpoint.issue ?? `请求地址 ${endpoint.url}`;
+      endpointHint.style.overflowWrap = "anywhere";
+      baseUrl.setAttribute("aria-invalid", String(baseUrl.value.trim() !== "" && endpoint.url === void 0));
+      const saved = selectedKey();
+      apiKey.placeholder = saved && !removeKey ? "已保存，填写可替换" : "按服务商要求填写";
+      keyHint.textContent = backendName() === "GM" ? "密钥保存在脚本管理器的独立存储中。" : "当前环境只在本次页面会话中保存密钥。";
+      showBtn.disabled = !apiKey.value && (!saved || removeKey);
+      clearBtn.disabled = !apiKey.value && (!saved || removeKey);
+      saveBtn.disabled = !dirty;
+      resetBtn.disabled = !dirty;
+      const official = isDeepSeekEndpoint(baseUrl.value);
+      const raw = model.value.trim();
+      const selected = deepSeekModel(raw);
+      const flash = selected === DEEPSEEK_FLASH;
+      advanced.hidden = !official;
+      courseTextField.hidden = courseId === null;
+      tools.node.hidden = !official;
+      search.disabled = readUrl.disabled = official && !flash;
+      thinking.disabled = official && !flash && selected !== DEEPSEEK_PRO;
+      vision.disabled = official && selected === DEEPSEEK_PRO;
+      const referenceFile = courseReferenceFile(courseId);
+      const textExpiry = courseReferenceTextExpiry(courseId);
+      courseTextExpiry.textContent = textExpiry === void 0 ? "" : `到期日期：${new Date(textExpiry).toLocaleDateString()}`;
+      uploadFile.disabled = deletingFile || !flash || courseId === null;
+      removeFile.hidden = referenceFile === void 0;
+      deleteFile.hidden = referenceFile === void 0;
+      removeFile.disabled = deleteFile.disabled = deletingFile;
+      fileHint.textContent = courseId === null ? "请打开对应课程的学习页绑定文件。" : referenceFile === void 0 ? "当前课程尚未绑定文件。可上传 PDF、Word 或 PPT。" : deepSeekFileExpired(referenceFile) ? `${referenceFile.name} 已过期，请重新上传或移除。` : `${referenceFile.name} · 已绑定当前课程${flash ? "" : "，切换至 DeepSeek Flash 后启用"}` + (referenceFile.expiresAt === void 0 ? "" : ` · ${new Date(referenceFile.expiresAt).toLocaleDateString()} 到期`);
+      modelHint.textContent = !flash ? "联网搜索和阅读链接适用于 deepseek-flash。" : raw !== selected ? `此旧模型 ID 会按 deepseek-flash 请求。` : search.checked || readUrl.checked ? "联网工具开启时，兼容文本协议会替代接口 JSON 模式。" : "";
+    }
+    function cancelTest() {
+      test?.abort();
+      test = void 0;
+      testBtn.disabled = false;
+      diagnostics.textContent = "";
+    }
+    function load(next) {
+      fileStatus.textContent = "";
+      cancelTest();
+      tools.reset();
+      concealKey();
+      profile = next;
+      setDirty(creating);
+      removeKey = false;
+      profileSelect.replaceChildren(...aiProfiles().map((item) => el("option", {
+        text: item.name,
+        attrs: { value: item.id }
+      })));
+      if (creating) profileSelect.add(el("option", { text: "新方案（未保存）", attrs: { value: next.id } }));
+      profileSelect.value = next.id;
+      name.value = next.name;
+      baseUrl.value = next.baseUrl;
+      model.value = next.model;
+      apiKey.value = "";
+      timeout.value = String(next.timeoutMs / 1e3);
+      concurrency.value = String(next.concurrency);
+      format.value = next.responseFormat;
+      vision.checked = next.vision;
+      thinking.value = next.deepSeek?.thinking ?? "auto";
+      search.checked = next.deepSeek?.search ?? false;
+      readUrl.checked = next.deepSeek?.readUrl ?? false;
+      maxTokens.value = next.deepSeek?.maxTokens?.toString() ?? "";
+      inputLimit.value = next.deepSeek?.inputLimit?.toString() ?? "";
+      syncStepper(timeout);
+      syncStepper(concurrency);
+      syncStepper(maxTokens);
+      syncStepper(inputLimit);
+      context.value = next.deepSeek?.context ?? "";
+      deleteBtn.disabled = creating || aiProfiles().length <= 1;
+      status.textContent = creating ? "填写方案名称、接口地址与模型 ID 后保存。" : "";
+      updatePreview();
+    }
+    function markDirty(event) {
+      cancelTest();
+      if (event?.target === baseUrl || event?.target === apiKey) tools.reset();
+      if (event?.target !== apiKey || apiKey.type !== "text") concealKey();
+      setDirty(true);
+      status.textContent = "有未保存的修改。";
+      updatePreview();
+    }
+    function readDraft() {
+      const endpoint = validateLlmEndpoint(baseUrl.value);
+      if (endpoint.url === void 0) {
+        status.textContent = endpoint.issue;
+        baseUrl.focus();
+        return null;
+      }
+      if (name.value.trim() === "" || model.value.trim() === "") {
+        status.textContent = "请填写方案名称和模型 ID。";
+        (name.value.trim() === "" ? name : model).focus();
+        return null;
+      }
+      const timeoutMs = Math.round(timeout.valueAsNumber * 1e3);
+      if (!Number.isFinite(timeoutMs) || timeoutMs < 1e3 || timeoutMs > 2147483647) {
+        status.textContent = "请填写有效的超时秒数（至少 1 秒）。";
+        timeout.focus();
+        return null;
+      }
+      const concurrencyCount = concurrency.valueAsNumber;
+      if (!Number.isInteger(concurrencyCount) || concurrencyCount < 1 || concurrencyCount > 8) {
+        status.textContent = "并发请求请填写 1 到 8 的整数。";
+        concurrency.focus();
+        return null;
+      }
+      const official = isDeepSeekEndpoint(baseUrl.value);
+      if (official && (!maxTokens.checkValidity() || !inputLimit.checkValidity())) {
+        status.textContent = "请按输入框范围填写正整数，或留空使用默认值。";
+        (!maxTokens.checkValidity() ? maxTokens : inputLimit).focus();
+        return null;
+      }
+      const deepSeek = official ? deepSeekOptions({
+        thinking: thinking.value,
+        search: search.checked,
+        readUrl: readUrl.checked,
+        maxTokens: maxTokens.valueAsNumber,
+        inputLimit: inputLimit.valueAsNumber,
+        context: context.value
+      }) : void 0;
+      return {
+        id: profile.id,
+        name: name.value.trim(),
+        baseUrl: baseUrl.value.trim(),
+        model: model.value.trim(),
+        timeoutMs,
+        concurrency: concurrencyCount,
+        responseFormat: format.value === "json" ? "json" : "text",
+        vision: vision.checked && !vision.disabled,
+        ...deepSeek === void 0 ? {} : { deepSeek }
+      };
+    }
+    function draftKey(draft) {
+      if (apiKey.value.trim() !== "") return apiKey.value.trim();
+      const prior = validateLlmEndpoint(profile.baseUrl).url;
+      const next = validateLlmEndpoint(draft.baseUrl).url;
+      const sameOrigin = prior !== void 0 && next !== void 0 && new URL(prior).origin === new URL(next).origin;
+      return !removeKey && sameOrigin ? selectedKey() : "";
+    }
+    const newBtn = button("新建方案", () => {
+      if (dirty) {
+        status.textContent = "请先保存或取消当前修改。";
+        return;
+      }
+      creating = true;
+      load({
+        id: `profile-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
+        name: "",
+        baseUrl: "",
+        model: "",
+        timeoutMs: 6e4,
+        concurrency: 1,
+        responseFormat: "text",
+        vision: false
+      });
+      name.focus();
+    });
+    const deleteBtn = button("删除方案", () => {
+      if (dirty) {
+        status.textContent = "请先保存或取消当前修改。";
+        return;
+      }
+      const removed = profile;
+      void ctx.host.confirm({
+        title: "删除模型方案",
+        body: `删除「${removed.name}」及其保存的密钥？`,
+        confirmText: "删除方案",
+        danger: true
+      }).then((confirmed) => {
+        if (!confirmed || disposed || profile.id !== removed.id || dirty) return;
+        try {
+          removeAiProfile(removed.id);
+          load(activeAiProfile());
+          syncAiProfileViews();
+          status.textContent = "方案已删除。";
+          if (aiConfig() === null) revealInvalidModelConfig(ctx.host);
+        } catch {
+          status.textContent = "无法删除方案，请检查脚本管理器的存储设置。";
+        }
+      });
+    });
+    const exportBtn = button("复制方案 JSON", (event) => {
+      if (!event.isTrusted) return;
+      void (async () => {
+        try {
+          const result = await copyText(exportAiProfiles());
+          if (disposed) return;
+          status.textContent = result.ok ? "已复制保存的模型方案。导出省略密钥、接口查询参数与片段。" : "无法复制方案，请检查剪贴板权限。";
+        } catch {
+          if (!disposed) status.textContent = "无法读取或复制方案。";
+        }
+      })();
+    });
+    const showBtn = button("显示密钥", (event) => {
+      if (!event.isTrusted) return;
+      if (apiKey.type === "text" || !keyPreview.hidden) {
+        concealKey();
+        return;
+      }
+      if (apiKey.value !== "") apiKey.type = "text";
+      else {
+        keyPreview.textContent = selectedKey();
+        keyPreview.hidden = false;
+      }
+      showBtn.textContent = "隐藏密钥";
+      showBtn.setAttribute("aria-pressed", "true");
+      hideKeyTimer = window.setTimeout(concealKey, 8e3);
+    });
+    showBtn.setAttribute("aria-pressed", "false");
+    const clearBtn = button("清除密钥", () => {
+      apiKey.value = "";
+      removeKey = true;
+      markDirty();
+      status.textContent = "保存后清除本方案的密钥。";
+    });
+    const saveBtn = button("保存方案", () => {
+      const draft = readDraft();
+      if (draft === null) return;
+      try {
+        const key = apiKey.value.trim() || (removeKey ? "" : void 0);
+        saveAiProfile(draft, key);
+        void cleanExpiredReferences();
+        creating = false;
+        load(activeAiProfile());
+        syncAiProfileViews();
+        status.textContent = "方案已保存，下次作答会使用此配置。";
+      } catch {
+        status.textContent = "保存失败，请检查脚本管理器的存储设置。";
+      }
+    }, true);
+    const resetBtn = button("取消修改", () => {
+      creating = false;
+      load(activeAiProfile());
+    });
+    const deepSeekPreset = button("填入 DeepSeek 官方配置", () => {
+      if (!isDeepSeekEndpoint(baseUrl.value)) apiKey.value = "";
+      if (!name.value.trim() || name.value === "默认方案") name.value = "DeepSeek Flash";
+      baseUrl.value = DEEPSEEK_ORIGIN;
+      model.value = DEEPSEEK_FLASH;
+      markDirty();
+      advanced.open = true;
+      tools.reset();
+      status.textContent = "已填入官方接口和 Flash 模型。填写 API Key 后保存。";
+    });
+    const testBtn = button("测试连接", () => {
+      const draft = readDraft();
+      if (draft === null) return;
+      cancelTest();
+      const controller2 = new AbortController();
+      test = controller2;
+      testBtn.disabled = true;
+      diagnostics.textContent = "正在发送自带样题测试接口…";
+      void testConnection({ ...draft, apiKey: draftKey(draft) }, controller2.signal).then((result) => {
+        if (test !== controller2 || disposed) return;
+        test = void 0;
+        testBtn.disabled = false;
+        diagnostics.textContent = result.detail;
+      });
+    });
+    profileSelect.addEventListener("change", () => {
+      if (dirty) {
+        profileSelect.value = profile.id;
+        status.textContent = "请先保存或取消当前修改。";
+        return;
+      }
+      try {
+        selectAiProfile(profileSelect.value);
+        load(activeAiProfile());
+        syncAiProfileViews();
+        status.textContent = `已切换到「${profile.name}」。`;
+        if (aiConfig() === null) revealInvalidModelConfig(ctx.host);
+      } catch {
+        profileSelect.value = profile.id;
+        status.textContent = "无法切换方案，请检查脚本管理器的存储设置。";
+      }
+    });
+    for (const control of [name, baseUrl, model, apiKey, timeout, concurrency, maxTokens, inputLimit, context]) {
+      control.addEventListener("input", markDirty);
+    }
+    for (const control of [format, vision, thinking, search, readUrl]) control.addEventListener("change", markDirty);
+    const secretHost = el("div");
+    secretHost.attachShadow({ mode: "closed" }).append(
+      el("style", { text: `
+      .sztb-field { display: grid; gap: 3px; margin-bottom: 10px; padding: 0 8px; }
+      .sztb-field-label { font-size: calc(13px * var(--sztb-font-scale, 1)); }
+      .sztb-field-desc { color: var(--sztb-text-dim); font-size: calc(12px * var(--sztb-font-scale, 1)); line-height: 1.45; }
+      .sztb-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+      .sztb-input, .sztb-btn {
+        box-sizing: border-box; font: inherit; color: var(--sztb-text); background: var(--sztb-bg);
+        border: 1px solid var(--sztb-border); border-radius: 6px; padding: 5px 8px;
+      }
+      .sztb-input { width: 100%; min-width: 0; }
+      .sztb-btn { cursor: pointer; }
+      .sztb-btn:disabled { opacity: .5; cursor: default; }
+    ` }),
+      field("API Key", apiKey, keyHint, keyPreview, el("div", { class: "sztb-toolbar" }, showBtn, clearBtn))
+    );
+    root.append(el(
+      "section",
+      { class: "sztb-field", attrs: { id: "sztb-global-model-config" } },
+      el("div", { class: "sztb-group-title", text: "模型配置" }),
+      field("当前方案", profileSelect, el("div", { class: "sztb-toolbar" }, newBtn, deleteBtn, exportBtn)),
+      field("方案名称", name),
+      field("接口地址", baseUrl, endpointHint, deepSeekPreset),
+      field("模型 ID", model),
+      secretHost,
+      el(
+        "div",
+        { class: "sztb-field-row" },
+        field("单次超时（秒）", timeoutStepper),
+        field("并发请求", concurrencyStepper)
+      ),
+      field("输出格式", format),
+      checkboxRow(vision, "允许将题目图片发送给支持图片输入的模型"),
+      advanced,
+      el("div", { class: "sztb-toolbar" }, saveBtn, resetBtn, testBtn),
+      status,
+      diagnostics,
+      tools.node
+    ));
+    load(profile);
+    function updateCourse2() {
+      const next = referenceCourseId();
+      if (next === courseId) return;
+      courseId = next;
+      courseText.value = courseReferenceText(next);
+      courseTextStatus.textContent = "";
+      fileStatus.textContent = "";
+      tools.reset();
+      updatePreview();
+    }
+    window.addEventListener("hashchange", updateCourse2);
+    window.addEventListener("popstate", updateCourse2);
+    const stopProfileViews = subscribeAiProfileViews(() => {
+      if (disposed || dirty) return;
+      const active = activeAiProfile();
+      if (active.id === profile.id) return;
+      creating = false;
+      load(active);
+    });
+    return () => {
+      disposed = true;
+      editorDirty = false;
+      stopProfileViews();
+      window.removeEventListener("hashchange", updateCourse2);
+      window.removeEventListener("popstate", updateCourse2);
+      tools.reset();
+      cancelTest();
+      concealKey();
+      apiKey.value = "";
+    };
   }
 
   // src/sites/uooc/ai/fill-dom.ts
@@ -4079,12 +5037,12 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   function findSubmitButton(top) {
     const roots = top === void 0 ? collectRoots() : [top];
     for (const doc of roots) {
-      for (const button2 of doc.querySelectorAll(SUBMIT_SELECTOR)) {
-        if (button2.matches(':disabled, [aria-disabled="true"]') || button2.closest("[hidden], [inert]") !== null) continue;
-        if (!isVisible(button2)) continue;
-        const visibility = doc.defaultView?.getComputedStyle(button2).visibility;
+      for (const button3 of doc.querySelectorAll(SUBMIT_SELECTOR)) {
+        if (button3.matches(':disabled, [aria-disabled="true"]') || button3.closest("[hidden], [inert]") !== null) continue;
+        if (!isVisible(button3)) continue;
+        const visibility = doc.defaultView?.getComputedStyle(button3).visibility;
         if (visibility === "hidden" || visibility === "collapse") continue;
-        return button2;
+        return button3;
       }
     }
     return null;
@@ -4629,9 +5587,9 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     }
     root.appendChild(el(
       "details",
-      { class: "sztb-field" },
+      { class: "sztb-field", attrs: { open: true } },
       el("summary", { text: "作答策略" }),
-      el("label", { class: "sztb-field-desc" }, "每次任务最多请求次数（0 为不限）", budget),
+      el("label", { class: "sztb-field-desc" }, "每次任务最多请求次数（0 为不限）", attachStepper(budget)),
       el("label", { class: "sztb-field-desc" }, "复核模型 ID（同一接口，只用于有分歧的题）", model),
       el("label", { class: "sztb-field-desc" }, explain, " 生成简短解题说明"),
       el("label", { class: "sztb-field-desc" }, cache2, " 缓存一致的答案（当前页面，最多 30 分钟）"),
@@ -5009,7 +5967,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/ai/monitor.ts
-  var log8 = scoped("uooc/ai/monitor");
+  var log9 = scoped("uooc/ai/monitor");
   var QUESTION_STATUS_TEXT = {
     pending: "等待中",
     answered: "已作答",
@@ -5047,7 +6005,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       try {
         fn();
       } catch (err) {
-        log8.warn("监视页订阅者抛异常，已忽略", err instanceof Error ? err.message : String(err));
+        log9.warn("监视页订阅者抛异常，已忽略", err instanceof Error ? err.message : String(err));
       }
     }
   }
@@ -5083,7 +6041,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       message: "",
       questions: items
     };
-    log8.debug(`监视：登记 ${tid}，共 ${questions.length} 题`);
+    log9.debug(`监视：登记 ${tid}，共 ${questions.length} 题`);
     publishQuiz();
   }
   function quizExecution(execution) {
@@ -5125,7 +6083,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/ai/overlay.ts
-  var log9 = scoped("uooc/quiz-overlay");
+  var log10 = scoped("uooc/quiz-overlay");
   var READY_SELECTOR = "div.queContainer";
   var POLL_MS = 250;
   var cur = null;
@@ -5204,7 +6162,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     hide.addEventListener("click", () => {
       if (cur === null) return;
       cur.hidden = true;
-      log9.info("用户点了【隐藏遮罩】，本次测验内不再显示");
+      log10.info("用户点了【隐藏遮罩】，本次测验内不再显示");
       render(cur);
     });
     head.appendChild(hide);
@@ -5234,7 +6192,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     if (step === "wait") return;
     if (step === "attach-late" && !o.warnedLate) {
       o.warnedLate = true;
-      log9.warn(`等题目 DOM 超时（${waitTimeoutMs()} ms）仍没见到 ${READY_SELECTOR}，先把遮罩挂上`);
+      log10.warn(`等题目 DOM 超时（${waitTimeoutMs()} ms）仍没见到 ${READY_SELECTOR}，先把遮罩挂上`);
     }
     doc.body.appendChild(o.node);
     o.attached = doc;
@@ -5290,7 +6248,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   function quizOverlayOpen(frame, tid, stop2) {
     quizOverlayClose();
     if (frame === null) {
-      log9.info("整页答题页（页面上没有试卷 iframe），本次不盖遮罩");
+      log10.info("整页答题页（页面上没有试卷 iframe），本次不盖遮罩");
       return;
     }
     const seed = frame.contentDocument ?? document;
@@ -5316,18 +6274,18 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       try {
         render(o);
       } catch (err) {
-        log9.warn("遮罩渲染抛错", String(err));
+        log10.warn("遮罩渲染抛错", String(err));
       }
     });
     o.timer = window.setInterval(() => {
       try {
         poll(o);
       } catch (err) {
-        log9.warn("遮罩巡检抛错", String(err));
+        log10.warn("遮罩巡检抛错", String(err));
       }
     }, POLL_MS);
     poll(o);
-    log9.info(`已开始等试卷 tid=${tid} 的题目 DOM 出现（判据 ${READY_SELECTOR}），就绪后再盖遮罩`);
+    log10.info(`已开始等试卷 tid=${tid} 的题目 DOM 出现（判据 ${READY_SELECTOR}），就绪后再盖遮罩`);
   }
   function quizOverlayClose() {
     const o = cur;
@@ -5541,7 +6499,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/video-quiz.ts
-  var log10 = scoped("uooc/video-quiz");
+  var log11 = scoped("uooc/video-quiz");
   var LAYER_SEL = "#quizLayer";
   var DONE_ATTR = "data-sztb-quiz-done";
   var INPUT_SEL = 'input[name^="answer_"]';
@@ -5567,8 +6525,8 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
   function findConfirm(layer) {
     const box = layer.closest(".layui-layer") ?? layer;
-    const usable2 = (button2) => isVisible3(button2) && !button2.closest(':disabled, [aria-disabled="true"], .layui-btn-disabled, .disabled');
-    return Array.from(box.querySelectorAll(SURE_SEL)).find((button2) => /^\s*(?:vm\.)?sureAnswer\s*\(/.test(button2.getAttribute("ng-click") ?? "") && usable2(button2)) ?? Array.from(box.querySelectorAll(SURE_FALLBACK_SEL)).find(usable2) ?? Array.from(box.querySelectorAll(".layui-layer-btn .layui-layer-btn0")).find((button2) => /^(?:确定|确认|提交)$/.test(button2.textContent?.trim() ?? "") && usable2(button2));
+    const usable2 = (button3) => isVisible3(button3) && !button3.closest(':disabled, [aria-disabled="true"], .layui-btn-disabled, .disabled');
+    return Array.from(box.querySelectorAll(SURE_SEL)).find((button3) => /^\s*(?:vm\.)?sureAnswer\s*\(/.test(button3.getAttribute("ng-click") ?? "") && usable2(button3)) ?? Array.from(box.querySelectorAll(SURE_FALLBACK_SEL)).find(usable2) ?? Array.from(box.querySelectorAll(".layui-layer-btn .layui-layer-btn0")).find((button3) => /^(?:确定|确认|提交)$/.test(button3.textContent?.trim() ?? "") && usable2(button3));
   }
   function lettersOf(raw) {
     if (Array.isArray(raw)) {
@@ -5608,7 +6566,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
         try {
           parsed = JSON.parse(raw);
         } catch {
-          log10.warn("视频容器的 source 属性不是合法 JSON，跳过");
+          log11.warn("视频容器的 source 属性不是合法 JSON，跳过");
           continue;
         }
         if (parsed === null || typeof parsed !== "object") continue;
@@ -5628,7 +6586,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     if (inputs.length === 0) return;
     const answers = videoQuizAnswers();
     if (answers.size === 0) {
-      log10.warn("弹层里有题，但页面上找不到 quiz 数据（视频容器的 source 属性变了？），留给用户");
+      log11.warn("弹层里有题，但页面上找不到 quiz 数据（视频容器的 source 属性变了？），留给用户");
       return;
     }
     const groups = /* @__PURE__ */ new Map();
@@ -5669,12 +6627,12 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     if (sure === void 0) return;
     layer.setAttribute(DONE_ATTR, "1");
     sure.click();
-    log10.info(`视频小测已点【确定】，共 ${groups.size} 题`);
+    log11.info(`视频小测已点【确定】，共 ${groups.size} 题`);
     await new Promise((resolve2) => {
       window.setTimeout(resolve2, AFTER_SURE_MS);
     });
     if (layer.isConnected && isVideoQuizOpen(layer)) {
-      log10.warn("点了【确定】但小测弹层还在 —— 可能答案不对，交给用户处理（不重试）");
+      log11.warn("点了【确定】但小测弹层还在 —— 可能答案不对，交给用户处理（不重试）");
     }
   }
   function startVideoQuiz() {
@@ -5710,7 +6668,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       attributeFilter: ["class", "style", "hidden", "aria-hidden", "disabled", "aria-disabled", "source", "ng-click"]
     });
     window.addEventListener("hashchange", schedule2);
-    log10.debug("视频小测助手已挂载");
+    log11.debug("视频小测助手已挂载");
     return () => {
       stopped = true;
       unsubscribe();
@@ -5724,7 +6682,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/ai/index.ts
-  var log11 = scoped("uooc/ai");
+  var log12 = scoped("uooc/ai");
   var SUBMIT_WAIT_MS = 5 * 60 * 1e3;
   var activeRun = null;
   var runListeners = /* @__PURE__ */ new Set();
@@ -5745,7 +6703,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       try {
         listener();
       } catch (err) {
-        log11.warn("作答状态更新失败", err);
+        log12.warn("作答状态更新失败", err);
       }
     }
   }
@@ -5898,12 +6856,12 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     const btn = findSubmitButton(run.doc);
     if (btn === null) {
       const msg = "页面上找不到【提交】按钮，请自己点一下（答案已经填好了）";
-      log11.error(msg);
+      log12.error(msg);
       noticePost(msg, "warn");
       return { submitted: false, commit: null };
     }
     quizPhase("submitting");
-    log11.info("已合成点击站点【提交】，接下来请手动完成人机验证码");
+    log12.info("已合成点击站点【提交】，接下来请手动完成人机验证码");
     const pending = waitCommit(SUBMIT_WAIT_MS, run.signal, source);
     const stopNotice = watchVerificationPrompt(run.doc, run.frame);
     let commit;
@@ -5915,8 +6873,8 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       stopNotice();
     }
     run.checkPage();
-    if (commit === null) log11.warn("没截获到交卷响应（可能你还没点完验证码，或站点换了接口）");
-    else log11.info(`交卷判读：${commit.verdict}，得分 ${commit.score}/${commit.passScore}，msg=${commit.message}`);
+    if (commit === null) log12.warn("没截获到交卷响应（可能你还没点完验证码，或站点换了接口）");
+    else log12.info(`交卷判读：${commit.verdict}，得分 ${commit.score}/${commit.passScore}，msg=${commit.message}`);
     return { submitted: true, commit };
   }
   function checkVideoQuizClosed() {
@@ -5935,11 +6893,11 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       if (Number.isFinite(full) && Number.isFinite(score) && score < full) lows.push(q);
     }
     if (lows.length === 0) {
-      log11.info("这次没过，但 score_list 里挑不出低分题（或没带分数），不重答");
+      log12.info("这次没过，但 score_list 里挑不出低分题（或没带分数），不重答");
       return { retried: 0, changed: 0 };
     }
     quizPhase("retrying", `未通过（得分 ${commit.score} / 门槛 ${commit.passScore}），重答 ${lows.length} 道低分题`);
-    log11.info(`未通过，重答 ${lows.length} 道低分题：${lows.map((q) => q.id).join(", ")}`);
+    log12.info(`未通过，重答 ${lows.length} 道低分题：${lows.map((q) => q.id).join(", ")}`);
     let changed = 0;
     let retried = 0;
     for (const q of lows) {
@@ -5952,8 +6910,8 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       const o = await answerOne(q, cfg, {
         signal: run.signal,
         execution,
-        onDebug: (m) => log11.debug(m),
-        onWarn: (m) => log11.warn(m),
+        onDebug: (m) => log12.debug(m),
+        onWarn: (m) => log12.warn(m),
         ...exclude === "" ? {} : { exclude },
         prior,
         maxRequests: 2
@@ -5993,10 +6951,10 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     }
     const cfg = aiConfig();
     if (cfg === null && intent !== "draft" && intent !== "submit") {
-      const msg = "AI 作答未配置：请到【AI 作答】标签页填接口地址与模型名";
+      const msg = INVALID_MODEL_CONFIG_MESSAGE;
       quizBegin(tid, []);
       quizEnd(msg, "error");
-      host.activateTab("uooc:ai");
+      revealInvalidModelConfig(host);
       return null;
     }
     const controller2 = new AbortController();
@@ -6038,7 +6996,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       const reason = signal.reason;
       const detail = signal.aborted ? reason instanceof Error && reason.name !== "AbortError" ? reason.message : "AI 作答已停止" : `AI 作答失败：${err instanceof Error ? err.message : String(err)}`;
       const msg = submitted ? `${detail}。已点击过提交，请在站点核对结果。` : detail;
-      log11.warn(msg);
+      log12.warn(msg);
       const kind = signal.aborted ? "warn" : "error";
       if (monitorState().quiz === null) noticePost(msg, kind);
       else quizEnd(msg, kind);
@@ -6066,7 +7024,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     }
   }
   async function runQuizAnswerBody(tid, host, cfg, run, intent, auto) {
-    if (cfg !== null) log11.info(`开始 AI 作答：tid=${tid}，模型=${cfg.model}`);
+    if (cfg !== null) log12.info(`开始 AI 作答：tid=${tid}，模型=${cfg.model}`);
     const [paper, course] = await Promise.all([
       fetchPaper(tid, run.signal),
       isStandaloneQuizPage() ? fetchExamCourse(tid, run.signal) : null
@@ -6104,7 +7062,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       }
     }
     if (intent !== "draft" && intent !== "submit") quizOverlayOpen(run.frame, tid, stopQuizAnswer);
-    log11.info(
+    log12.info(
       `拿到 ${all.length} 道题：页面上已有答案 ${already.length} 道（跳过），可生成答案 ${todo.length} 道，跳过 ${skippedKind} 道不支持的题型`
     );
     const answers = /* @__PURE__ */ new Map();
@@ -6177,15 +7135,15 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     } else if (cfg !== null && intent !== "submit" && todo.length > 0) {
       const concurrency = aiConcurrency();
       quizPhase("answering", `并发 ${concurrency}`);
-      log11.info(`开始问模型（并发 ${concurrency}）…`);
+      log12.info(`开始问模型（并发 ${concurrency}）…`);
       await answerQuestions(todo, {
         cfg,
         concurrency,
         execution,
         force: selected !== null,
         signal: run.signal,
-        onDebug: (m) => log11.debug(m),
-        onWarn: (m) => log11.warn(m),
+        onDebug: (m) => log12.debug(m),
+        onWarn: (m) => log12.warn(m),
         onProgress: ({ question, outcome }) => recordAnswer(question, outcome)
       });
     }
@@ -6202,7 +7160,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
         if (entry !== void 0) delete entry.applied;
         quizPatch(qid, { status: "pending", answer: "", incomplete: true, note: "答案已清除" });
         refreshButtons();
-        log11.info(`清除第 ${qid} 题的答案（${how}）`);
+        log12.info(`清除第 ${qid} 题的答案（${how}）`);
       },
       onClearAll: () => {
         if (currentReview() !== review2 || isQuizRunning()) return;
@@ -6215,7 +7173,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
           quizPatch(q.id, { status: "pending", answer: "", incomplete: true, note: "答案已清除" });
         }
         refreshButtons();
-        log11.info("清除全部答案");
+        log12.info("清除全部答案");
       }
     });
     const refreshButtons = () => {
@@ -6279,7 +7237,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     if (run.signal.aborted) buttons.remove();
     run.checkPage();
     if (!confirmed) {
-      log11.info("用户选择「再等等」，不提交。答案已填在页面上，你可以自己改");
+      log12.info("用户选择「再等等」，不提交。答案已填在页面上，你可以自己改");
       quizEnd("用户取消了提交，答案已填在页面上", "warn");
       return {
         total: all.length,
@@ -6364,203 +7322,8 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     };
   }
 
-  // src/sites/uooc/ai/deepseek-tools-panel.ts
-  var actions = [
-    ["search", "搜索网页"],
-    ["fetch", "抓取网页"],
-    ["upload", "上传参考文件"],
-    ["ask", "基于文件提问"],
-    ["ocr", "识别文档或图片文字"],
-    ["asr", "转写音频"],
-    ["tts", "合成语音"]
-  ];
-  function mountDeepSeekTools(config, addReference, attachFile, trackUpload) {
-    const select = el(
-      "select",
-      { class: "sztb-select", attrs: { "aria-label": "DeepSeek 工具" } },
-      ...actions.map(([value, text3]) => el("option", { text: text3, attrs: { value } }))
-    );
-    const text2 = el("textarea", { class: "sztb-input", attrs: { rows: 3, "aria-label": "工具输入" } });
-    const file = el("input", { attrs: { type: "file", "aria-label": "DeepSeek 工具文件" } });
-    const purpose = el(
-      "select",
-      { class: "sztb-select", attrs: { "aria-label": "文件解析方式" } },
-      el("option", { text: "提取文字", attrs: { value: "text_recognition" } }),
-      el("option", { text: "图文混排解析", attrs: { value: "rich_layout_recognition" } }),
-      el("option", { text: "图片、纯文本或表格", attrs: { value: "user_data" } })
-    );
-    const voice = el(
-      "select",
-      { class: "sztb-select", attrs: { "aria-label": "朗读音色" } },
-      el("option", { text: "Stella", attrs: { value: "stella" } }),
-      el("option", { text: "Tide", attrs: { value: "tide" } })
-    );
-    const fileId = el("input", { class: "sztb-input", attrs: { placeholder: "file-api-…", "aria-label": "DeepSeek 文件 ID" } });
-    const output = el("textarea", { class: "sztb-input", attrs: { rows: 5, readonly: true, hidden: true, "aria-label": "工具结果" } });
-    const audio2 = el("audio", { attrs: { controls: true, hidden: true }, style: { maxWidth: "100%" } });
-    const status = el("div", { class: "sztb-field-desc", attrs: { role: "status" } });
-    const run = el("button", { class: "sztb-btn", text: "运行 DeepSeek 工具", attrs: { type: "button" } });
-    const stop2 = el("button", { class: "sztb-btn", text: "停止工具", attrs: { type: "button", disabled: true } });
-    const add = el("button", { class: "sztb-btn", text: "加入作答参考资料", attrs: { type: "button", hidden: true } });
-    const attach = el("button", { class: "sztb-btn", text: "用此文件辅助作答", attrs: { type: "button", hidden: true } });
-    let uploaded;
-    let pending;
-    let audioUrl;
-    function clearResult() {
-      output.value = "";
-      output.hidden = true;
-      add.hidden = true;
-      attach.hidden = true;
-      uploaded = void 0;
-      audio2.hidden = true;
-      if (audioUrl !== void 0) {
-        audio2.pause();
-        audio2.removeAttribute("src");
-        URL.revokeObjectURL(audioUrl);
-        audioUrl = void 0;
-      }
-    }
-    function reset() {
-      pending?.abort();
-      pending = void 0;
-      run.disabled = false;
-      stop2.disabled = true;
-      file.value = "";
-      fileId.value = "";
-      text2.value = "";
-      status.textContent = "";
-      clearResult();
-    }
-    function draw() {
-      const action = select.value;
-      file.hidden = !["upload", "asr", "ocr"].includes(action);
-      file.accept = action === "asr" ? ".wav,.ogg,.opus" : "";
-      purpose.hidden = action !== "upload" && action !== "ocr";
-      purpose.options[2].disabled = action === "ocr";
-      if (action === "ocr" && purpose.value === "user_data") purpose.value = "text_recognition";
-      voice.hidden = action !== "tts";
-      fileId.hidden = action !== "ask";
-      text2.hidden = !["search", "fetch", "tts", "ask"].includes(action);
-      text2.placeholder = action === "search" ? "搜索词" : action === "fetch" ? "公开网页 URL" : action === "ask" ? "关于这个文件的问题" : "要朗读的文本";
-    }
-    select.addEventListener("change", () => {
-      file.value = "";
-      text2.value = "";
-      clearResult();
-      status.textContent = "";
-      draw();
-    });
-    stop2.addEventListener("click", () => pending?.abort());
-    attach.addEventListener("click", () => {
-      if (uploaded === void 0) return;
-      const issue = attachFile(uploaded);
-      status.textContent = issue ?? "已绑定当前课程";
-      attach.hidden = issue === null;
-    });
-    add.addEventListener("click", () => {
-      const added = addReference(output.value);
-      status.textContent = added ? "已加入参考资料，请保存方案" : "加入后超出参考资料上限，请先缩短已有资料";
-      add.hidden = added;
-    });
-    run.addEventListener("click", () => {
-      if (pending !== void 0) return;
-      const cfg = config();
-      if (cfg === null) return;
-      const action = select.value;
-      if (action === "ask" && (!text2.value.trim() || !fileId.value.trim())) {
-        status.textContent = "请输入问题和文件 ID";
-        return;
-      }
-      const controller2 = new AbortController();
-      pending = controller2;
-      clearResult();
-      run.disabled = true;
-      select.disabled = true;
-      stop2.disabled = false;
-      status.textContent = "正在请求 DeepSeek…";
-      void (async () => {
-        try {
-          const result = action === "ask" ? { text: (await chatDetailed(
-            { ...cfg, model: "deepseek-flash" },
-            text2.value.trim(),
-            controller2.signal,
-            { fileId: fileId.value.trim() }
-          )).content } : await runDeepSeekTool(action, {
-            text: text2.value,
-            file: file.files?.[0],
-            purpose: purpose.value,
-            voice: voice.value === "tide" ? "tide" : "stella"
-          }, cfg.apiKey, controller2.signal);
-          const tracked = "uploadedFile" in result && result.uploadedFile ? trackUpload(result.uploadedFile, cfg.profileId) : void 0;
-          if (pending !== controller2) return;
-          if (tracked) {
-            uploaded = tracked;
-            fileId.value = uploaded.id;
-            attach.hidden = false;
-            select.value = "ask";
-            draw();
-          }
-          if ("audio" in result && result.audio) {
-            audioUrl = URL.createObjectURL(result.audio);
-            audio2.src = audioUrl;
-            audio2.hidden = false;
-          } else {
-            output.value = result.text;
-            output.hidden = false;
-            add.hidden = action === "upload" || !result.text.trim();
-          }
-          status.textContent = "audio" in result && result.audio ? result.text : "请求完成";
-        } catch (error) {
-          if (pending !== controller2) return;
-          status.textContent = controller2.signal.aborted ? "已停止等待" : error instanceof Error ? error.message : "DeepSeek 工具请求失败";
-        } finally {
-          if (pending === controller2) {
-            pending = void 0;
-            run.disabled = false;
-            select.disabled = false;
-            stop2.disabled = true;
-          }
-        }
-      })();
-    });
-    draw();
-    const node = el(
-      "details",
-      { class: "sztb-field" },
-      el("summary", { text: "DeepSeek 独立工具" }),
-      select,
-      text2,
-      file,
-      purpose,
-      voice,
-      fileId,
-      el("div", { class: "sztb-field-desc", text: "运行时会把所填内容或所选文件发送给 DeepSeek，部分接口按次或按用量计费。" }),
-      el("div", { class: "sztb-toolbar" }, run, stop2),
-      status,
-      output,
-      add,
-      attach,
-      audio2
-    );
-    return {
-      node,
-      reset() {
-        reset();
-        select.disabled = false;
-      },
-      openUpload() {
-        node.open = true;
-        if (pending === void 0) {
-          select.value = "upload";
-          select.dispatchEvent(new Event("change"));
-          file.focus();
-        }
-      }
-    };
-  }
-
   // src/sites/uooc/tabs/ai.ts
-  function button(text2, click, primary = false) {
+  function button2(text2, click, primary = false) {
     return el("button", {
       class: "sztb-btn",
       text: text2,
@@ -6568,586 +7331,76 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       on: { click }
     });
   }
-  function input(id, type = "text", attrs = {}) {
-    return el("input", { class: "sztb-input", attrs: { id: `sztb-ai-${id}`, type, ...attrs } });
-  }
-  function checkboxRow(control, label) {
-    return el(
-      "label",
-      { class: "sztb-row" },
-      control,
-      el("span", { class: "sztb-row-label", text: label })
-    );
-  }
-  function field(label, control, ...description) {
-    return el(
-      "div",
-      { class: "sztb-field" },
-      el("label", { class: "sztb-field-label", text: label, attrs: { for: control.id } }),
-      control,
-      ...description
-    );
-  }
-  function hint(text2 = "", live = false) {
+  function hint2(text2 = "", live = false) {
     return el("div", { class: "sztb-field-desc", text: text2, attrs: live ? { role: "status" } : {} });
   }
-  function mountProvider(root, ctx) {
-    let profile = activeAiProfile();
-    let creating = false;
-    let dirty = false;
-    let removeKey = false;
-    let test;
-    let hideKeyTimer;
-    let disposed = false;
-    let courseId = referenceCourseId();
-    let deletingFile = false;
-    const profileSelect = el("select", { class: "sztb-select", attrs: { id: "sztb-ai-profile" } });
-    const name = input("name", "text", { maxlength: "40" });
-    const baseUrl = input("endpoint", "url", { placeholder: "https://api.example.com/v1", "aria-describedby": "sztb-ai-endpoint-hint" });
-    const model = input("model", "text", { placeholder: "服务商提供的模型 ID" });
-    const apiKey = input("key", "password", { autocomplete: "new-password", spellcheck: "false", "aria-describedby": "sztb-ai-key-hint" });
-    const timeout = input("timeout", "number", { min: "1", max: "2147483", step: "any" });
-    const concurrency = el("select", { class: "sztb-select", attrs: { id: "sztb-ai-concurrency" } });
-    for (let value = 1; value <= 8; value++) {
-      concurrency.add(el("option", { text: String(value), attrs: { value: String(value) } }));
-    }
-    const format = el(
-      "select",
-      { class: "sztb-select", attrs: { id: "sztb-ai-format" } },
-      el("option", { text: "兼容文本", attrs: { value: "text" } }),
-      el("option", { text: "JSON（服务支持时）", attrs: { value: "json" } })
-    );
-    const vision = el("input", { attrs: { type: "checkbox", id: "sztb-ai-vision" } });
-    const thinking = el(
-      "select",
-      { class: "sztb-select", attrs: { id: "sztb-ai-thinking" } },
-      ...THINKING_MODES.map((value, index) => el("option", {
-        text: ["跟随模型", "关闭", "低", "高", "最高"][index],
-        attrs: { value }
-      }))
-    );
-    const search = el("input", { attrs: { type: "checkbox" } });
-    const readUrl = el("input", { attrs: { type: "checkbox" } });
-    const maxTokens = input("max-tokens", "number", { min: "1", max: String(DEEPSEEK_MAX_OUTPUT), step: "1", placeholder: "跟随模型" });
-    const inputLimit = input("input-limit", "number", { min: "1", max: String(DEEPSEEK_MAX_LOCAL_INPUT), step: "1", placeholder: "留空由接口判断" });
-    const context = el("textarea", {
-      class: "sztb-input",
-      attrs: { id: "sztb-ai-context", rows: 4, maxlength: DEEPSEEK_MAX_LOCAL_INPUT }
-    });
-    const courseText = el("textarea", {
-      class: "sztb-input",
-      attrs: { id: "sztb-ai-course-text", rows: 4, maxlength: DEEPSEEK_MAX_LOCAL_INPUT }
-    });
-    courseText.value = courseReferenceText(courseId);
-    const courseTextStatus = hint("", true);
-    const courseTextExpiry = hint();
-    const courseTextField = el(
-      "div",
-      { class: "sztb-field" },
-      el("label", { class: "sztb-field-label", text: "课程文字资料", attrs: { for: courseText.id } }),
-      courseText,
-      el(
-        "div",
-        { class: "sztb-toolbar" },
-        button("保存课程资料", () => {
-          if (courseId === null || courseId !== referenceCourseId() || !isDeepSeekEndpoint(baseUrl.value)) return;
-          try {
-            setCourseReferenceText(courseId, courseText.value);
-            updatePreview();
-            courseTextStatus.textContent = courseText.value.trim() ? "课程文字资料已保存" : "课程文字资料已清除";
-          } catch {
-            courseTextStatus.textContent = "无法保存课程文字资料，请检查脚本存储设置";
-          }
-        }),
-        button("复制方案资料到本课程", () => {
-          if (!context.value.trim()) {
-            courseTextStatus.textContent = "当前方案没有文字资料可以复制";
-            return;
-          }
-          const combined = [...new Set([courseText.value.trim(), context.value.trim()].filter(Boolean))].join("\n\n");
-          if (combined.length > courseText.maxLength) {
-            courseTextStatus.textContent = "复制后会超过资料长度上限，请先缩短文字";
-            return;
-          }
-          courseText.value = combined;
-          courseTextStatus.textContent = "请点击「保存课程资料」";
-        })
-      ),
-      hint("当前课程的测验和独立作业共用，保存后有效期 180 天。清空后保存即可移除。"),
-      courseTextExpiry,
-      courseTextStatus
-    );
-    const modelHint = hint();
-    const fileHint = hint();
-    const fileStatus = hint("", true);
-    const removeFile = button("解除课程绑定", () => {
-      if (courseId === null || courseId !== referenceCourseId()) return;
-      try {
-        setCourseReferenceFile(courseId);
-        updatePreview();
-        fileStatus.textContent = "已解除当前课程绑定，文件仍留在 DeepSeek。";
-      } catch {
-        fileStatus.textContent = "无法解除课程绑定，请检查脚本存储设置。";
-      }
-    });
-    const deleteFile = button("删除云端文件", () => {
-      if (deletingFile || courseId === null || courseId !== referenceCourseId()) return;
-      const targetCourse = courseId;
-      const file = courseReferenceFile(targetCourse);
-      if (file === void 0 || !isDeepSeekEndpoint(baseUrl.value)) return;
-      const key = draftKey({ ...profile, baseUrl: baseUrl.value.trim() });
-      if (!key) {
-        fileStatus.textContent = "请先填写当前 DeepSeek 账号的 API Key。";
-        return;
-      }
-      deletingFile = true;
-      updatePreview();
-      void (async () => {
-        try {
-          const confirmed = await ctx.host.confirm({
-            title: "删除 DeepSeek 云端文件？",
-            body: `将永久删除「${file.name}」并解除使用该文件的课程绑定。`,
-            confirmText: "永久删除",
-            danger: true
-          });
-          if (!confirmed || disposed || targetCourse !== referenceCourseId() || courseReferenceFile(targetCourse)?.id !== file.id || !isDeepSeekEndpoint(baseUrl.value) || key !== draftKey({ ...profile, baseUrl: baseUrl.value.trim() })) return;
-          fileStatus.textContent = "正在删除云端文件…";
-          await deleteDeepSeekFile(file.id, key);
-          try {
-            removeReferenceFileBindings(file.id);
-          } catch {
-            throw new Error("云端文件已删除，本机绑定清理失败，请手动解除课程绑定");
-          }
-          if (!disposed && courseId === targetCourse) fileStatus.textContent = "云端文件已删除，相关课程绑定已解除。";
-        } catch (err) {
-          if (!disposed && courseId === targetCourse) {
-            fileStatus.textContent = err instanceof Error ? err.message : "无法确认云端文件是否删除。";
-          }
-        } finally {
-          deletingFile = false;
-          if (!disposed) updatePreview();
-        }
-      })();
-    });
-    const uploadFile = button("上传作答参考文件", () => {
-      if (courseId !== null && courseId === referenceCourseId()) tools.openUpload();
-    });
-    const advanced = el(
-      "details",
-      { class: "sztb-field" },
-      el("summary", { text: "DeepSeek 思考与上下文" }),
-      field("思考强度", thinking),
-      checkboxRow(search, "联网搜索"),
-      checkboxRow(readUrl, "阅读参考资料里的公开链接"),
-      modelHint,
-      field("最大输出 Token", maxTokens),
-      field("文本输入上限（字符）", inputLimit),
-      el("div", { class: "sztb-field-label", text: "作答参考文件" }),
-      fileHint,
-      el("div", { class: "sztb-toolbar" }, uploadFile, removeFile, deleteFile),
-      fileStatus,
-      courseTextField,
-      el("label", { class: "sztb-field-label", text: "作答参考资料", attrs: { for: context.id } }),
-      context,
-      hint("作答参考资料随模型方案使用。想按课提供文字，请使用上方「课程文字资料」。")
-    );
-    const endpointHint = hint();
-    endpointHint.id = "sztb-ai-endpoint-hint";
-    const keyHint = hint();
-    keyHint.id = "sztb-ai-key-hint";
-    const status = hint("", true);
-    const diagnostics = hint("", true);
-    const keyPreview = el("code", { class: "sztb-field-desc", attrs: { hidden: true } });
-    keyPreview.style.overflowWrap = "anywhere";
-    const tools = mountDeepSeekTools(
-      () => {
-        const draft = readDraft();
-        return draft === null || !isDeepSeekEndpoint(draft.baseUrl) ? null : {
-          ...draft,
-          apiKey: draftKey(draft),
-          profileId: draft.id
-        };
-      },
-      (reference) => {
-        const next = [context.value.trim(), reference.trim()].filter(Boolean).join("\n\n");
-        if (next.length > context.maxLength) return false;
-        context.value = next;
-        advanced.open = true;
-        markDirty();
-        return true;
-      },
-      (file) => {
-        if (deletingFile) return "请等待云端文件删除完成";
-        if (courseId === null || courseId !== referenceCourseId()) return "请先打开对应课程的学习页，再上传并绑定文件";
-        if (!isDeepSeekEndpoint(baseUrl.value) || deepSeekModel(model.value.trim()) !== DEEPSEEK_FLASH) {
-          return "请将模型设为 deepseek-flash 后绑定文件";
-        }
-        try {
-          setCourseReferenceFile(courseId, file);
-          advanced.open = true;
-          updatePreview();
-          return null;
-        } catch {
-          return "无法保存课程文件，请检查脚本存储设置";
-        }
-      },
-      trackReferenceFile
-    );
-    function concealKey() {
-      if (hideKeyTimer !== void 0) window.clearTimeout(hideKeyTimer);
-      hideKeyTimer = void 0;
-      apiKey.type = "password";
-      keyPreview.textContent = "";
-      keyPreview.hidden = true;
-      showBtn.textContent = "显示密钥";
-      showBtn.setAttribute("aria-pressed", "false");
-    }
-    function selectedKey() {
-      return creating ? "" : aiProfileSecret(profile.id, profile.baseUrl);
-    }
-    function updatePreview() {
-      const endpoint = validateLlmEndpoint(baseUrl.value);
-      endpointHint.textContent = endpoint.issue ?? `请求地址 ${endpoint.url}`;
-      endpointHint.style.overflowWrap = "anywhere";
-      baseUrl.setAttribute("aria-invalid", String(baseUrl.value.trim() !== "" && endpoint.url === void 0));
-      const saved = selectedKey();
-      apiKey.placeholder = saved && !removeKey ? "已保存，填写可替换" : "按服务商要求填写";
-      keyHint.textContent = backendName() === "GM" ? "密钥保存在脚本管理器的独立存储中。" : "当前环境只在本次页面会话中保存密钥。";
-      showBtn.disabled = !apiKey.value && (!saved || removeKey);
-      clearBtn.disabled = !apiKey.value && (!saved || removeKey);
-      saveBtn.disabled = !dirty;
-      resetBtn.disabled = !dirty;
-      const official = isDeepSeekEndpoint(baseUrl.value);
-      const raw = model.value.trim();
-      const selected = deepSeekModel(raw);
-      const flash = selected === DEEPSEEK_FLASH;
-      advanced.hidden = !official;
-      courseTextField.hidden = courseId === null;
-      tools.node.hidden = !official;
-      search.disabled = readUrl.disabled = official && !flash;
-      thinking.disabled = official && !flash && selected !== DEEPSEEK_PRO;
-      vision.disabled = official && selected === DEEPSEEK_PRO;
-      const referenceFile = courseReferenceFile(courseId);
-      const textExpiry = courseReferenceTextExpiry(courseId);
-      courseTextExpiry.textContent = textExpiry === void 0 ? "" : `到期日期：${new Date(textExpiry).toLocaleDateString()}`;
-      uploadFile.disabled = deletingFile || !flash || courseId === null;
-      removeFile.hidden = referenceFile === void 0;
-      deleteFile.hidden = referenceFile === void 0;
-      removeFile.disabled = deleteFile.disabled = deletingFile;
-      fileHint.textContent = courseId === null ? "请打开对应课程的学习页绑定文件。" : referenceFile === void 0 ? "当前课程尚未绑定文件。可上传 PDF、Word 或 PPT。" : deepSeekFileExpired(referenceFile) ? `${referenceFile.name} 已过期，请重新上传或移除。` : `${referenceFile.name} · 已绑定当前课程${flash ? "" : "，切换至 DeepSeek Flash 后启用"}` + (referenceFile.expiresAt === void 0 ? "" : ` · ${new Date(referenceFile.expiresAt).toLocaleDateString()} 到期`);
-      modelHint.textContent = !flash ? "联网搜索和阅读链接适用于 deepseek-flash。" : raw !== selected ? `此旧模型 ID 会按 deepseek-flash 请求。` : search.checked || readUrl.checked ? "联网工具开启时，兼容文本协议会替代接口 JSON 模式。" : "";
-    }
-    function cancelTest() {
-      test?.abort();
-      test = void 0;
-      testBtn.disabled = false;
-      diagnostics.textContent = "";
-    }
-    function load(next) {
-      fileStatus.textContent = "";
-      cancelTest();
-      tools.reset();
-      concealKey();
-      profile = next;
-      dirty = creating;
-      removeKey = false;
-      profileSelect.replaceChildren(...aiProfiles().map((item) => el("option", {
-        text: item.name,
-        attrs: { value: item.id }
-      })));
-      if (creating) profileSelect.add(el("option", { text: "新方案（未保存）", attrs: { value: next.id } }));
-      profileSelect.value = next.id;
-      name.value = next.name;
-      baseUrl.value = next.baseUrl;
-      model.value = next.model;
-      apiKey.value = "";
-      timeout.value = String(next.timeoutMs / 1e3);
-      concurrency.value = String(next.concurrency);
-      format.value = next.responseFormat;
-      vision.checked = next.vision;
-      thinking.value = next.deepSeek?.thinking ?? "auto";
-      search.checked = next.deepSeek?.search ?? false;
-      readUrl.checked = next.deepSeek?.readUrl ?? false;
-      maxTokens.value = next.deepSeek?.maxTokens?.toString() ?? "";
-      inputLimit.value = next.deepSeek?.inputLimit?.toString() ?? "";
-      context.value = next.deepSeek?.context ?? "";
-      deleteBtn.disabled = creating || aiProfiles().length <= 1;
-      status.textContent = creating ? "填写方案名称、接口地址与模型 ID 后保存。" : "";
-      updatePreview();
-    }
-    function markDirty(event) {
-      cancelTest();
-      if (event?.target === baseUrl || event?.target === apiKey) tools.reset();
-      if (event?.target !== apiKey || apiKey.type !== "text") concealKey();
-      dirty = true;
-      status.textContent = "有未保存的修改。";
-      updatePreview();
-    }
-    function readDraft() {
-      const endpoint = validateLlmEndpoint(baseUrl.value);
-      if (endpoint.url === void 0) {
-        status.textContent = endpoint.issue;
-        baseUrl.focus();
-        return null;
-      }
-      if (name.value.trim() === "" || model.value.trim() === "") {
-        status.textContent = "请填写方案名称和模型 ID。";
-        (name.value.trim() === "" ? name : model).focus();
-        return null;
-      }
-      const timeoutMs = Math.round(timeout.valueAsNumber * 1e3);
-      if (!Number.isFinite(timeoutMs) || timeoutMs < 1e3 || timeoutMs > 2147483647) {
-        status.textContent = "请填写有效的超时秒数（至少 1 秒）。";
-        timeout.focus();
-        return null;
-      }
-      const official = isDeepSeekEndpoint(baseUrl.value);
-      if (official && (!maxTokens.checkValidity() || !inputLimit.checkValidity())) {
-        status.textContent = "请按输入框范围填写正整数，或留空使用默认值。";
-        (!maxTokens.checkValidity() ? maxTokens : inputLimit).focus();
-        return null;
-      }
-      const deepSeek = official ? deepSeekOptions({
-        thinking: thinking.value,
-        search: search.checked,
-        readUrl: readUrl.checked,
-        maxTokens: maxTokens.valueAsNumber,
-        inputLimit: inputLimit.valueAsNumber,
-        context: context.value
-      }) : void 0;
-      return {
-        id: profile.id,
-        name: name.value.trim(),
-        baseUrl: baseUrl.value.trim(),
-        model: model.value.trim(),
-        timeoutMs,
-        concurrency: Number(concurrency.value),
-        responseFormat: format.value === "json" ? "json" : "text",
-        vision: vision.checked && !vision.disabled,
-        ...deepSeek === void 0 ? {} : { deepSeek }
-      };
-    }
-    function draftKey(draft) {
-      if (apiKey.value.trim() !== "") return apiKey.value.trim();
-      const prior = validateLlmEndpoint(profile.baseUrl).url;
-      const next = validateLlmEndpoint(draft.baseUrl).url;
-      const sameOrigin = prior !== void 0 && next !== void 0 && new URL(prior).origin === new URL(next).origin;
-      return !removeKey && sameOrigin ? selectedKey() : "";
-    }
-    const newBtn = button("新建方案", () => {
-      if (dirty) {
-        status.textContent = "请先保存或取消当前修改。";
-        return;
-      }
-      creating = true;
-      load({
-        id: `profile-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
-        name: "",
-        baseUrl: "",
-        model: "",
-        timeoutMs: 6e4,
-        concurrency: 1,
-        responseFormat: "text",
-        vision: false
-      });
-      name.focus();
-    });
-    const deleteBtn = button("删除方案", () => {
-      if (dirty) {
-        status.textContent = "请先保存或取消当前修改。";
-        return;
-      }
-      const removed = profile;
-      void ctx.host.confirm({
-        title: "删除模型方案",
-        body: `删除「${removed.name}」及其保存的密钥？`,
-        confirmText: "删除方案",
-        danger: true
-      }).then((confirmed) => {
-        if (!confirmed || disposed || profile.id !== removed.id || dirty) return;
-        try {
-          removeAiProfile(removed.id);
-          load(activeAiProfile());
-          status.textContent = "方案已删除。";
-        } catch {
-          status.textContent = "无法删除方案，请检查脚本管理器的存储设置。";
-        }
-      });
-    });
-    const exportBtn = button("复制方案 JSON", (event) => {
-      if (!event.isTrusted) return;
-      void (async () => {
-        try {
-          const result = await copyText(exportAiProfiles());
-          if (disposed) return;
-          status.textContent = result.ok ? "已复制保存的模型方案。导出省略密钥、接口查询参数与片段。" : "无法复制方案，请检查剪贴板权限。";
-        } catch {
-          if (!disposed) status.textContent = "无法读取或复制方案。";
-        }
-      })();
-    });
-    const showBtn = button("显示密钥", (event) => {
-      if (!event.isTrusted) return;
-      if (apiKey.type === "text" || !keyPreview.hidden) {
-        concealKey();
-        return;
-      }
-      if (apiKey.value !== "") apiKey.type = "text";
-      else {
-        keyPreview.textContent = selectedKey();
-        keyPreview.hidden = false;
-      }
-      showBtn.textContent = "隐藏密钥";
-      showBtn.setAttribute("aria-pressed", "true");
-      hideKeyTimer = window.setTimeout(concealKey, 8e3);
-    });
-    showBtn.setAttribute("aria-pressed", "false");
-    const clearBtn = button("清除密钥", () => {
-      apiKey.value = "";
-      removeKey = true;
-      markDirty();
-      status.textContent = "保存后清除本方案的密钥。";
-    });
-    const saveBtn = button("保存方案", () => {
-      const draft = readDraft();
-      if (draft === null) return;
-      try {
-        const key = apiKey.value.trim() || (removeKey ? "" : void 0);
-        saveAiProfile(draft, key);
-        void cleanExpiredReferences();
-        creating = false;
-        load(activeAiProfile());
-        status.textContent = "方案已保存，下次作答会使用此配置。";
-      } catch {
-        status.textContent = "保存失败，请检查脚本管理器的存储设置。";
-      }
-    }, true);
-    const resetBtn = button("取消修改", () => {
-      creating = false;
-      load(activeAiProfile());
-    });
-    const deepSeekPreset = button("填入 DeepSeek 官方配置", () => {
-      if (!isDeepSeekEndpoint(baseUrl.value)) apiKey.value = "";
-      if (!name.value.trim() || name.value === "默认方案") name.value = "DeepSeek Flash";
-      baseUrl.value = DEEPSEEK_ORIGIN;
-      model.value = DEEPSEEK_FLASH;
-      markDirty();
-      advanced.open = true;
-      tools.reset();
-      status.textContent = "已填入官方接口和 Flash 模型。填写 API Key 后保存。";
-    });
-    const testBtn = button("测试连接", () => {
-      const draft = readDraft();
-      if (draft === null) return;
-      cancelTest();
-      const controller2 = new AbortController();
-      test = controller2;
-      testBtn.disabled = true;
-      diagnostics.textContent = "正在发送自带样题测试接口…";
-      void testConnection({ ...draft, apiKey: draftKey(draft) }, controller2.signal).then((result) => {
-        if (test !== controller2 || disposed) return;
-        test = void 0;
-        testBtn.disabled = false;
-        diagnostics.textContent = result.detail;
-      });
-    });
-    profileSelect.addEventListener("change", () => {
-      if (dirty) {
-        profileSelect.value = profile.id;
-        status.textContent = "请先保存或取消当前修改。";
-        return;
-      }
-      try {
-        selectAiProfile(profileSelect.value);
-        load(activeAiProfile());
-        status.textContent = `已切换到「${profile.name}」。`;
-      } catch {
-        profileSelect.value = profile.id;
-        status.textContent = "无法切换方案，请检查脚本管理器的存储设置。";
-      }
-    });
-    for (const control of [name, baseUrl, model, apiKey, timeout, maxTokens, inputLimit, context]) control.addEventListener("input", markDirty);
-    for (const control of [format, concurrency, vision, thinking, search, readUrl]) control.addEventListener("change", markDirty);
-    const secretHost = el("div");
-    secretHost.attachShadow({ mode: "closed" }).append(
-      el("style", { text: `
-      .sztb-field { display: grid; gap: 3px; margin-bottom: 10px; padding: 0 8px; }
-      .sztb-field-label { font-size: calc(13px * var(--sztb-font-scale, 1)); }
-      .sztb-field-desc { color: var(--sztb-text-dim); font-size: calc(12px * var(--sztb-font-scale, 1)); line-height: 1.45; }
-      .sztb-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
-      .sztb-input, .sztb-btn {
-        box-sizing: border-box; font: inherit; color: var(--sztb-text); background: var(--sztb-bg);
-        border: 1px solid var(--sztb-border); border-radius: 6px; padding: 5px 8px;
-      }
-      .sztb-input { width: 100%; min-width: 0; }
-      .sztb-btn { cursor: pointer; }
-      .sztb-btn:disabled { opacity: .5; cursor: default; }
-    ` }),
-      field("API Key", apiKey, keyHint, keyPreview, el("div", { class: "sztb-toolbar" }, showBtn, clearBtn))
-    );
-    root.append(el(
-      "section",
-      { class: "sztb-field" },
-      el("div", { class: "sztb-group-title", text: "模型配置" }),
-      field("当前方案", profileSelect, el("div", { class: "sztb-toolbar" }, newBtn, deleteBtn, exportBtn)),
-      field("方案名称", name),
-      field("接口地址", baseUrl, endpointHint, deepSeekPreset),
-      field("模型 ID", model),
-      secretHost,
-      field("单次超时（秒）", timeout),
-      field("同时请求数", concurrency, hint("默认 1。接口限流时可降低并发数。")),
-      field("输出格式", format),
-      checkboxRow(vision, "允许将题目图片发送给支持图片输入的模型"),
-      advanced,
-      el("div", { class: "sztb-toolbar" }, saveBtn, resetBtn, testBtn),
-      status,
-      diagnostics,
-      tools.node
-    ));
-    load(profile);
-    function updateCourse2() {
-      const next = referenceCourseId();
-      if (next === courseId) return;
-      courseId = next;
-      courseText.value = courseReferenceText(next);
-      courseTextStatus.textContent = "";
-      fileStatus.textContent = "";
-      tools.reset();
-      updatePreview();
-    }
-    window.addEventListener("hashchange", updateCourse2);
-    window.addEventListener("popstate", updateCourse2);
-    return {
-      hasChanges: () => dirty,
-      dispose() {
-        disposed = true;
-        window.removeEventListener("hashchange", updateCourse2);
-        window.removeEventListener("popstate", updateCourse2);
-        tools.reset();
-        cancelTest();
-        concealKey();
-        apiKey.value = "";
-      }
-    };
+  function profileUsable(profile) {
+    return validateLlmEndpoint(profile.baseUrl).url !== void 0 && profile.model.trim() !== "";
   }
   var UOOC_AI_TAB = {
     id: `${SITE_ID}:ai`,
     title: "AI 作答",
-    order: 220,
+    order: 210,
     mount(root, ctx) {
-      const status = hint("", true);
+      let disposed = false;
+      const status = hint2("", true);
+      const profileSelect = el("select", {
+        class: "sztb-select",
+        attrs: { id: "sztb-ai-active-profile", "aria-label": "选择模型配置" }
+      });
+      const configStatus = hint2("", true);
+      const configSection = el(
+        "section",
+        { class: "sztb-field", attrs: { id: AI_MODEL_CONFIG_ANCHOR } },
+        el("div", { class: "sztb-group-title", text: "模型配置" }),
+        profileSelect,
+        hint2("在【全局设置】标签页中新建、编辑或删除模型配置。"),
+        configStatus
+      );
+      function refreshProfiles() {
+        const profiles = aiProfiles();
+        const active = activeAiProfile();
+        profileSelect.replaceChildren(...profiles.map((item) => el("option", {
+          text: profileUsable(item) ? item.name : `${item.name}（已失效）`,
+          attrs: { value: item.id }
+        })));
+        profileSelect.value = active.id;
+        const usable2 = aiConfig() !== null;
+        profileSelect.setAttribute("aria-invalid", String(!usable2));
+        configStatus.dataset["kind"] = usable2 ? "ok" : "error";
+        configStatus.textContent = usable2 ? "" : INVALID_MODEL_CONFIG_MESSAGE;
+      }
+      profileSelect.addEventListener("change", () => {
+        if (aiProfileEditorDirty()) {
+          profileSelect.value = activeAiProfile().id;
+          configStatus.dataset["kind"] = "error";
+          configStatus.textContent = "请先到【全局设置】保存或取消当前模型配置修改。";
+          return;
+        }
+        try {
+          selectAiProfile(profileSelect.value);
+          syncAiProfileViews();
+          refreshProfiles();
+          if (aiConfig() === null) revealInvalidModelConfig(ctx.host);
+        } catch {
+          profileSelect.value = activeAiProfile().id;
+          configStatus.dataset["kind"] = "error";
+          configStatus.textContent = "无法切换模型配置，请检查脚本管理器的存储设置。";
+        }
+      });
       function start(mode) {
         const tid = quizTidOnPage();
         if (tid === null) {
           status.textContent = "请先打开一个测验。";
           return;
         }
-        if (mode !== "draft" && provider2.hasChanges()) {
-          status.textContent = "请先保存或取消当前模型配置修改。";
+        if (mode !== "draft" && aiProfileEditorDirty()) {
+          status.textContent = "请先到【全局设置】保存或取消当前模型配置修改。";
           return;
         }
         if (mode !== "draft" && aiConfig() === null) {
-          status.textContent = "请先保存接口地址和模型 ID。";
+          status.textContent = INVALID_MODEL_CONFIG_MESSAGE;
+          revealInvalidModelConfig(ctx.host);
           return;
         }
         if (mode !== "draft" && preExamNoticeOpen()) {
@@ -7157,21 +7410,24 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
         if (mode !== "draft" && isStandaloneQuizPage()) ctx.host.activateTab("uooc:monitor");
         void runQuizAnswer(tid, ctx.host, void 0, mode);
       }
-      const runBtn = button("开始作答", () => start(), true);
-      const restoreBtn = button("恢复草稿", () => start("draft"));
-      const stopBtn = button("停止 AI", stopQuizAnswer);
-      const reviewBtn = button("查看逐题审核", () => ctx.host.activateTab("uooc:monitor"));
+      const runBtn = button2("开始作答", () => start(), true);
+      const restoreBtn = button2("恢复草稿", () => start("draft"));
+      const stopBtn = button2("停止 AI", stopQuizAnswer);
+      const reviewBtn = button2("查看逐题审核", () => ctx.host.activateTab("uooc:monitor"));
       root.append(el(
         "section",
         { class: "sztb-field" },
         el("div", { class: "sztb-group-title", text: "当前测验" }),
-        hint("完成回填后可检查答案，提交前需要确认。"),
+        hint2("完成回填后可检查答案，提交前需要确认。"),
         el("div", { class: "sztb-toolbar" }, runBtn, restoreBtn, stopBtn, reviewBtn),
         status
       ));
       root.append(renderSiteSettings(SITE_ID, null, ctx, { onlyGroups: [GROUP.AI] }));
-      const provider2 = mountProvider(root, ctx);
+      root.append(configSection);
       mountRunnerSettings(root);
+      const offViews = subscribeAiProfileViews(() => {
+        if (!disposed) refreshProfiles();
+      });
       const sync = () => {
         const running2 = isQuizRunning();
         runBtn.disabled = running2;
@@ -7180,13 +7436,15 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
         const quiz2 = monitorState().quiz;
         status.textContent = quiz2 === null ? running2 ? "正在等待试卷加载并读取题目…" : "请在测验页面启动 AI 作答。" : `${QUIZ_PHASE_TEXT[quiz2.phase]} · 已处理 ${quiz2.done}/${quiz2.total} 题${quiz2.message ? ` · ${quiz2.message}` : ""}`;
       };
+      refreshProfiles();
       sync();
       const offRun = subscribeQuizRun(sync);
       const offProgress = subscribeMonitor(sync);
       return () => {
+        disposed = true;
+        offViews();
         offRun();
         offProgress();
-        provider2.dispose();
       };
     }
   };
@@ -7239,7 +7497,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/takeover-utils.ts
-  var log12 = scoped("uooc/takeover-utils");
+  var log13 = scoped("uooc/takeover-utils");
   var VIEWER_SEL = "div.showViewer";
   var POLL_MS2 = 200;
   var VIDEO_SLACK_MS = 10 * 60 * 1e3;
@@ -7286,10 +7544,10 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     const needsChange = location.hash !== hash;
     const before = needsChange ? viewerSignature() : "";
     if (needsChange) {
-      log12.info(`跳转 ${hash}`);
+      log13.info(`跳转 ${hash}`);
       location.hash = hash;
     } else {
-      log12.debug(`已经在这一项上了（${hash}），不再改 hash`);
+      log13.debug(`已经在这一项上了（${hash}），不再改 hash`);
     }
     await sleep2(waitBeforeMs(), signal);
     if (signal.aborted) return false;
@@ -7297,7 +7555,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       if (!viewerReady(kind)) return false;
       return !needsChange || viewerSignature() !== before;
     }, waitTimeoutMs(), signal);
-    if (ok) log12.info(`内容已就绪：${label}`);
+    if (ok) log13.info(`内容已就绪：${label}`);
     return ok;
   }
   function waitVideoEnd(video, signal) {
@@ -7346,7 +7604,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/fetch-catalog.ts
-  var log13 = scoped("uooc/fetch-catalog");
+  var log14 = scoped("uooc/fetch-catalog");
   var CATALOG_PATH = "/home/learn/getCatalogList";
   var FALLBACK_ORIGIN = "https://www.uooc.net.cn";
   var CATALOG_ATTEMPTS = 3;
@@ -7457,16 +7715,16 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
       const outcome = await attemptOnce(plan);
       if (plan.signal?.aborted) return aborted();
       if (outcome.ok) {
-        log13.info(
+        log14.info(
           `取到${plan.label}：${plan.describeOk(outcome.value)}（第 ${attempt2}/${CATALOG_ATTEMPTS} 次）`
         );
         return { ok: true, attempts: attempt2, value: outcome.value, raw: outcome.raw };
       }
       lastFailure = outcome.failure;
-      log13.warn(`取${plan.label}第 ${attempt2}/${CATALOG_ATTEMPTS} 次失败 —— ${describeFailure(lastFailure)}`);
+      log14.warn(`取${plan.label}第 ${attempt2}/${CATALOG_ATTEMPTS} 次失败 —— ${describeFailure(lastFailure)}`);
       if (attempt2 < CATALOG_ATTEMPTS) await plan.sleep(CATALOG_RETRY_DELAY_MS, plan.signal);
     }
-    log13.error(`取${plan.label}彻底失败（共 ${attempts} 次）—— ${describeFailure(lastFailure)}`);
+    log14.error(`取${plan.label}彻底失败（共 ${attempts} 次）—— ${describeFailure(lastFailure)}`);
     return { ok: false, attempts, failure: lastFailure };
   }
   async function fetchCatalogPoints(options) {
@@ -7538,7 +7796,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   }
 
   // src/sites/uooc/takeover.ts
-  var log14 = scoped("uooc/takeover");
+  var log15 = scoped("uooc/takeover");
   var QUIZ_MAX_ROUNDS = 3;
   var ALERT_DEDUPE = "sztb-uooc-takeover-alert";
   var IDLE_TEXT = "已停止 —— 点【开始接管】从第一个未完成任务点接着走";
@@ -7570,7 +7828,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
   function takeoverStart(host) {
     prepareQuizAlertSound();
     if (controller !== null) {
-      log14.warn("接管已经在跑，这次【开始接管】被忽略");
+      log15.warn("接管已经在跑，这次【开始接管】被忽略");
       return;
     }
     controller = new AbortController();
@@ -7579,7 +7837,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     void loop(host, signal).catch((err) => {
       if (controller?.signal !== signal) return;
       const detail = err instanceof Error ? err.message : String(err);
-      log14.error("接管循环异常退出", detail);
+      log15.error("接管循环异常退出", detail);
       void fatal(host, `已停止 —— 接管内部出错：${detail}`, `接管循环抛了异常：
 
 ${detail}`);
@@ -7602,7 +7860,7 @@ ${detail}`);
   async function fatal(host, status, body) {
     release();
     setStatus(status, "warn");
-    log14.warn(status);
+    log15.warn(status);
     await host.alert({
       title: "接管已停止",
       body,
@@ -7613,7 +7871,7 @@ ${detail}`);
   }
   async function fatalCatalog(host, failure, attempts) {
     const detail = describeFailure(failure);
-    log14.error(`取课程目录失败（已试 ${attempts} 次）：${detail}`);
+    log15.error(`取课程目录失败（已试 ${attempts} 次）：${detail}`);
     await fatal(
       host,
       "已停止 —— 读取课程目录失败",
@@ -7638,7 +7896,7 @@ ${detail}
     const cid = courseIdFromLocation(location.pathname, location.hash);
     if (cid === null) {
       stop("已停止 —— 认不出这是哪门课（地址栏里没有 cid）");
-      log14.warn(`认不出 cid：pathname=${location.pathname} hash=${location.hash}`);
+      log15.warn(`认不出 cid：pathname=${location.pathname} hash=${location.hash}`);
       return;
     }
     const ctx = {
@@ -7656,7 +7914,7 @@ ${detail}
       return;
     }
     ctx.points = first.points;
-    log14.info(`课程 ${cid} 共 ${first.points.length} 个任务点`);
+    log15.info(`课程 ${cid} 共 ${first.points.length} 个任务点`);
     if (first.points.length === 0) {
       stop("已停止 —— 这门课一个任务点都没有");
       return;
@@ -7669,16 +7927,16 @@ ${detail}
       if (sum.done === sum.total) {
         release();
         setStatus("已停止 —— 全部任务点都完成了 🎉");
-        log14.info("全部任务点都完成了");
+        log15.info("全部任务点都完成了");
         return;
       }
       if (section === null) {
         stop(`已停止 —— 剩 ${sum.total - sum.done} 个任务点本站不自动处理，其余都完成了`);
-        log14.info(`没有可自动处理的节了，跳过 ${ctx.skipped.size} 个`);
+        log15.info(`没有可自动处理的节了，跳过 ${ctx.skipped.size} 个`);
         return;
       }
       if (section.form === "unsupported") {
-        log14.warn(`「${section.name}」(${section.nodeId}) 的路径形态不支持，已跳过`);
+        log15.warn(`「${section.name}」(${section.nodeId}) 的路径形态不支持，已跳过`);
         ctx.skipped.add(section.nodeId);
         continue;
       }
@@ -7729,20 +7987,20 @@ ${detail}
         for (const s of unit.sources) {
           if (s.kind === "unknown" && !ctx.warnedTypes.has(s.type)) {
             ctx.warnedTypes.add(s.type);
-            log14.warn(`遇到未知类型 ${s.type}（${s.typeName || "无名字"}），已跳过`);
+            log15.warn(`遇到未知类型 ${s.type}（${s.typeName || "无名字"}），已跳过`);
           }
         }
         const reason = taskSources.length === 0 ? "这一节没有本站能处理的任务点" : "这一节的视频/测验都已完成，但目录树仍标未完成（站点记账滞后）";
-        log14.warn(
+        log15.warn(
           `跳过「${section.name}」(${section.nodeId})：${reason}（资源 ${unit.sources.length} 个 / 任务点 ${taskSources.length} 个）`
         );
         ctx.skipped.add(section.nodeId);
         continue;
       }
-      log14.info(`「${section.name}」这一节处理了 ${processed} 个任务点，重拉课程树刷新进度`);
+      log15.info(`「${section.name}」这一节处理了 ${processed} 个任务点，重拉课程树刷新进度`);
       if (!await reload(ctx, signal) || signal.aborted) return;
       if (ctx.points.find((p) => p.nodeId === section.nodeId)?.finished !== true) {
-        log14.warn(`「${section.name}」(${section.nodeId}) 做完了但站点仍标未完成，本轮先跳过它`);
+        log15.warn(`「${section.name}」(${section.nodeId}) 做完了但站点仍标未完成，本轮先跳过它`);
         ctx.skipped.add(section.nodeId);
       }
     }
@@ -7779,15 +8037,15 @@ ${detail}
         const started = video.play();
         if (started !== void 0 && typeof started.catch === "function") {
           started.catch((err) => {
-            log14.warn(`视频「${label}」主动开播被拒绝：${err instanceof Error ? err.message : String(err)}`);
+            log15.warn(`视频「${label}」主动开播被拒绝：${err instanceof Error ? err.message : String(err)}`);
           });
         }
-        log14.info(`视频「${label}」未自动开播（停在 0:00），已主动 play() 一次`);
+        log15.info(`视频「${label}」未自动开播（停在 0:00），已主动 play() 一次`);
       } catch (err) {
-        log14.warn(`视频「${label}」主动 play() 抛错：${err instanceof Error ? err.message : String(err)}`);
+        log15.warn(`视频「${label}」主动 play() 抛错：${err instanceof Error ? err.message : String(err)}`);
       }
     }
-    log14.info(`视频「${label}」开始等播完（当前 ${video.currentTime.toFixed(1)}s / ${String(video.duration)}s）`);
+    log15.info(`视频「${label}」开始等播完（当前 ${video.currentTime.toFixed(1)}s / ${String(video.duration)}s）`);
     const ended = await waitVideoEnd(video, signal);
     if (signal.aborted) return false;
     if (!ended) {
@@ -7853,11 +8111,11 @@ ${detail}
     const tid = fromPage ?? (task.source.taskId === "" ? null : task.source.taskId);
     if (tid === null) {
       stop(`已停止 —— 测验「${label}」读不出 tid`);
-      log14.warn(`测验「${label}」页面与接口都给不出 tid，无法作答`);
+      log15.warn(`测验「${label}」页面与接口都给不出 tid，无法作答`);
       return give(false, null, 0);
     }
     if (fromPage !== null && task.source.taskId !== "" && fromPage !== task.source.taskId) {
-      log14.warn(`测验「${label}」页面 tid=${fromPage} 与接口 tid=${task.source.taskId} 不一致，按页面的走`);
+      log15.warn(`测验「${label}」页面 tid=${fromPage} 与接口 tid=${task.source.taskId} 不一致，按页面的走`);
     }
     let last = null;
     let rounds = 0;
@@ -7869,7 +8127,7 @@ ${detail}
       if (signal.aborted) return give(false, null, rounds);
       if (result === null) {
         stop(`已停止 —— 测验「${label}」没能开始作答（看日志与提示）`);
-        log14.warn(`runQuizAnswer 返回 null，测验「${label}」没跑起来`);
+        log15.warn(`runQuizAnswer 返回 null，测验「${label}」没跑起来`);
         return give(false, null, rounds);
       }
       const commit = result.commit;
@@ -7905,7 +8163,7 @@ ${detail}
         return give(false, null, rounds);
       }
       if (commit.verdict === "pass") {
-        log14.info(`测验「${label}」第 ${round2} 轮通过（得分 ${commit.score}）`);
+        log15.info(`测验「${label}」第 ${round2} 轮通过（得分 ${commit.score}）`);
         return give(true, "pass", rounds);
       }
       if (commit.verdict === "unknown") {
@@ -7922,7 +8180,7 @@ ${detail}
         );
         return give(false, null, rounds);
       }
-      log14.warn(
+      log15.warn(
         `测验「${label}」第 ${round2} 轮未通过：${commit.message}（得分 ${commit.score} / 门槛 ${commit.passScore}）`
       );
       if (round2 === QUIZ_MAX_ROUNDS) return give(true, "fail", rounds);
@@ -7936,7 +8194,7 @@ ${detail}
   var UOOC_AUTOPLAY_TAB = {
     id: `${SITE_ID}:autoplay`,
     title: "接管",
-    order: 210,
+    order: 200,
     mount(root, ctx) {
       const startBtn = el("button", {
         class: "sztb-btn",
@@ -7982,7 +8240,7 @@ ${detail}
   };
 
   // src/sites/uooc/tabs/monitor.ts
-  var log15 = scoped("uooc/monitor-tab");
+  var log16 = scoped("uooc/monitor-tab");
   var KIND_MARK = {
     info: "·",
     success: "✔",
@@ -8257,7 +8515,7 @@ ${quiz2.message}` : "");
   var UOOC_MONITOR_TAB = {
     id: `${SITE_ID}:monitor`,
     title: "监视",
-    order: 230,
+    order: 220,
     css: REVIEW_CSS,
     mount(root, ctx) {
       const statusBox = el("div", { class: "sztb-field" });
@@ -8309,7 +8567,7 @@ ${quiz2.message}` : "");
         });
       };
       offs.push(subscribeMonitor(onChange), subscribeNotice(onChange), subscribeTakeover(onChange), subscribeQuizRun(onChange));
-      log15.debug("监视页已挂载");
+      log16.debug("监视页已挂载");
       return () => {
         while (offs.length > 0) offs.pop()?.();
         if (frame !== null) window.cancelAnimationFrame(frame);
@@ -8322,7 +8580,7 @@ ${quiz2.message}` : "");
   var UOOC_VIDEO_TAB = {
     id: `${SITE_ID}:video`,
     title: "视频",
-    order: 200,
+    order: 230,
     mount(root, ctx) {
       root.appendChild(renderSiteSettings(SITE_ID, null, ctx, { onlyGroups: [GROUP.VIDEO] }));
     }
@@ -8339,7 +8597,7 @@ ${quiz2.message}` : "");
   };
 
   // src/sites/uooc/video.ts
-  var log16 = scoped("uooc/video");
+  var log17 = scoped("uooc/video");
   var VIDEO_ID = "player_html5_api";
   var TARGET_RATE = 2;
   var RESCAN_DEBOUNCE_MS2 = 200;
@@ -8363,7 +8621,7 @@ ${quiz2.message}` : "");
       if (stamps.length >= FIGHT_MAX) {
         mutedUntil = now + FIGHT_COOLDOWN_MS;
         stamps.length = 0;
-        log16.warn(`${label}在 ${FIGHT_WINDOW_MS / 1e3} 秒内被反复改回，暂停纠正 ${FIGHT_COOLDOWN_MS / 1e3} 秒`);
+        log17.warn(`${label}在 ${FIGHT_WINDOW_MS / 1e3} 秒内被反复改回，暂停纠正 ${FIGHT_COOLDOWN_MS / 1e3} 秒`);
         return false;
       }
       stamps.push(now);
@@ -8396,7 +8654,7 @@ ${quiz2.message}` : "");
       const found = asVideo(doc.getElementById(VIDEO_ID)) ?? asVideo(doc.querySelector("video"));
       if (found !== null) {
         cachedFrameVideo = found;
-        log16.debug("播放器在同源 iframe 内，已切换查找目标");
+        log17.debug("播放器在同源 iframe 内，已切换查找目标");
         return found;
       }
     }
@@ -8418,7 +8676,7 @@ ${quiz2.message}` : "");
         try {
           v.playbackRate = previous;
         } catch {
-          log16.warn("播放器未接受原有倍速");
+          log17.warn("播放器未接受原有倍速");
         }
       }
     }
@@ -8448,7 +8706,7 @@ ${quiz2.message}` : "");
     applyMute(v, state2, wantMute);
     if (!announced.has(v)) {
       announced.add(v);
-      log16.info(
+      log17.info(
         `播放器助手已就绪：二倍速=${wantRate ? "开" : "关"}，静音=${wantMute ? "开" : "关"}，防失焦=${isEnabled(SITE_ID, TOGGLE.KEEP_PLAYING) ? "开" : "关"}（当前速率 ${v.playbackRate}x）`
       );
     }
@@ -8462,7 +8720,7 @@ ${quiz2.message}` : "");
     const p = v.play();
     if (p !== void 0 && typeof p.catch === "function") {
       p.catch((err) => {
-        log16.debug(`抢播被拒绝：${err instanceof Error ? err.message : String(err)}`);
+        log17.debug(`抢播被拒绝：${err instanceof Error ? err.message : String(err)}`);
       });
     }
   }
@@ -8540,7 +8798,7 @@ ${quiz2.message}` : "");
     document.addEventListener("loadedmetadata", onLoad, true);
     window.addEventListener("hashchange", schedule2);
     window.addEventListener("popstate", schedule2);
-    log16.debug("视频助手已挂载（二倍速 / 静音 / 防失焦）");
+    log17.debug("视频助手已挂载（二倍速 / 静音 / 防失焦）");
     return () => {
       stopped = true;
       if (timer2 !== null) {
@@ -8564,7 +8822,11 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/uooc/index.ts
-  var log17 = scoped("site/uooc");
+  var log18 = scoped("site/uooc");
+  registerGlobalSettingsSection({
+    id: "uooc-ai-model-config",
+    mount: (root, ctx) => mountModelConfig(root, ctx)
+  });
   var HOSTS = ["uooc.net.cn", "*.uooc.net.cn"];
   var PAGES = ["/home/learn/index*", "/home/learn/new/*"];
   var OLD_LEARN_PATH = "/home/learn/index";
@@ -8591,7 +8853,7 @@ ${quiz2.message}` : "");
     name: "UOOC 优课联盟",
     hosts: HOSTS,
     pages: PAGES,
-    tabs: [UOOC_VIDEO_TAB, UOOC_AUTOPLAY_TAB, UOOC_AI_TAB, UOOC_MONITOR_TAB, UOOC_WAIT_TAB],
+    tabs: [UOOC_AUTOPLAY_TAB, UOOC_AI_TAB, UOOC_MONITOR_TAB, UOOC_VIDEO_TAB, UOOC_WAIT_TAB],
     /**
      * 本站的设置**拆成了多个标签页**（视频 / 连播 / AI 作答 / 监视），没有任何一个 id
      * 能代表全部 ⇒ 必须显式声明，否则公共【设置】页会把同一批开关再渲染一遍。
@@ -8607,7 +8869,7 @@ ${quiz2.message}` : "");
     earlyInit() {
       registerUoocSettings();
       if (isNewVersionPage()) {
-        log17.debug("新版课程页：不装接口嗅探（本次不启动任何 UOOC 功能）");
+        log18.debug("新版课程页：不装接口嗅探（本次不启动任何 UOOC 功能）");
         return;
       }
       installUoocIntercept();
@@ -8621,17 +8883,17 @@ ${quiz2.message}` : "");
       }, 60 * 60 * 1e3);
       noticeBind(ctx.panel);
       if (isNewVersionPage()) {
-        log17.info("新版课程页：只弹「要不要切旧版」的提示，本次不启动任何 UOOC 功能");
+        log18.info("新版课程页：只弹「要不要切旧版」的提示，本次不启动任何 UOOC 功能");
         void promptSwitchToOld(ctx.panel);
         return;
       }
       if (!isOldVersionPage()) {
-        log17.debug(`非旧版课程页（${location.pathname}），本次不启动任何 UOOC 功能`);
+        log18.debug(`非旧版课程页（${location.pathname}），本次不启动任何 UOOC 功能`);
         return;
       }
       startVideoAssist();
       startVideoQuiz();
-      log17.info(
+      log18.info(
         `UOOC 旧版课程页已启用：isFeaturePage=${String(ctx.isFeaturePage)}，路径=${location.pathname}，视频助手=已挂载，小测助手=已挂载，接管=等用户点开始`
       );
     }
@@ -8644,22 +8906,22 @@ ${quiz2.message}` : "");
       cancelText: "不用，我自己看"
     });
     if (!yes) {
-      log17.info("用户选择留在新版页 —— 面板挂空，不启动任何 UOOC 功能");
+      log18.info("用户选择留在新版页 —— 面板挂空，不启动任何 UOOC 功能");
       return;
     }
     const target = oldVersionUrl();
     if (target === null) {
       const msg = "拼不出旧版地址，请手动把地址栏的 /home/learn/new/<cid> 改成 /home/learn/index";
-      log17.error(msg);
+      log18.error(msg);
       host.toast(msg, "error");
       return;
     }
-    log17.info(`切换到旧版：${target}`);
+    log18.info(`切换到旧版：${target}`);
     location.href = target;
   }
 
   // src/sites/bkxk/settings.ts
-  var log18 = scoped("bkxk/settings");
+  var log19 = scoped("bkxk/settings");
   var SITE_ID2 = "bkxk";
   var TOGGLE2 = {
     /** 🔴 写接口总开关（抢课）。旧仓库红线 R1：默认 false，不得改 */
@@ -8793,6 +9055,9 @@ ${quiz2.message}` : "");
       desc: `${desc}建议不低于 ${spec.recommended}ms。`,
       default: String(spec.def),
       kind: "number",
+      min: spec.min,
+      max: spec.max,
+      step: 100,
       validate: (raw) => {
         const ms = clampLimit(key, raw);
         if (!isBelowRecommended(key, ms)) return null;
@@ -8810,13 +9075,13 @@ ${quiz2.message}` : "");
     const raw = getValue(SITE_ID2, VALUE2.INTERVAL_MS);
     const ms = clampLimit("intervalMs", raw);
     if (isBelowRecommended("intervalMs", ms)) {
-      log18.warn(`请求间隔被设为 ${ms}ms，低于建议下限 ${LIMITS.intervalMs.recommended}ms`);
+      log19.warn(`请求间隔被设为 ${ms}ms，低于建议下限 ${LIMITS.intervalMs.recommended}ms`);
     }
     setIntervalMs(ms);
   }
 
   // src/sites/bkxk/session.ts
-  var log19 = scoped("bkxk/session");
+  var log20 = scoped("bkxk/session");
   var DEFAULT_CAMPUS = "01";
   var EMPTY_SESSION = {
     studentCode: "",
@@ -8875,7 +9140,7 @@ ${quiz2.message}` : "");
   function readSession() {
     const ss = pageSessionStorage();
     if (ss === null) {
-      log19.warn("读不到 sessionStorage，按未登录处理");
+      log20.warn("读不到 sessionStorage，按未登录处理");
       return EMPTY_SESSION;
     }
     try {
@@ -8885,7 +9150,7 @@ ${quiz2.message}` : "");
         token: ss.getItem("token")
       });
     } catch (err) {
-      log19.warn("读取会话失败，按未登录处理", err);
+      log20.warn("读取会话失败，按未登录处理", err);
       return EMPTY_SESSION;
     }
   }
@@ -8988,7 +9253,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/legacy.ts
-  var log20 = scoped("bkxk/legacy");
+  var log21 = scoped("bkxk/legacy");
   var LEGACY_SETTINGS_KEY = "szubkxk.settings.v2";
   var LEGACY_STORE_PREFIX = "szubkxk.v2.";
   var LEGACY_DATA_KEY = {
@@ -9129,12 +9394,12 @@ ${quiz2.message}` : "");
     const plan = planCustomCarry(site, common);
     write(CARRY_FLAG_KEY, true);
     if (plan.empty) {
-      for (const line of plan.notices) log20.warn(`搬运 · ${line}`);
+      for (const line of plan.notices) log21.warn(`搬运 · ${line}`);
       return [];
     }
     for (const e of plan.entries) write(e.key, e.value);
-    log20.info(`自定义课程搬运完成：${plan.report.join("；")}`);
-    for (const line of plan.notices) log20.warn(`搬运 · ${line}`);
+    log21.info(`自定义课程搬运完成：${plan.report.join("；")}`);
+    for (const line of plan.notices) log21.warn(`搬运 · ${line}`);
     return [...plan.report, ...plan.notices];
   }
   function readLegacySnapshot() {
@@ -9174,7 +9439,7 @@ ${quiz2.message}` : "");
     const lines = [];
     if (plan.empty && plan.notices.length === 0) {
       write(MIGRATION_FLAG_KEY, true);
-      log20.info("未发现旧版数据，跳过迁移");
+      log21.info("未发现旧版数据，跳过迁移");
       return [];
     }
     for (const e of plan.entries) {
@@ -9182,9 +9447,9 @@ ${quiz2.message}` : "");
     }
     write(MIGRATION_FLAG_KEY, true);
     lines.push(...plan.report, ...plan.notices);
-    log20.info(`旧数据迁移完成：写入 ${plan.entries.length} 项`);
-    for (const line of plan.report) log20.info(`迁移 · ${line}`);
-    for (const line of plan.notices) log20.warn(`迁移 · ${line}`);
+    log21.info(`旧数据迁移完成：写入 ${plan.entries.length} 项`);
+    for (const line of plan.report) log21.info(`迁移 · ${line}`);
+    for (const line of plan.notices) log21.warn(`迁移 · ${line}`);
     return lines;
   }
 
@@ -9369,7 +9634,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/hijack.ts
-  var log21 = scoped("bkxk/hijack");
+  var log22 = scoped("bkxk/hijack");
   var CUSTOM_ID_PREFIX = "szu-custom-";
   var LIST_RE = /elective\/(?:programCourse|unProgramCourse|publicCourse|recommendedCourse|queryCourse|course|minorCourse|retakeCourse|sportCourse)\.do/i;
   var TIMETABLE_RE = /elective\/teachingTime\.do/i;
@@ -9502,7 +9767,7 @@ ${quiz2.message}` : "");
     if (String(root["code"]) !== "1") return null;
     const res = kind === "timetable" ? augmentTimetable(root, items) : augmentList(root, items);
     if (res.changed === 0) return null;
-    log21.info(`[接管] ${kind} 改写了 ${res.changed} 处`);
+    log22.info(`[接管] ${kind} 改写了 ${res.changed} 处`);
     return JSON.stringify(res.json);
   }
   function transformCurrentResponse(kind, text2) {
@@ -9531,7 +9796,7 @@ ${quiz2.message}` : "");
         Object.defineProperty(xhr, "responseText", { configurable: true, get: () => next });
       }
     } catch {
-      log21.warn("接管响应失败（无法改写 XHR 响应）");
+      log22.warn("接管响应失败（无法改写 XHR 响应）");
       return false;
     }
     return true;
@@ -9558,7 +9823,7 @@ ${quiz2.message}` : "");
   }
   function installHijack(target = pageRealm()) {
     const installed = installXhr2(target);
-    if (installed) log21.info("站点 XHR 响应接管已安装");
+    if (installed) log22.info("站点 XHR 响应接管已安装");
     return installed;
   }
 
@@ -9806,7 +10071,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/api.ts
-  var log22 = scoped("bkxk/api");
+  var log23 = scoped("bkxk/api");
   var BASE_PATH = "/xsxkapp/sys/xsxkapp/";
   var EP = {
     // 只读：课程查询（按类别分派）
@@ -9964,7 +10229,7 @@ ${quiz2.message}` : "");
     const requestHeaders = token !== "" ? { ...headers(token), ...extra } : { ...extra };
     if (o.body !== void 0) requestHeaders["Content-Type"] = "application/x-www-form-urlencoded";
     const url = o.timestamp === true ? appendTimestamp(o.url) : o.url;
-    log22.info(`[请求] ${o.action}`);
+    log23.info(`[请求] ${o.action}`);
     const raw = await request({
       url,
       method: o.method ?? "POST",
@@ -9974,13 +10239,13 @@ ${quiz2.message}` : "");
     });
     const cls = classify({ status: raw.status, text: raw.text });
     if (cls.kind === RESP_KIND.UNKNOWN) {
-      log22.error(`${o.action} 返回未知格式（HTTP ${raw.status}，响应 ${raw.text.length} 字符）`);
+      log23.error(`${o.action} 返回未知格式（HTTP ${raw.status}，响应 ${raw.text.length} 字符）`);
     }
     return { status: raw.status, text: raw.text, cls, raw };
   }
 
   // src/sites/bkxk/courses.ts
-  var log23 = scoped("bkxk/courses");
+  var log24 = scoped("bkxk/courses");
   function asRecord5(value) {
     if (value === null || typeof value !== "object" || Array.isArray(value)) return {};
     return value;
@@ -10073,12 +10338,12 @@ ${quiz2.message}` : "");
   function flatten(json) {
     const list2 = listFrom(json);
     if (list2 === null) {
-      log23.warn("列表响应里没有顶层 dataList，返回空列表（站点改版？端点形态变了？）");
+      log24.warn("列表响应里没有顶层 dataList，返回空列表（站点改版？端点形态变了？）");
       return [];
     }
     const out = [];
     for (const item of list2) out.push(...classesOf(item));
-    log23.info(`列表响应 ${list2.length} 项 → ${out.length} 个教学班`);
+    log24.info(`列表响应 ${list2.length} 项 → ${out.length} 个教学班`);
     return out;
   }
   function remainOf(c) {
@@ -10100,15 +10365,15 @@ ${quiz2.message}` : "");
     });
     const origin = p.origin ?? currentOrigin();
     if (origin === "") {
-      log23.warn("取不到 origin，放弃拉取课程列表");
+      log24.warn("取不到 origin，放弃拉取课程列表");
       return denied("取不到 origin");
     }
     if (p.studentCode === "") {
-      log23.warn("会话里没有学号，放弃拉取课程列表");
+      log24.warn("会话里没有学号，放弃拉取课程列表");
       return denied("缺少学号");
     }
     if (p.batchCode === null || p.batchCode === "") {
-      log23.warn("没有选课批次码，放弃拉取课程列表");
+      log24.warn("没有选课批次码，放弃拉取课程列表");
       return denied("缺少选课批次码");
     }
     const url = endpointUrl(CATEGORY_EP[p.category], origin);
@@ -10508,7 +10773,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/monitor.ts
-  var log24 = scoped("bkxk/monitor");
+  var log25 = scoped("bkxk/monitor");
   var panel = null;
   function bindMonitorPanel(p) {
     panel = p;
@@ -10525,7 +10790,7 @@ ${quiz2.message}` : "");
       try {
         fn();
       } catch (err) {
-        log24.warn("监控订阅回调抛错（已忽略）", err);
+        log25.warn("监控订阅回调抛错（已忽略）", err);
       }
     }
   }
@@ -10582,7 +10847,7 @@ ${quiz2.message}` : "");
       return false;
     }
     polling = true;
-    log24.info(`开始监控轮询（${currentMode()}），监控项 ${String(store.items.length)} 条`);
+    log25.info(`开始监控轮询（${currentMode()}），监控项 ${String(store.items.length)} 条`);
     panel?.toast(`开始监控（${String(store.items.length)} 条）`, "success");
     notify2();
     void loop2();
@@ -10592,7 +10857,7 @@ ${quiz2.message}` : "");
     if (!polling) return false;
     polling = false;
     interruptSleep();
-    log24.info("已停止监控轮询");
+    log25.info("已停止监控轮询");
     panel?.toast("已停止监控轮询", "info");
     notify2();
     return true;
@@ -10609,7 +10874,7 @@ ${quiz2.message}` : "");
       }
     } catch (err) {
       polling = false;
-      log24.error("监控轮询异常结束", err);
+      log25.error("监控轮询异常结束", err);
       panel?.toast("监控轮询异常，已停止（详见日志）", "error");
     } finally {
       notify2();
@@ -10640,7 +10905,7 @@ ${quiz2.message}` : "");
   async function checkOne(tcId) {
     const ctx = bkxkContext();
     if (ctx.batchCode === "") {
-      log24.warn(`查容量跳过 ${tcId}：批次码为空（请刷新选课页）`);
+      log25.warn(`查容量跳过 ${tcId}：批次码为空（请刷新选课页）`);
       return { teachingClassID: tcId, remain: null, kind: "nobatch", msg: "批次码为空（请刷新选课页）" };
     }
     const record2 = (remain2, kind2, msg2) => {
@@ -10667,12 +10932,12 @@ ${quiz2.message}` : "");
       if (kind === RESP_KIND.OK) remain = capacityRemain(r.cls.data);
     } catch (err) {
       const text2 = err instanceof Error ? err.message : String(err);
-      log24.warn(`查容量请求异常：${tcId}`, err);
+      log25.warn(`查容量请求异常：${tcId}`, err);
       return record2(null, "exception", `请求异常：${text2}`);
     }
     if (kind !== RESP_KIND.OK) {
       noteAuthLost(kind);
-      log24.warn(`查容量失败（${kind}）：${tcId} ${msg}`);
+      log25.warn(`查容量失败（${kind}）：${tcId} ${msg}`);
       return record2(null, kind, msg);
     }
     return record2(remain, "ok");
@@ -10693,12 +10958,12 @@ ${quiz2.message}` : "");
           origin: pageOrigin()
         });
       } catch (err) {
-        log24.warn(`类别 ${category} 请求异常（pageNumber=${String(page)}）`, err);
+        log25.warn(`类别 ${category} 请求异常（pageNumber=${String(page)}）`, err);
         return { classes: out, complete: false };
       }
       if (r.kind !== RESP_KIND.OK) {
         noteAuthLost(r.kind);
-        log24.warn(`类别 ${category} 拉取失败（pageNumber=${String(page)}，${r.kind}）：${r.msg}`);
+        log25.warn(`类别 ${category} 拉取失败（pageNumber=${String(page)}，${r.kind}）：${r.msg}`);
         return { classes: out, complete: false };
       }
       const pageItems = listFrom(r.raw?.cls.json);
@@ -10706,16 +10971,16 @@ ${quiz2.message}` : "");
       for (const c of r.classes) out.push(c);
       if (pageItems.length < PAGE_SIZE) return { classes: out, complete: true };
     }
-    log24.warn(`类别 ${category} 超过 ${String(MAX_PAGES)} 页上限，只用前 ${String(out.length)} 条比对`);
+    log25.warn(`类别 ${category} 超过 ${String(MAX_PAGES)} 页上限，只用前 ${String(out.length)} 条比对`);
     return { classes: out, complete: false };
   }
   async function pollCategory(start) {
     const { groups, skipped } = groupByCategory(start.items);
     if (skipped > 0) {
-      log24.warn(`类别监控：跳过 ${String(skipped)} 条缺类别代码的监控项（无法按类别查询）`);
+      log25.warn(`类别监控：跳过 ${String(skipped)} 条缺类别代码的监控项（无法按类别查询）`);
     }
     if (groups.length === 0) {
-      log24.warn("类别监控：监控项都缺类别代码，无法按类别查询");
+      log25.warn("类别监控：监控项都缺类别代码，无法按类别查询");
       return { checked: 0, hits: [] };
     }
     const rows = [];
@@ -10746,7 +11011,7 @@ ${quiz2.message}` : "");
   function noteAuthLost(kind) {
     if (kind !== RESP_KIND.UNAUTHENTICATED) return false;
     stopPolling();
-    log24.error("登录态失效，已停止监控轮询");
+    log25.error("登录态失效，已停止监控轮询");
     panel?.toast("登录态失效，已停止监控，请刷新页面重新登录", "error");
     panel?.alertAuthExpired();
     return true;
@@ -10761,10 +11026,10 @@ ${quiz2.message}` : "");
     const withCount = addHitCount(loadMonitorStore(), res.hits.length);
     saveMonitorStore(withCount);
     const summary = hitSummaryText(res.hits, (tcId) => nameOf(withCount, tcId));
-    log24.info(`监控命中余量：${summary}`);
+    log25.info(`监控命中余量：${summary}`);
     panel?.toast(`发现余量：${summary}`, "success");
     if (!isEnabled(SITE_ID2, TOGGLE2.WRITE_API)) {
-      log24.warn("监控命中余量，但写接口总开关未开启，只提醒不自动抢");
+      log25.warn("监控命中余量，但写接口总开关未开启，只提醒不自动抢");
       return;
     }
     for (const row3 of res.hits) {
@@ -10796,7 +11061,7 @@ ${quiz2.message}` : "");
       });
       if (r.cls.kind === RESP_KIND.OK) {
         const name = item.courseName === "" ? item.teachingClassID : item.courseName;
-        log24.info(`监控自动抢成功 ${name}`);
+        log25.info(`监控自动抢成功 ${name}`);
         panel?.toast(`监控抢到：${name}`, "success");
         const removed = removeMonitorItem(loadMonitorStore(), item.teachingClassID);
         if (removed.removed) saveMonitorStore(removed.store);
@@ -10804,12 +11069,12 @@ ${quiz2.message}` : "");
       }
       const msg = r.cls.msg === "" ? r.cls.kind : r.cls.msg;
       updateMonitor((s) => patchMonitor(s, item.teachingClassID, { lastMsg: msg }));
-      log24.warn(`监控自动抢未成功（${r.cls.kind}）：${msg}`);
+      log25.warn(`监控自动抢未成功（${r.cls.kind}）：${msg}`);
       noteAuthLost(r.cls.kind);
       return { ok: false, reason: r.cls.kind, msg };
     } catch (err) {
       const text2 = err instanceof Error ? err.message : String(err);
-      log24.warn(`监控自动抢请求异常：${item.teachingClassID}`, err);
+      log25.warn(`监控自动抢请求异常：${item.teachingClassID}`, err);
       return { ok: false, reason: "exception", msg: text2 };
     }
   }
@@ -11007,7 +11272,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/tasks.ts
-  var log25 = scoped("bkxk/tasks");
+  var log26 = scoped("bkxk/tasks");
   var panel2 = null;
   function bindTaskPanel(p) {
     panel2 = p;
@@ -11024,7 +11289,7 @@ ${quiz2.message}` : "");
       try {
         fn();
       } catch (err) {
-        log25.warn("任务订阅回调抛错（已忽略）", err);
+        log26.warn("任务订阅回调抛错（已忽略）", err);
       }
     }
   }
@@ -11046,7 +11311,7 @@ ${quiz2.message}` : "");
   }
   function startTasks() {
     if (!isEnabled(SITE_ID2, TOGGLE2.WRITE_API)) {
-      log25.warn("写接口总开关未开启，拒绝开始抢课");
+      log26.warn("写接口总开关未开启，拒绝开始抢课");
       panel2?.toast("写接口总开关未开启，请先到【设置】里打开", "warn");
       return { ok: false, reason: "write-disabled", count: 0 };
     }
@@ -11056,7 +11321,7 @@ ${quiz2.message}` : "");
     const stale = clearStaleTasks(loadTaskStore());
     if (stale.cleared > 0) {
       saveTaskStore(stale.store);
-      log25.info(`开始前清洗了 ${String(stale.cleared)} 条「已勾选但上次跑失败」的任务，它们会重新参与`);
+      log26.info(`开始前清洗了 ${String(stale.cleared)} 条「已勾选但上次跑失败」的任务，它们会重新参与`);
     }
     const list2 = activeTasks(loadTaskStore().items);
     if (list2.length === 0) {
@@ -11064,7 +11329,7 @@ ${quiz2.message}` : "");
       return { ok: false, reason: "no-task", count: 0 };
     }
     running = true;
-    log25.info(`开始抢课，任务数 ${String(list2.length)}`);
+    log26.info(`开始抢课，任务数 ${String(list2.length)}`);
     panel2?.toast(`开始抢课（${String(list2.length)} 条）`, "success");
     void loop3();
     return { ok: true, reason: "", count: list2.length };
@@ -11077,7 +11342,7 @@ ${quiz2.message}` : "");
     const changed = after.items.some((t, i) => t !== before.items[i]);
     if (changed) saveTaskStore(after);
     else notify3();
-    log25.info("已停止抢课");
+    log26.info("已停止抢课");
     panel2?.toast("已停止抢课", "info");
     return true;
   }
@@ -11091,7 +11356,7 @@ ${quiz2.message}` : "");
       while (running) {
         if (activeTasks(loadTaskStore().items).length === 0) {
           running = false;
-          log25.info("全部任务已结束");
+          log26.info("全部任务已结束");
           panel2?.toast("全部任务已结束", "info");
           return;
         }
@@ -11102,7 +11367,7 @@ ${quiz2.message}` : "");
       }
     } catch (err) {
       running = false;
-      log25.error("抢课循环异常结束", err);
+      log26.error("抢课循环异常结束", err);
       panel2?.toast("抢课循环异常，已停止（详见日志）", "error");
     } finally {
       notify3();
@@ -11128,7 +11393,7 @@ ${quiz2.message}` : "");
         lastMsg: "缺少学号或选课批次码，请在设置中补全",
         lastKind: TASK_KIND.TERMINAL
       });
-      log25.error(`抢课中止：缺少学号或批次码 ${task.teachingClassID}`);
+      log26.error(`抢课中止：缺少学号或批次码 ${task.teachingClassID}`);
       return;
     }
     if (task.category === "") {
@@ -11137,7 +11402,7 @@ ${quiz2.message}` : "");
         lastMsg: "未能识别该教学班的类别代码，请重新在列表中点击「添加抢课」",
         lastKind: TASK_KIND.TERMINAL
       });
-      log25.error(`抢课中止：类别代码未知 ${task.teachingClassID}`);
+      log26.error(`抢课中止：类别代码未知 ${task.teachingClassID}`);
       return;
     }
     finish(task.id, { status: TASK_STATUS.RUNNING, attempts: task.attempts + 1 });
@@ -11169,20 +11434,20 @@ ${quiz2.message}` : "");
         lastMsg: `请求异常：${text2}`,
         lastKind: TASK_KIND.UNKNOWN
       });
-      log25.warn(`抢课请求异常（${retry ? "稍后重试" : "已停手"}）：${task.teachingClassID}`, err);
+      log26.warn(`抢课请求异常（${retry ? "稍后重试" : "已停手"}）：${task.teachingClassID}`, err);
       return;
     }
     if (kind === RESP_KIND.OK) {
       finish(task.id, { status: TASK_STATUS.SUCCESS, lastMsg: msg, lastKind: TASK_KIND.OK });
       const name = task.courseName === "" ? task.teachingClassID : task.courseName;
-      log25.info(`抢课成功 ${name}`);
+      log26.info(`抢课成功 ${name}`);
       panel2?.toast(`抢课成功：${name}`, "success");
       return;
     }
     if (kind === RESP_KIND.UNAUTHENTICATED) {
       running = false;
       finish(task.id, { status: TASK_STATUS.FAILED, lastMsg: AUTH_MSG2, lastKind: TASK_KIND.AUTH });
-      log25.error("登录态失效，已停止全部任务");
+      log26.error("登录态失效，已停止全部任务");
       panel2?.toast("登录态失效，已停止全部任务，请刷新页面重新登录", "error");
       panel2?.alertAuthExpired();
       return;
@@ -11190,11 +11455,11 @@ ${quiz2.message}` : "");
     const cls = kind === RESP_KIND.BUSINESS ? classifyMsg(msg) : TASK_KIND.UNKNOWN;
     if (shouldRetry(task.retryMode, cls)) {
       finish(task.id, { status: TASK_STATUS.PENDING, lastMsg: msg, lastKind: cls });
-      log25.warn(`抢课未成功，稍后重试（${kindLabel(cls)}）：${msg}`);
+      log26.warn(`抢课未成功，稍后重试（${kindLabel(cls)}）：${msg}`);
     } else {
       finish(task.id, { status: TASK_STATUS.FAILED, lastMsg: msg, lastKind: cls });
       const mode = RETRY_MODE_NAME[task.retryMode] ?? task.retryMode;
-      log25.warn(`抢课失败，已按「${mode}」停手（${kindLabel(cls)}）：${msg}`);
+      log26.warn(`抢课失败，已按「${mode}」停手（${kindLabel(cls)}）：${msg}`);
     }
   }
 
@@ -11277,7 +11542,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/list.ts
-  var log26 = scoped("site/bkxk/list");
+  var log27 = scoped("site/bkxk/list");
   var LIST_PAGE_MARK = PAGE_MARK.GRAB;
   var RESCAN_DELAY_MS = 120;
   var MAX_BLOCKS_PER_SCAN = 400;
@@ -11300,11 +11565,11 @@ ${quiz2.message}` : "");
   async function copyId(tcId, panel3) {
     const res = await copyText(tcId);
     if (res.ok) {
-      log26.info(`已复制教学班ID ${tcId} 到剪贴板（方式：${res.method}）`);
+      log27.info(`已复制教学班ID ${tcId} 到剪贴板（方式：${res.method}）`);
       panel3.toast("已复制教学班ID", "success");
       return;
     }
-    log26.warn(`复制教学班ID 失败：${res.detail}（可手动选中那一行复制）`);
+    log27.warn(`复制教学班ID 失败：${res.detail}（可手动选中那一行复制）`);
     panel3.toast("复制失败，请手动选中复制", "warn");
   }
   function applyGrabButton(btn, on) {
@@ -11342,13 +11607,13 @@ ${quiz2.message}` : "");
     });
     applyGrabButton(btn, nowOn);
     if (nowOn) {
-      log26.info(`已加入抢课队列：${targetText(info)}（本轮只入队，不会发送任何请求）`);
+      log27.info(`已加入抢课队列：${targetText(info)}（本轮只入队，不会发送任何请求）`);
       panel3.toast(
         `已加入抢课队列：${info.courseName === "" ? info.tcId : info.courseName}`,
         "success"
       );
     } else {
-      log26.info(`已移出抢课队列：${targetText(info)}（站点上已经选到的课不会被退掉）`);
+      log27.info(`已移出抢课队列：${targetText(info)}（站点上已经选到的课不会被退掉）`);
       panel3.toast("已移出抢课队列（不会退掉已经选上的课）", "info");
     }
   }
@@ -11361,10 +11626,10 @@ ${quiz2.message}` : "");
     });
     applyMonitorButton(btn, nowOn);
     if (nowOn) {
-      log26.info(`已加入监控列表：${targetText(info)}（到监控页点【开始监控】才会轮询）`);
+      log27.info(`已加入监控列表：${targetText(info)}（到监控页点【开始监控】才会轮询）`);
       panel3.toast("已加入监控", "success");
     } else {
-      log26.info(`已移出监控列表：${targetText(info)}`);
+      log27.info(`已移出监控列表：${targetText(info)}`);
       panel3.toast("已移出监控", "info");
     }
   }
@@ -11424,7 +11689,7 @@ ${quiz2.message}` : "");
     if (ownsBlock(unit)) return;
     const tcId = tcIdIn(unit);
     if (tcId === null) {
-      log26.debug("卡片 .cv-info 未取到教学班 id，跳过（站点结构可能已变）");
+      log27.debug("卡片 .cv-info 未取到教学班 id，跳过（站点结构可能已变）");
       return;
     }
     const info = infoForUnit(unit, tcId);
@@ -11440,7 +11705,7 @@ ${quiz2.message}` : "");
     if (cell === null) return;
     const ids = tcIdsIn(cell);
     if (ids.length === 0) {
-      log26.debug("列表行未取到教学班 id，跳过（站点结构可能已变）");
+      log27.debug("列表行未取到教学班 id，跳过（站点结构可能已变）");
       return;
     }
     const col = el("div", { class: "sztb-bkxk-col" });
@@ -11501,7 +11766,7 @@ ${quiz2.message}` : "");
     const nodes = document.querySelectorAll(".sztb-bkxk-block, .sztb-bkxk-col, .sztb-bkxk-head");
     if (nodes.length === 0) return;
     for (const node of nodes) node.remove();
-    log26.info(`列表注入开关已关闭：移除 ${String(nodes.length)} 个注入节点`);
+    log27.info(`列表注入开关已关闭：移除 ${String(nodes.length)} 个注入节点`);
   }
   function scan(panel3) {
     if (!isEnabled(SITE_ID2, TOGGLE2.LIST_INJECT)) {
@@ -11522,7 +11787,7 @@ ${quiz2.message}` : "");
   }
   function startListInjection(panel3) {
     if (!location.pathname.includes(LIST_PAGE_MARK)) {
-      log26.debug(`当前不是选课页（${location.pathname}），跳过列表注入`);
+      log27.debug(`当前不是选课页（${location.pathname}），跳过列表注入`);
       return () => void 0;
     }
     let observer = null;
@@ -11539,7 +11804,7 @@ ${quiz2.message}` : "");
       scan(panel3);
       observer = new MutationObserver(schedule2);
       observer.observe(document.body, { childList: true, subtree: true });
-      log26.info(
+      log27.info(
         `选课列表注入已就绪：抢课队列 ${String(loadTaskStore().items.length)} 条 / 监控 ${String(loadMonitorStore().items.length)} 条（本轮点击只入队，不发请求）`
       );
     });
@@ -11584,7 +11849,7 @@ ${quiz2.message}` : "");
   }
 
   // src/sites/bkxk/timetable.ts
-  var log27 = scoped("site/bkxk/timetable");
+  var log28 = scoped("site/bkxk/timetable");
   var TT_PAGE_MARK = PAGE_MARK.CURRICULUM;
   var MAX_TRIES = 20;
   var RETRY_MS = 500;
@@ -11610,12 +11875,12 @@ ${quiz2.message}` : "");
   function askSiteToRefetch(reason) {
     const mod = pageRecord()[SITE_TIMETABLE_MODULE];
     if (typeof mod?.init !== "function") {
-      log27.warn(
+      log28.warn(
         `站点没有 ${SITE_TIMETABLE_MODULE}.init（改版了？）—— 这一轮的自定义课程不会出现，刷新页面可重来`
       );
       return false;
     }
-    log27.info(`请站点重新请求一次课表（${reason}）`);
+    log28.info(`请站点重新请求一次课表（${reason}）`);
     mod.init();
     return true;
   }
@@ -11634,7 +11899,7 @@ ${quiz2.message}` : "");
     if (!ok) {
       if (!loggedDrawn && tags > 0) {
         loggedDrawn = true;
-        log27.info(
+        log28.info(
           `站点画出的课表里已经带上我们的标记 ${String(tags)} 个（自定义课程 ${String(enabled)} 门）`
         );
       }
@@ -11653,7 +11918,7 @@ ${quiz2.message}` : "");
   }
   function startTimetableInjection() {
     if (!location.pathname.includes(TT_PAGE_MARK)) {
-      log27.debug(`当前不是课表页（${location.pathname}），跳过课表接管`);
+      log28.debug(`当前不是课表页（${location.pathname}），跳过课表接管`);
       return () => void 0;
     }
     let observer = null;
@@ -11677,13 +11942,13 @@ ${quiz2.message}` : "");
         if (tries < MAX_TRIES) {
           retry = window.setTimeout(attempt2, RETRY_MS);
         } else {
-          log27.warn(`未找到课表容器 #${SITE_TABLE_ID}，放弃接管（站点的课表可能还没出数据）`);
+          log28.warn(`未找到课表容器 #${SITE_TABLE_ID}，放弃接管（站点的课表可能还没出数据）`);
         }
         return;
       }
       injectTagStyle();
       const courses = readEnabledCustomCourses();
-      log27.info(
+      log28.info(
         `课表页接管就绪：自定义课程 ${String(courses.length)} 门；课表由站点自己画，我们只加「自定义」标签`
       );
       autoRefetchIfNeeded(table);
@@ -11845,7 +12110,7 @@ ${quiz2.message}` : "");
 `;
 
   // src/sites/bkxk/tabs/tasks.ts
-  var log28 = scoped("bkxk/tasks-tab");
+  var log29 = scoped("bkxk/tasks-tab");
   var BKXK_TASKS_TAB_ID = "bkxk:tasks";
   var MODE_ORDER = [RETRY_MODE.SMART, RETRY_MODE.NEVER, RETRY_MODE.ALWAYS];
   var GATE_POLL_MS = 1e3;
@@ -11947,7 +12212,7 @@ ${quiz2.message}` : "");
       check.checked = task.enabled;
       check.addEventListener("change", () => {
         updateTasks((s) => toggleTask2(s, task.id).store);
-        log28.info(
+        log29.info(
           `${task.enabled ? "取消勾选" : "勾选"}任务「${task.courseName === "" ? task.teachingClassID : task.courseName}」`
         );
         render2();
@@ -12018,7 +12283,7 @@ ${quiz2.message}` : "");
       mode.value = RETRY_MODE_NAME[task.retryMode] === void 0 ? RETRY_MODE.SMART : task.retryMode;
       mode.addEventListener("change", () => {
         updateTasks((s) => setRetryMode(s, task.id, mode.value));
-        log28.info(`任务「${task.courseName || task.teachingClassID}」的重试策略改为 ${mode.value}`);
+        log29.info(`任务「${task.courseName || task.teachingClassID}」的重试策略改为 ${mode.value}`);
         render2();
       });
       ops.appendChild(mode);
@@ -12029,7 +12294,7 @@ ${quiz2.message}` : "");
       });
       del.addEventListener("click", () => {
         updateTasks((s) => removeTask(s, task.id).store);
-        log28.info(`已从队列删除任务「${task.courseName || task.teachingClassID}」`);
+        log29.info(`已从队列删除任务「${task.courseName || task.teachingClassID}」`);
         render2();
       });
       ops.appendChild(del);
@@ -12037,7 +12302,7 @@ ${quiz2.message}` : "");
       return item;
     }
     startBtn.addEventListener("click", () => {
-      if (!syncGate()) log28.warn("写接口总开关未开，拒绝开始");
+      if (!syncGate()) log29.warn("写接口总开关未开，拒绝开始");
       const res = startTasks();
       if (!res.ok && res.reason === "already-running") ctx.host.toast("已经在抢课中了", "info");
       render2();
@@ -12060,7 +12325,7 @@ ${quiz2.message}` : "");
       }).then((yes) => {
         if (!yes) return;
         updateTasks((s) => resetTasks(s));
-        log28.info(`已重置 ${String(stale)} 条未成功的任务`);
+        log29.info(`已重置 ${String(stale)} 条未成功的任务`);
         ctx.host.toast("已重置", "success");
         render2();
       });
@@ -12080,7 +12345,7 @@ ${quiz2.message}` : "");
       }).then((yes) => {
         if (!yes) return;
         updateTasks(() => clearTasks());
-        log28.info(`已清空抢课队列（${String(n)} 条）`);
+        log29.info(`已清空抢课队列（${String(n)} 条）`);
         ctx.host.toast("已清空队列", "success");
         render2();
       });
@@ -12224,7 +12489,7 @@ ${quiz2.message}` : "");
 `;
 
   // src/sites/bkxk/tabs/monitor.ts
-  var log29 = scoped("bkxk/monitor-tab");
+  var log30 = scoped("bkxk/monitor-tab");
   var BKXK_MONITOR_TAB_ID = "bkxk:monitor";
   var TICK_MS = 1e3;
   var GRAB_REASON = {
@@ -12260,7 +12525,7 @@ ${quiz2.message}` : "");
     modeRow.appendChild(modeSelect);
     modeSelect.addEventListener("change", () => {
       setValue(SITE_ID2, VALUE2.MONITOR_MODE, modeSelect.value);
-      log29.info(`监控模式改为 ${modeSelect.value}`);
+      log30.info(`监控模式改为 ${modeSelect.value}`);
       render2();
     });
     const modeHint = el("span", { class: "sztb-bkxk-mo-meta" });
@@ -12404,7 +12669,7 @@ ${quiz2.message}` : "");
       });
       del.addEventListener("click", () => {
         updateMonitor((s) => removeMonitorItem(s, item.teachingClassID).store);
-        log29.info(`已移出监控列表：${item.courseName || item.teachingClassID}`);
+        log30.info(`已移出监控列表：${item.courseName || item.teachingClassID}`);
         render2();
       });
       ops.appendChild(del);
@@ -12438,7 +12703,7 @@ ${quiz2.message}` : "");
     });
     resetBtn.addEventListener("click", () => {
       updateMonitor((s) => resetMonitorStats(s));
-      log29.info("已重置监控统计（余量、检查时间、命中次数与上次抢课结果）");
+      log30.info("已重置监控统计（余量、检查时间、命中次数与上次抢课结果）");
       ctx.host.toast("已重置统计，下次检查会重新填", "success");
       render2();
     });
@@ -12458,7 +12723,7 @@ ${quiz2.message}` : "");
         if (!yes) return;
         stopPolling();
         updateMonitor(() => clearMonitor());
-        log29.info(`已清空监控列表（${String(n)} 条）`);
+        log30.info(`已清空监控列表（${String(n)} 条）`);
         ctx.host.toast("已清空监控列表", "success");
         render2();
       });
@@ -12725,7 +12990,7 @@ ${quiz2.message}` : "");
 `;
 
   // src/sites/bkxk/tabs/custom.ts
-  var log30 = scoped("bkxk/custom-tab");
+  var log31 = scoped("bkxk/custom-tab");
   var BKXK_CUSTOM_TAB_ID = "bkxk:custom";
   var PARITY_OPTIONS = [
     ["", "每周"],
@@ -12777,8 +13042,8 @@ ${quiz2.message}` : "");
       text: "取消编辑"
     });
     cancelBtn.hidden = true;
-    const hint2 = el("div", { class: "sztb-field-hint" });
-    hint2.hidden = true;
+    const hint3 = el("div", { class: "sztb-field-hint" });
+    hint3.hidden = true;
     const warnBox = el("div", { class: "sztb-note sztb-bkxk-warn" });
     warnBox.hidden = true;
     const listTitle = el("div", { class: "sztb-group-title", text: "已添加" });
@@ -12803,7 +13068,7 @@ ${quiz2.message}` : "");
     body.appendChild(field2("教师", teacherInput));
     body.appendChild(segField);
     body.appendChild(formToolbar);
-    body.appendChild(hint2);
+    body.appendChild(hint3);
     body.appendChild(warnBox);
     body.appendChild(listTitle);
     body.appendChild(listBox);
@@ -12828,12 +13093,12 @@ ${quiz2.message}` : "");
       return box;
     }
     function showHint(text2) {
-      hint2.textContent = text2;
-      hint2.hidden = false;
+      hint3.textContent = text2;
+      hint3.hidden = false;
     }
     function hideHint() {
-      hint2.textContent = "";
-      hint2.hidden = true;
+      hint3.textContent = "";
+      hint3.hidden = true;
     }
     function patchSeg(index, patch) {
       const cur2 = segs[index];
@@ -13007,7 +13272,7 @@ ${quiz2.message}` : "");
       }
       const parsed = parsePlace(place);
       if (parsed.length !== segs.length) {
-        log30.warn(
+        log31.warn(
           `生成的时间文本与解析结果对不上：${place}（解析出 ${String(parsed.length)} 段，表单有 ${String(segs.length)} 段）`
         );
         const msg = "时间文本生成异常，已取消本次提交（请把这条日志报给开发者）";
@@ -13020,7 +13285,7 @@ ${quiz2.message}` : "");
       const next = editing === null ? appendCourse(courses, draft, makeCourseId(Date.now(), Math.random())) : updateCourse(courses, editing, draft);
       mutate(next);
       resetForm();
-      log30.info(`${editing === null ? "添加" : "修改"}自定义课程「${name}」（${place}）`);
+      log31.info(`${editing === null ? "添加" : "修改"}自定义课程「${name}」（${place}）`);
       ctx.host.toast(editing === null ? "已添加" : "已保存修改", "success");
     }
     function beginEdit(course) {
@@ -13034,7 +13299,7 @@ ${quiz2.message}` : "");
         const msg = "这门课原本的时间文本解析不出，已按默认值回填，请重新填写";
         showHint(msg);
         ctx.host.toast(msg, "warn");
-        log30.warn(`自定义课程「${course.name}」的 place 解析不出：${course.place}`);
+        log31.warn(`自定义课程「${course.name}」的 place 解析不出：${course.place}`);
       } else {
         segs = drafts.map((d) => ({ ...d }));
         hideHint();
@@ -13058,7 +13323,7 @@ ${quiz2.message}` : "");
           return;
         }
         mutate(setCourseEnabled(courses, course.id, toggle.checked));
-        log30.info(`${toggle.checked ? "启用" : "停用"}自定义课程「${course.name}」`);
+        log31.info(`${toggle.checked ? "启用" : "停用"}自定义课程「${course.name}」`);
       });
       item.appendChild(toggle);
       const main2 = el("div", { class: "sztb-bkxk-itemmain" });
@@ -13092,7 +13357,7 @@ ${quiz2.message}` : "");
         const wasEditing = editingId === course.id;
         mutate(removeCourse(courses, course.id));
         if (wasEditing) resetForm();
-        log30.info(`删除自定义课程「${course.name}」`);
+        log31.info(`删除自定义课程「${course.name}」`);
         ctx.host.toast("已删除", "success");
       });
       ops.appendChild(editBtn);
@@ -13160,7 +13425,7 @@ ${quiz2.message}` : "");
         if (!ok) return;
         mutate([]);
         resetForm();
-        log30.info(`清空自定义课程：删除 ${String(n)} 门`);
+        log31.info(`清空自定义课程：删除 ${String(n)} 门`);
         ctx.host.toast("已清空", "success");
       });
     });
@@ -13188,7 +13453,7 @@ ${quiz2.message}` : "");
   };
 
   // src/sites/bkxk/index.ts
-  var log31 = scoped("site/bkxk");
+  var log32 = scoped("site/bkxk");
   var HOSTS2 = ["bkxk.szu.edu.cn"];
   var PAGES2 = [`*default/${PAGE_MARK.GRAB}*`, `*default/${PAGE_MARK.CURRICULUM}*`];
   var bkxkAdapter = {
@@ -13214,13 +13479,13 @@ ${quiz2.message}` : "");
       registerBkxkSettings();
       const carried = runCustomCarry();
       if (lines.length > 0) {
-        log31.info(`已从旧版迁移 ${lines.length} 条内容，详情见日志页`);
+        log32.info(`已从旧版迁移 ${lines.length} 条内容，详情见日志页`);
       }
       if (carried.length > 0) {
-        log31.info(`自定义课程已搬到通用键（${carried.length} 条说明见日志页）`);
+        log32.info(`自定义课程已搬到通用键（${carried.length} 条说明见日志页）`);
       }
       if (lines.length === 0 && carried.length === 0) {
-        log31.debug(`无旧数据需要迁移（earlyInit @ ${ctx.url.pathname}）`);
+        log32.debug(`无旧数据需要迁移（earlyInit @ ${ctx.url.pathname}）`);
       }
     },
     /** 挂载期：DOM 已就绪，可以安全地把配置推给运行时并报登录态。 */
@@ -13230,11 +13495,11 @@ ${quiz2.message}` : "");
       bindMonitorPanel(ctx.panel);
       const session = readSession();
       if (!session.loggedIn) {
-        log31.warn("未读到有效登录态：学号或 token 缺失，功能接口会失败。请先在站内完成登录。");
+        log32.warn("未读到有效登录态：学号或 token 缺失，功能接口会失败。请先在站内完成登录。");
       } else {
-        log31.info(`站点已就绪：${sessionSummary(session)}`);
+        log32.info(`站点已就绪：${sessionSummary(session)}`);
       }
-      log31.info(`功能页=${String(ctx.isFeaturePage)}（任务 / 监控 / 自定义 / 设置四个站点标签页已就绪）`);
+      log32.info(`功能页=${String(ctx.isFeaturePage)}（任务 / 监控 / 自定义 / 设置四个站点标签页已就绪）`);
       startListInjection(ctx.panel);
       startTimetableInjection();
     }
@@ -13252,10 +13517,10 @@ ${quiz2.message}` : "");
   }
 
   // src/main.ts
-  var log32 = scoped("main");
-  var VERSION = true ? "1.2.21" : "0.0.0-dev";
-  var BUILD_TIME = true ? "2026-12-19T17:36:17.416Z" : null;
-  var BUILD_NO = true ? 134 : null;
+  var log33 = scoped("main");
+  var VERSION = true ? "1.2.22" : "0.0.0-dev";
+  var BUILD_TIME = true ? "2026-12-19T18:26:20.435Z" : null;
+  var BUILD_NO = true ? 138 : null;
   var VERSION_LABEL = BUILD_NO === null ? `v${VERSION}` : `v${VERSION}#${BUILD_NO}`;
   function wireSites() {
     registerSites();
@@ -13289,7 +13554,7 @@ ${quiz2.message}` : "");
     }));
     const panel3 = createPanel(style_default, [...COMMON_TABS, ...siteTabs], { siteName: adapter?.name ?? null });
     booted = { panel: panel3, adapterId: res.adapter?.id ?? null };
-    log32.info(
+    log33.info(
       `深大人工具箱 ${VERSION_LABEL} 已装载（host=${url.hostname}，分派=${res.reason}，站点=${res.adapter?.id ?? "无"}，功能页=${res.autoExpand ? "是" : "否"}）`
     );
     res.adapter?.init?.({
@@ -13305,10 +13570,10 @@ ${quiz2.message}` : "");
       const nextAdapter = res.adapter?.id ?? null;
       if (nextAdapter === (booted?.adapterId ?? null) && res.inject) return;
       if (!res.inject) {
-        log32.debug(`站内跳转后不再属于支持范围，保持现有悬浮窗`);
+        log33.debug(`站内跳转后不再属于支持范围，保持现有悬浮窗`);
         return;
       }
-      log32.info(`站内跳转导致重新分派：${url.pathname}`);
+      log33.info(`站内跳转导致重新分派：${url.pathname}`);
       boot(url, res);
     };
     window.addEventListener("hashchange", onNavigate);
@@ -13334,9 +13599,9 @@ ${quiz2.message}` : "");
     if (res.adapter?.earlyInit !== void 0) {
       try {
         res.adapter.earlyInit({ adapter: res.adapter, url });
-        log32.debug(`已执行启动期钩子：${res.adapter.id}`);
+        log33.debug(`已执行启动期钩子：${res.adapter.id}`);
       } catch (err) {
-        log32.error(`启动期钩子执行失败：${res.adapter.id}`, err);
+        log33.error(`启动期钩子执行失败：${res.adapter.id}`, err);
       }
     }
     whenDomReady(() => {

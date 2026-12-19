@@ -371,6 +371,23 @@ export function createPanel(
 
   window.addEventListener('resize', applyGeometry);
 
+  // ------------------------------------------------------------ 震动提醒
+  let shakeTimer: number | undefined;
+  function shakeWindow(): void {
+    ball.classList.remove('sztb-shake');
+    panelEl.classList.remove('sztb-shake');
+    const target = collapsed ? ball : panelEl;
+    // 强制回流，连续调用也能重新播动画
+    void target.offsetWidth;
+    target.classList.add('sztb-shake');
+    if (shakeTimer !== undefined) window.clearTimeout(shakeTimer);
+    shakeTimer = window.setTimeout(() => {
+      ball.classList.remove('sztb-shake');
+      panelEl.classList.remove('sztb-shake');
+      shakeTimer = undefined;
+    }, 450);
+  }
+
   // ------------------------------------------------------------ PanelApi
   const api: PanelHandle = {
     collapse: () => setCollapsed(true),
@@ -380,9 +397,11 @@ export function createPanel(
     confirm: (opts) => showConfirm(shadow, opts),
     alert: (opts) => showModalAlert(shadow, opts),
     alertAuthExpired: () => showAuthAlert(shadow),
-    activateTab: (tabId) => tabView.activate(tabId),
+    activateTab: (tabId, anchorSelector) => tabView.activate(tabId, anchorSelector),
+    shake: shakeWindow,
     destroy: () => {
       window.removeEventListener('resize', applyGeometry);
+      if (shakeTimer !== undefined) window.clearTimeout(shakeTimer);
       closeModalAlerts(shadow);
       try {
         tabView.destroy();

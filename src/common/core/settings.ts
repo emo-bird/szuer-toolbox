@@ -136,6 +136,13 @@ export interface ValueDef<T> {
   /** `kind === 'select'` 时的可选项；其它 kind 忽略 */
   readonly options?: readonly SelectOption[];
   /**
+   * `kind === 'number'` 时步进器（左减右加按钮）的上下限与步长。
+   * 可选；只约束按钮加减，不改变输入框允许手写的数值（校验仍交给 `validate`）。
+   */
+  readonly min?: number;
+  readonly max?: number;
+  readonly step?: number;
+  /**
    * 校验钩子。返回非空字符串 = 这个值有问题（UI 把它渲染成输入框下方的一行黄字）。
    *
    * ⚠️ 必须是**纯函数**：不碰 DOM、不写日志、不写存储。这样 node 下能直接测。

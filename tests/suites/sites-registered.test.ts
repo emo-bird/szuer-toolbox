@@ -235,14 +235,14 @@ describe('sites 真实注册表 —— 站点设置标签页归属', () => {
     assertEqual(hasOwnSettingsTab('uooc'), true, '公共设置页据此跳过 uooc');
   });
 
-  it('UOOC 的五个设置页 id 都带 uooc: 前缀', () => {
+  it('UOOC 的五个设置页 id 都带 uooc: 前缀，且标签顺序为 接管 / AI 作答 / 监视 / 视频 / 等待', () => {
     bootReal();
     const uooc = allAdapters().find((a) => a.id === 'uooc');
-    assertEqual(uooc!.tabs.length, 5, 'UOOC 应为 视频 / 接管 / AI 作答 / 监视 / 等待 五个标签页');
+    assertEqual(uooc!.tabs.length, 5, 'UOOC 应为 接管 / AI 作答 / 监视 / 视频 / 等待 五个标签页');
     assertDeepEqual(
       uooc!.tabs.map((t) => t.title),
-      ['视频', '接管', 'AI 作答', '监视', '等待'],
-      'UOOC 标签页标题应与需求文档 §E.1 / §E.5 一致（"连播" 已改叫 "接管"）',
+      ['接管', 'AI 作答', '监视', '视频', '等待'],
+      'UOOC 标签页顺序应为 接管 / AI 作答 / 监视 / 视频 / 等待（用户 2026-12-20）',
     );
     for (const tab of uooc!.tabs) {
       assert(tab.id.startsWith('uooc:'), `站点标签页 id 应带前缀，实际=${tab.id}`);

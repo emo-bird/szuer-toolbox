@@ -21,7 +21,7 @@ import { subscribeTakeover, takeoverStart, takeoverStatus, takeoverStop } from '
 export const UOOC_AUTOPLAY_TAB: TabRegistration = {
   id: `${SITE_ID}:autoplay`,
   title: '接管',
-  order: 210,
+  order: 200,
   mount(root: HTMLElement, ctx: TabContext): () => void {
     const startBtn = el('button', {
       class: 'sztb-btn',

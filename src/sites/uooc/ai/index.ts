@@ -33,6 +33,7 @@
 import { scoped } from '../../../common/core/log.ts';
 import { pageOrSelf } from '../../../common/utils/page.ts';
 import type { PanelApi } from '../../types.ts';
+import { INVALID_MODEL_CONFIG_MESSAGE, revealInvalidModelConfig } from './model-config.ts';
 import { installUoocIntercept, isCommitHttpOk, waitCommit, type CommitResult } from '../intercept.ts';
 import {
   clearQuestion,
@@ -452,10 +453,10 @@ export async function runQuizAnswer(
   }
   const cfg = aiConfig();
   if (cfg === null && intent !== 'draft' && intent !== 'submit') {
-    const msg = 'AI 作答未配置：请到【AI 作答】标签页填接口地址与模型名';
+    const msg = INVALID_MODEL_CONFIG_MESSAGE;
     quizBegin(tid, []);
     quizEnd(msg, 'error');
-    host.activateTab('uooc:ai');
+    revealInvalidModelConfig(host);
     return null;
   }
   const controller = new AbortController();

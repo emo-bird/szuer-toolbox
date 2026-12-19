@@ -1,5 +1,6 @@
 import { read, write } from '../../../common/core/storage.ts';
 import { el } from '../../../common/utils/dom.ts';
+import { attachStepper } from '../../../common/ui/widgets/stepper.ts';
 import { clearAnswerCache } from './answer-cache.ts';
 
 export interface RunnerSettings {
@@ -49,9 +50,9 @@ export function mountRunnerSettings(root: HTMLElement): void {
     }
   }
 
-  root.appendChild(el('details', { class: 'sztb-field' },
+  root.appendChild(el('details', { class: 'sztb-field', attrs: { open: true } },
     el('summary', { text: '作答策略' }),
-    el('label', { class: 'sztb-field-desc' }, '每次任务最多请求次数（0 为不限）', budget),
+    el('label', { class: 'sztb-field-desc' }, '每次任务最多请求次数（0 为不限）', attachStepper(budget)),
     el('label', { class: 'sztb-field-desc' }, '复核模型 ID（同一接口，只用于有分歧的题）', model),
     el('label', { class: 'sztb-field-desc' }, explain, ' 生成简短解题说明'),
     el('label', { class: 'sztb-field-desc' }, cache, ' 缓存一致的答案（当前页面，最多 30 分钟）'),

@@ -18,7 +18,7 @@ import { GROUP, SITE_ID } from '../settings.ts';
 export const UOOC_VIDEO_TAB: TabRegistration = {
   id: `${SITE_ID}:video`,
   title: '视频',
-  order: 200,
+  order: 230,
   mount(root: HTMLElement, ctx: TabContext): void {
     root.appendChild(renderSiteSettings(SITE_ID, null, ctx, { onlyGroups: [GROUP.VIDEO] }));
   },

@@ -306,7 +306,7 @@ function fillStatus(box: HTMLElement): void {
 export const UOOC_MONITOR_TAB: TabRegistration = {
   id: `${SITE_ID}:monitor`,
   title: '监视',
-  order: 230,
+  order: 220,
   css: REVIEW_CSS,
   mount(root: HTMLElement, ctx: TabContext): () => void {
     // 两块分开装：状态块永远在第一位，下面的进度块怎么长都挤不掉它

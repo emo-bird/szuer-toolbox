@@ -25,6 +25,7 @@ import {
 } from '../../core/settings.ts';
 import type { ValueDef } from '../../core/settings.ts';
 import { createToggleRow } from './checkbox.ts';
+import { attachStepper, syncStepper } from './stepper.ts';
 import type { TabContext } from '../../../sites/types.ts';
 
 /**
@@ -52,20 +53,24 @@ function renderValueField(siteId: string, def: ValueDef<unknown>): HTMLElement {
     for (const opt of def.options ?? []) {
       control.appendChild(el('option', { text: opt.label, attrs: { value: opt.value } }));
     }
+  } else if (def.kind === 'number') {
+    // 步进器（左减右加）的上下限 / 步长；原生 number 的上下小箭头由 CSS 隐藏
+    if (def.min !== undefined) control.setAttribute('min', String(def.min));
+    if (def.max !== undefined) control.setAttribute('max', String(def.max));
+    if (def.step !== undefined) control.setAttribute('step', String(def.step));
   }
 
   const hint = el('div', { class: 'sztb-field-hint', attrs: { hidden: true } });
   control.id = controlId;
   hint.id = `${controlId}-hint`;
   control.setAttribute('aria-describedby', def.desc === undefined ? hint.id : `${controlId}-desc ${hint.id}`);
-  const field = el(
-    'div',
-    { class: 'sztb-field', data: { invalid: 'false' } },
-    el('label', { class: 'sztb-field-label', text: def.label, attrs: { for: controlId } }),
-    def.desc !== undefined ? el('div', { class: 'sztb-field-desc', text: def.desc, attrs: { id: `${controlId}-desc` } }) : null,
-    control,
-    hint,
-  );
+  const field = el('div', { class: 'sztb-field', data: { invalid: 'false' } });
+  field.appendChild(el('label', { class: 'sztb-field-label', text: def.label, attrs: { for: controlId } }));
+  if (def.desc !== undefined) {
+    field.appendChild(el('div', { class: 'sztb-field-desc', text: def.desc, attrs: { id: `${controlId}-desc` } }));
+  }
+  field.appendChild(def.kind === 'number' ? attachStepper(control as HTMLInputElement, { onStep: () => commit() }) : control);
+  field.appendChild(hint);
 
   function showHint(message: string | null): void {
     control.setAttribute('aria-invalid', String(message !== null));
@@ -92,6 +97,7 @@ function renderValueField(siteId: string, def: ValueDef<unknown>): HTMLElement {
   // 首次渲染：无值时留空（placeholder 就是灰色默认值），但下拉要有选中项
   const initial = formatValue(getValue(siteId, def.id));
   control.value = def.kind === 'select' && initial === '' ? defaultText : initial;
+  if (def.kind === 'number') syncStepper(control as HTMLInputElement);
 
   if (def.kind === 'select') {
     (control as HTMLSelectElement).addEventListener('change', commit);
@@ -213,12 +219,4 @@ export function siteHasSettings(siteId: string): boolean {
 /** 一个站点都没有时的占位文案 */
 export function emptyHint(text: string): HTMLElement {
   return el('div', { class: 'sztb-empty', text });
-}
-
-/** 「设置已移到站点自己的标签页」这行指引 */
-export function movedHint(siteName: string): HTMLElement {
-  return el('div', {
-    class: 'sztb-empty',
-    text: `${siteName} 的设置已移到它自己的【设置】标签页`,
-  });
 }

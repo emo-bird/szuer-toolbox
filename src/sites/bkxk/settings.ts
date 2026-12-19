@@ -217,6 +217,9 @@ function registerInterval(
     desc: `${desc}建议不低于 ${spec.recommended}ms。`,
     default: String(spec.def),
     kind: 'number',
+    min: spec.min,
+    max: spec.max,
+    step: 100,
     validate: (raw) => {
       const ms = clampLimit(key, raw);
       if (!isBelowRecommended(key, ms)) return null;

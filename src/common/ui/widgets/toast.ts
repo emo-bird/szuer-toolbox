@@ -8,6 +8,10 @@
  *
  * sticky 是**调用方显式要求**的，不按 kind 自动升级 —— bkxk 等地也在用同一个栈，
  * 按 kind 一刀切会把它们的 toast 全变成常驻。
+ *
+ * 位置与层叠（2026-12-20 用户要求）：固定在屏幕**左右居中的下方**，
+ * **新提示在上、旧提示在下**（新节点插到最前面）；旧提示消失时，
+ * 上方还留着的提示用 FLIP 动画**下滑**补位（容器底边固定，高度变小自然下移）。
  */
 
 import { el, clear } from '../../utils/dom.ts';
@@ -18,6 +22,9 @@ const DEFAULT_DURATION = 2600;
 
 /** sticky 最多同时留几条，超了就把最老的挤掉，免得堆满整屏 */
 const MAX_STICKY = 3;
+
+/** 旧提示消失后，上方提示下滑补位的动画时长 */
+const SLIDE_MS = 200;
 
 export interface ToastOptions {
   /** true = 不自动消失，右上角给「×」由用户点掉 */
@@ -38,7 +45,6 @@ export class ToastStack {
     this.root = el('div', { class: 'sztb-toasts' });
     this.host = el('div', { class: 'sztb-root' }, this.root);
     shadowRoot.appendChild(this.host);
-    this.reposition();
   }
 
   show(message: string, kind: ToastKind = 'info', options: ToastOptions = {}): () => void {
@@ -61,8 +67,8 @@ export class ToastStack {
       node.appendChild(close);
     }
 
-    this.root.appendChild(node);
-    this.reposition();
+    // 新提示在上、旧提示在下：插到最前面（容器底部固定，栈向上长）。
+    this.root.prepend(node);
 
     if (isSticky) {
       this.sticky.push(node);
@@ -77,8 +83,7 @@ export class ToastStack {
 
     const timer = window.setTimeout(() => {
       this.timers.delete(timer);
-      node.remove();
-      this.reposition();
+      this.removeNode(node);
     }, options.durationMs ?? DEFAULT_DURATION);
     this.timers.add(timer);
     return () => {
@@ -92,14 +97,34 @@ export class ToastStack {
   private dismiss(node: HTMLElement): void {
     const i = this.sticky.indexOf(node);
     if (i >= 0) this.sticky.splice(i, 1);
-    node.remove();
-    this.reposition();
+    this.removeNode(node);
   }
 
-  /** 跟随悬浮球/面板位置显示（简化：固定右上角，避让面板宽度） */
-  private reposition(): void {
-    this.root.style.setProperty('top', '10px');
-    this.root.style.setProperty('right', '10px');
+  /** 移除节点；上方提示用 FLIP 下滑补位 */
+  private removeNode(node: HTMLElement): void {
+    if (!node.isConnected) return;
+    const siblings = [...this.root.children].filter(
+      (child): child is HTMLElement => child instanceof HTMLElement && child !== node,
+    );
+    const before = new Map<HTMLElement, number>();
+    for (const sibling of siblings) before.set(sibling, sibling.getBoundingClientRect().top);
+    node.remove();
+    if (siblings.length === 0) return;
+    const reduce = typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    for (const sibling of siblings) {
+      const oldTop = before.get(sibling);
+      if (oldTop === undefined) continue;
+      const delta = oldTop - sibling.getBoundingClientRect().top;
+      if (delta === 0) continue;
+      if (typeof sibling.animate === 'function') {
+        sibling.animate(
+          [{ transform: `translateY(${String(delta)}px)` }, { transform: 'translateY(0)' }],
+          { duration: SLIDE_MS, easing: 'ease-out' },
+        );
+      }
+    }
   }
 
   destroy(): void {

@@ -94,9 +94,20 @@ export class TabView {
     this.mounted.set(tab.id, { button, style, pane, dispose });
   }
 
-  /** 切到某个标签页 */
-  activate(tabId: string): void {
-    if (this.select(tabId)) this.onActivate(tabId);
+  /** 切到某个标签页；给了 `anchorSelector` 就再滚到该标签页里的对应位置并高亮 */
+  activate(tabId: string, anchorSelector?: string): void {
+    if (!this.select(tabId)) return;
+    this.onActivate(tabId);
+    if (anchorSelector === undefined) return;
+    const pane = this.mounted.get(tabId)?.pane;
+    const target = pane?.querySelector<HTMLElement>(anchorSelector);
+    if (target === undefined || target === null) return;
+    target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    target.classList.remove('sztb-reveal');
+    // 强制回流，保证连续两次提醒也能重新播动画
+    void target.offsetWidth;
+    target.classList.add('sztb-reveal');
+    window.setTimeout(() => target.classList.remove('sztb-reveal'), 1600);
   }
 
   private select(tabId: string): boolean {
