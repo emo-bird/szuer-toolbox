@@ -3,7 +3,7 @@ import { copyText } from '../../../common/utils/clipboard.ts';
 import { backendName } from '../../../common/core/storage.ts';
 import { renderSiteSettings } from '../../../common/ui/widgets/settings-form.ts';
 import type { TabContext, TabRegistration } from '../../types.ts';
-import { isQuizRunning, isStandaloneQuizPage, quizTidOnPage, runQuizAnswer, stopQuizAnswer, subscribeQuizRun } from '../ai/index.ts';
+import { isQuizRunning, isStandaloneQuizPage, preExamNoticeOpen, quizTidOnPage, runQuizAnswer, stopQuizAnswer, subscribeQuizRun } from '../ai/index.ts';
 import { testConnection, validateLlmEndpoint } from '../ai/llm.ts';
 import {
   DEEPSEEK_FLASH, DEEPSEEK_MAX_LOCAL_INPUT, DEEPSEEK_MAX_OUTPUT, DEEPSEEK_ORIGIN, DEEPSEEK_PRO,
@@ -604,6 +604,10 @@ export const UOOC_AI_TAB: TabRegistration = {
       }
       if (mode !== 'draft' && aiConfig() === null) {
         status.textContent = '请先保存接口地址和模型 ID。';
+        return;
+      }
+      if (mode !== 'draft' && preExamNoticeOpen()) {
+        status.textContent = '请先在页面上填写【考前说明】并点击【开始考试】，再回来点【开始作答】。';
         return;
       }
       if (mode !== 'draft' && isStandaloneQuizPage()) ctx.host.activateTab('uooc:monitor');

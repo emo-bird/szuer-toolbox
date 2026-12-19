@@ -186,6 +186,8 @@ describe('sites 真实注册表 —— 与 userscript header 的 @match 对齐',
       'https://www.uooc.net.cn/exam/983779533',
       'https://www.uooc.net.cn/exam/paper?cid=2042342697&tid=736720049',
       'https://www.uooc.net.cn/exam/faceRecognition/type/record?t=1',
+      // 独立考试页 `/home/exam/<tid>`（考前说明 → 开始考试 → 顶层文档出题）同样只注入不自动展开
+      'https://www.uooc.net.cn/home/exam/2131818874',
     ]) {
       const r = resolve(new URL(href));
       assertEqual(r.inject, true, `${href} 仍应注入（悬浮球）`);

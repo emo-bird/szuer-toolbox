@@ -2,7 +2,7 @@
 // @name         深大人工具箱
 // @name:en      SZUer Toolbox
 // @namespace    https://github.com/emo-bird/szuer-toolbox
-// @version      1.2.20
+// @version      1.2.21
 // @description  深大校园站工具箱：UOOC 课程助手 + 本科选课助手。完全自研 UI，无外部运行时依赖。
 // @description:en  Toolbox for SZU campus sites: UOOC course helper + undergraduate course-selection helper.
 // @author       一门鸽鸽 (emo_bird) & DeepSeek
@@ -47,7 +47,7 @@
  * ============================================================================
  */
 
-/* 构建信息：2026-11-14T17:02:06.642Z（构建号 32） */
+/* 构建信息：2026-12-19T17:36:17.416Z（构建号 134） */
 
 "use strict";
 (() => {
@@ -5830,7 +5830,7 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     }
     const fromQuery = u.searchParams.get("tid");
     if (fromQuery !== null && fromQuery !== "") return fromQuery;
-    const m = /^\/exam\/(\d{6,})\/?$/.exec(u.pathname);
+    const m = /^(?:\/home)?\/exam\/(\d{6,})\/?$/.exec(u.pathname);
     return m !== null && m[1] !== void 0 ? m[1] : null;
   }
   function quizTidOnPage() {
@@ -5843,7 +5843,11 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
     return tidFromLocation();
   }
   function isStandaloneQuizPage() {
-    return /^\/exam\//.test(location.pathname) && tidFromLocation() !== null;
+    return /^\/(?:home\/)?exam\//.test(location.pathname) && tidFromLocation() !== null;
+  }
+  function preExamNoticeOpen() {
+    const dialog = document.querySelector("#commentDialog");
+    return dialog !== null && dialog.closest(".layui-layer") !== null;
   }
   function quizFrameOnPage(tid) {
     for (const frame of document.querySelectorAll("iframe")) {
@@ -7144,6 +7148,10 @@ ${typeof page?.text === "string" ? page.text : ""}`).join("\n\n");
         }
         if (mode !== "draft" && aiConfig() === null) {
           status.textContent = "请先保存接口地址和模型 ID。";
+          return;
+        }
+        if (mode !== "draft" && preExamNoticeOpen()) {
+          status.textContent = "请先在页面上填写【考前说明】并点击【开始考试】，再回来点【开始作答】。";
           return;
         }
         if (mode !== "draft" && isStandaloneQuizPage()) ctx.host.activateTab("uooc:monitor");
@@ -13245,9 +13253,9 @@ ${quiz2.message}` : "");
 
   // src/main.ts
   var log32 = scoped("main");
-  var VERSION = true ? "1.2.20" : "0.0.0-dev";
-  var BUILD_TIME = true ? "2026-11-14T17:02:06.642Z" : null;
-  var BUILD_NO = true ? 32 : null;
+  var VERSION = true ? "1.2.21" : "0.0.0-dev";
+  var BUILD_TIME = true ? "2026-12-19T17:36:17.416Z" : null;
+  var BUILD_NO = true ? 134 : null;
   var VERSION_LABEL = BUILD_NO === null ? `v${VERSION}` : `v${VERSION}#${BUILD_NO}`;
   function wireSites() {
     registerSites();

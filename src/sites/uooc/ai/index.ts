@@ -190,9 +190,12 @@ function fillTargetFor(q: ExamQuestion, answer: string): FillTarget {
 /**
  * 从一个地址里取测验的 `tid`；取不到返回 null。
  *
- * 实测有**两种形状**，都要认（`local/uooc-flow-index.txt` 里两种都出现过）：
+ * 实测有**三种形状**，都要认（前两种见 `local/uooc-flow-index.txt`，第三种是用户 2026-12-20 实测）：
  *   - 路径形态 `/exam/736720049`   —— 旧版**页内 iframe** 走这条（用户 m05858 实测）
  *   - 查询形态 `/exam/paper?cid=2042342697&tid=736720049` —— 整页跳转走这条
+ *   - 路径形态 `/home/exam/2131818874` —— 独立考试页（`/home/exam/<tid>`），
+ *     开考前先弹【考前说明】层（考试须知 + 课程评价），用户手动填完并点【开始考试】后，
+ *     题目直接渲染在**顶层文档**里（没有 `/exam/` iframe）。
  *
  * ⚠️ 相对地址（iframe 的 `src` 常写成 `/exam/1208164042`）要以当前页为基准解析。
  */
@@ -205,7 +208,7 @@ function tidFromLocation(href: string = location.href): string | null {
   }
   const fromQuery = u.searchParams.get('tid');
   if (fromQuery !== null && fromQuery !== '') return fromQuery;
-  const m = /^\/exam\/(\d{6,})\/?$/.exec(u.pathname);
+  const m = /^(?:\/home)?\/exam\/(\d{6,})\/?$/.exec(u.pathname);
   return m !== null && m[1] !== undefined ? m[1] : null;
 }
 
@@ -228,7 +231,19 @@ export function quizTidOnPage(): string | null {
 }
 
 export function isStandaloneQuizPage(): boolean {
-  return /^\/exam\//.test(location.pathname) && tidFromLocation() !== null;
+  return /^\/(?:home\/)?exam\//.test(location.pathname) && tidFromLocation() !== null;
+}
+
+/**
+ * 页面上的【考前说明】层还开着吗。
+ *
+ * 独立考试页（`/home/exam/<tid>`）开考前会先弹一张「考前说明」层（考试须知 + 课程评价）。
+ * 它属于用户本人要承诺/评价的内容，脚本**不代填**；用户手动填完并点【开始考试】后题目才渲染。
+ * 这里只做识别，好在用户点早了时给一句明确提示，而不是让他干等试卷。
+ */
+export function preExamNoticeOpen(): boolean {
+  const dialog = document.querySelector('#commentDialog');
+  return dialog !== null && dialog.closest('.layui-layer') !== null;
 }
 
 /**
